@@ -21,7 +21,7 @@ public sealed class HauntedTrees : ModSystem
         int trunk = BlockId("rustremover:reachingpinelog");
         int needles = BlockId("game:leaves-grown-reachingpine");
         int branchy = BlockId("game:leavesbranchy-grown-reachingpine");
-        if (!TryGrowTrunk(blocks, origin, height, trunk, "reachingpine"))
+        if (!TryGrowTrunk(blocks, origin, height, height, trunk, "reachingpine"))
             return;
 
         int crownBase = height / 2;
@@ -46,7 +46,7 @@ public sealed class HauntedTrees : ModSystem
         int canopy = BlockId("game:leavesbranchy-grown-duskwood");
         int vine = BlockId("rustremover:bramblevine-section-north");
         int vineEnd = BlockId("rustremover:bramblevine-end-north");
-        if (!TryGrowTrunk(blocks, origin, height, trunk, "duskwood"))
+        if (!TryGrowTrunk(blocks, origin, height, height + 1, trunk, "duskwood"))
             return;
 
         int radius = Math.Clamp((int)(4 * parameters.size), 2, 6);
@@ -59,6 +59,8 @@ public sealed class HauntedTrees : ModSystem
             Place(blocks, origin.AddCopy(0, crownBase, -offset), branchZ);
         }
 
+        BlockPos? fallback = null;
+        bool grewVines = false;
         for (int y = crownBase; y <= height + 1; y++)
         {
             int layerRadius = radius - (y >= height ? y - height + 1 : 0);
@@ -70,24 +72,30 @@ public sealed class HauntedTrees : ModSystem
                     continue;
 
                 var pos = origin.AddCopy(x, y, z);
-                if (!Place(blocks, pos, canopy) || y != crownBase || distance < radius * radius / 2
-                    || random.NextInt(4) != 0)
-                    continue;
+                if (!Place(blocks, pos, canopy) || y != crownBase || distance < radius * radius / 2 ||
+                    !CanPlace(blocks, pos.DownCopy())) continue;
 
-                int length = 1 + random.NextInt(3);
-                for (int down = 1; down <= length; down++)
-                {
-                    var segment = pos.AddCopy(0, -down, 0);
-                    if (!CanPlace(blocks, segment))
-                        break;
-
-                    bool isEnd = down == length || !CanPlace(blocks, segment.DownCopy());
-                    blocks.SetBlock(isEnd ? vineEnd : vine, segment);
-                    if (isEnd)
-                        break;
-                }
+                fallback ??= pos;
+                if (random.NextInt(4) == 0)
+                    grewVines |= GrowVine(blocks, pos, 1 + random.NextInt(3), vine, vineEnd);
             }
         }
+
+        if (!grewVines && fallback != null)
+            GrowVine(blocks, fallback, 1, vine, vineEnd);
+    }
+
+    private static bool GrowVine(IBlockAccessor blocks, BlockPos leaf, int length, int vine, int vineEnd)
+    {
+        var segment = leaf.DownCopy();
+        if (!CanPlace(blocks, segment)) return false;
+        for (int down = 1; down <= length; down++, segment.Y--)
+        {
+            bool isEnd = down == length || !CanPlace(blocks, segment.DownCopy());
+            blocks.SetBlock(isEnd ? vineEnd : vine, segment);
+            if (isEnd) break;
+        }
+        return true;
     }
 
     private int BlockId(string code) => api.World.GetBlock(new AssetLocation(code))?.Id
@@ -99,9 +107,10 @@ public sealed class HauntedTrees : ModSystem
             grow(blocks, origin, parameters, random);
     }
 
-    private static bool TryGrowTrunk(IBlockAccessor blocks, BlockPos origin, int height, int trunk, string wood)
+    private static bool TryGrowTrunk(IBlockAccessor blocks, BlockPos origin, int height, int crownTop, int trunk, string wood)
     {
-        if (!blocks.IsValidPos(origin))
+        if (!blocks.IsValidPos(origin) || !blocks.IsValidPos(origin.UpCopy(crownTop)) ||
+            blocks.GetBlock(origin, BlockLayersAccess.Fluid).Id != 0)
             return false;
 
         Block baseBlock = blocks.GetBlock(origin);
@@ -120,7 +129,8 @@ public sealed class HauntedTrees : ModSystem
     }
 
     private static bool CanPlace(IBlockAccessor blocks, BlockPos pos) =>
-        blocks.IsValidPos(pos) && blocks.GetBlock(pos).Replaceable >= 6000;
+        blocks.IsValidPos(pos) && blocks.GetBlock(pos, BlockLayersAccess.Fluid).Id == 0 &&
+        blocks.GetBlock(pos).Replaceable >= 6000;
 
     private static bool Place(IBlockAccessor blocks, BlockPos pos, int blockId)
     {
