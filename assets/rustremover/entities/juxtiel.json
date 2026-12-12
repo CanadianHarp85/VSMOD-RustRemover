@@ -1,0 +1,106 @@
+{
+  "code": "juxtiel",
+  "class": "RetroTaleJuxtiel",
+  "weight": 2300,
+  "tags": [
+    "humanoid",
+    "habitat-land"
+  ],
+  "collisionBoxSize": {
+    "x": 3.9,
+    "y": 13.4
+  },
+  "selectionBoxSize": {
+    "x": 5.9,
+    "y": 13.4
+  },
+  "deadCollisionBoxSize": {
+    "x": 3.9,
+    "y": 3
+  },
+  "eyeHeight": 11.6,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "size": 7,
+    "shape": {
+      "base": "rustremover:entity/juxtiel"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk"
+      },
+      {
+        "code": "attack",
+        "animation": "attack"
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 12000,
+        "currenthealth": 12000
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "seekentity",
+            "priority": 1.4,
+            "entityCodes": [
+              "player"
+            ],
+            "seekingRange": 36,
+            "maxFollowTime": 60,
+            "movespeed": 0.038,
+            "animation": "walk",
+            "minDist": 4
+          }
+        ]
+      }
+    ]
+  }
+}

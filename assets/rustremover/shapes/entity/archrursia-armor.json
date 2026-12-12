@@ -1,0 +1,465 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textureSizes": {
+    "palette": [
+      16,
+      16
+    ]
+  },
+  "textures": {
+    "palette": "rustremover:entity/ritual-palette"
+  },
+  "elements": [
+    {
+      "name": "Shoulder rust blade",
+      "from": [
+        1,
+        14,
+        2.4
+      ],
+      "to": [
+        4,
+        20,
+        5.4
+      ],
+      "stepParentName": "shoulders",
+      "rotationZ": -22,
+      "rotationOrigin": [
+        2.5,
+        15,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Shoulder iron blade",
+      "from": [
+        11,
+        13.2,
+        3
+      ],
+      "to": [
+        14.5,
+        19.6,
+        6
+      ],
+      "stepParentName": "shoulders",
+      "rotationZ": 24,
+      "rotationOrigin": [
+        12.8,
+        15,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rear spine plate",
+      "from": [
+        4,
+        15.4,
+        7.5
+      ],
+      "to": [
+        9,
+        17,
+        10
+      ],
+      "stepParentName": "body",
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Spine spike",
+      "from": [
+        5,
+        16,
+        8
+      ],
+      "to": [
+        7.8,
+        21,
+        10.8
+      ],
+      "stepParentName": "body",
+      "rotationX": -21,
+      "rotationOrigin": [
+        6.4,
+        16.6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right glowing eye",
+      "from": [
+        0.04,
+        0.1,
+        0.56
+      ],
+      "to": [
+        0.7,
+        0.55,
+        0.69
+      ],
+      "stepParentName": "R eye",
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        }
+      }
+    },
+    {
+      "name": "Left glowing eye",
+      "from": [
+        0.04,
+        0.1,
+        0.56
+      ],
+      "to": [
+        0.7,
+        0.55,
+        0.69
+      ],
+      "stepParentName": "L eye",
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 230
+        }
+      }
+    }
+  ]
+}

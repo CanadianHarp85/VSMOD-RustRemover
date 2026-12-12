@@ -1,0 +1,120 @@
+{
+  "code": "archvalkoyev-creation",
+  "class": "RetroTaleResoluteGuardian",
+  "tags": [
+    "humanoid",
+    "habitat-land"
+  ],
+  "weight": 75,
+  "hitboxSize": {
+    "x": 1.452,
+    "y": 3.3
+  },
+  "deadHitboxSize": {
+    "x": 1.452,
+    "y": 0.924
+  },
+  "eyeHeight": 2.805,
+  "attributes": {
+    "retrotaleGuardianRole": "arch",
+    "retrotaleArchMinHealth": 350
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:ingot-gold",
+      "quantity": {
+        "avg": 0.55,
+        "var": 0.35
+      }
+    }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "size": 1.716,
+    "shape": {
+      "base": "game:entity/humanoid/seraph-hairless",
+      "overlays": [
+        {
+          "base": "standresolute:entity/valkoyev-wings"
+        }
+      ]
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle1",
+        "weight": 1,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "weight": 1
+      },
+      {
+        "code": "attack",
+        "animation": "spearhit",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "weight": 8,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ],
+    "textures": {
+      "seraph": {
+        "base": "game:entity/humanoid/seraph-naked-hairless",
+        "blendedOverlays": [
+          {
+            "base": "game:entity/humanoid/seraphskinparts/underwear/hide-twopiece",
+            "blendMode": "Normal"
+          }
+        ]
+      },
+      "wing": {
+        "base": "standresolute:entity/valkoyev-wing"
+      }
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 350,
+        "currenthealth": 350
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      }
+    ]
+  }
+}

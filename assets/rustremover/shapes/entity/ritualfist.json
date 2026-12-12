@@ -1,0 +1,540 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textureSizes": {
+    "palette": [
+      16,
+      16
+    ]
+  },
+  "textures": {
+    "palette": "rustremover:entity/ritual-palette"
+  },
+  "elements": [
+    {
+      "name": "Palm",
+      "from": [
+        1.5,
+        3.8,
+        3.5
+      ],
+      "to": [
+        14.5,
+        10,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        }
+      }
+    },
+    {
+      "name": "Wrist",
+      "from": [
+        3.5,
+        9.5,
+        5
+      ],
+      "to": [
+        12.5,
+        15,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        }
+      }
+    },
+    {
+      "name": "Thumb",
+      "from": [
+        0.4,
+        2.5,
+        4.1
+      ],
+      "to": [
+        3.5,
+        7.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        }
+      }
+    },
+    {
+      "name": "Knuckle 1",
+      "from": [
+        3.4,
+        0.25,
+        2.7
+      ],
+      "to": [
+        5.9,
+        4.6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 220
+        }
+      }
+    },
+    {
+      "name": "Knuckle 2",
+      "from": [
+        6.199999999999999,
+        0.25,
+        2.7
+      ],
+      "to": [
+        8.7,
+        4.6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        }
+      }
+    },
+    {
+      "name": "Knuckle 3",
+      "from": [
+        9,
+        0.25,
+        2.7
+      ],
+      "to": [
+        11.5,
+        4.6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        }
+      }
+    },
+    {
+      "name": "Knuckle 4",
+      "from": [
+        11.799999999999999,
+        0.25,
+        2.7
+      ],
+      "to": [
+        14.299999999999999,
+        4.6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ],
+          "glow": 220
+        }
+      }
+    }
+  ]
+}

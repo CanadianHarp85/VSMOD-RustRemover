@@ -1,0 +1,22 @@
+[
+  {
+    "op": "add",
+    "file": "retrotale:config/destinations.json",
+    "path": "/-",
+    "value": {
+      "id": "haunted-disc",
+      "implemented": true,
+      "name": "Haunted Disc",
+      "color": "#453747",
+      "visitMinutes": 27,
+      "focus": {
+        "rot": 8,
+        "bone": 4,
+        "charcoal": 4
+      },
+      "kind": "haunted",
+      "terrain": "rounded-wooded-disc",
+      "footprintChunks": { "x": 9, "z": 9 }
+    }
+  }
+]

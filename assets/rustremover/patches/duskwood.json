@@ -1,0 +1,282 @@
+[
+  {
+    "op": "add",
+    "file": "game:worldproperties/block/wood.json",
+    "path": "/variants/-",
+    "value": {
+      "treeType": "Decidious",
+      "Code": "duskwood"
+    }
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/beam-plane.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/beam-ridge.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofing.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingbottom.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingcorner-inner.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingcorner-outer.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofinghalfleft.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofinghalfright.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingridge.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingridgeend.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingridgehalfleft.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingridgehalfright.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingtip.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/roofing/slantedroofingtop.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/part/linkage.json",
+    "path": "/variantgroups/1/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/part/pounder.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/part/pulverizertoggle.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/part/sail-large.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/resource/treeseed.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/tool/snowshovel.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/plant/plaintreesapling.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "reachingpine"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/plant/plaintreesapling.json",
+    "path": "/attributes/treeGenByType/*-duskwood-*",
+    "value": "game:weepingduskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/plant/plaintreesapling.json",
+    "path": "/attributes/treeGenByType/*-reachingpine-*",
+    "value": "game:reachingpine"
+  },
+  {
+    "op": "replace",
+    "file": "game:blocktypes/plant/plaintreesapling.json",
+    "path": "/shapeByType",
+    "value": {
+      "*bambooshoots-*": {
+        "base": "block/plant/bamboo/shoots-wild"
+      },
+      "*-duskwood-*": {
+        "base": "block/plant/sapling/plaintree/oak"
+      },
+      "*-reachingpine-*": {
+        "base": "block/plant/sapling/plaintree/redwood"
+      },
+      "*": {
+        "base": "block/plant/sapling/plaintree/{wood}"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/resource/treeseed.json",
+    "path": "/variantgroups/0/states/-",
+    "value": "reachingpine"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/crate.json",
+    "path": "/ingredients/W/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/firewood.json",
+    "path": "/0/ingredients/L/allowedVariants/-",
+    "value": "placed-duskwood-ud"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/glasspane.json",
+    "path": "/ingredients/W/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/linkage.json",
+    "path": "/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks.json",
+    "path": "/2/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks.json",
+    "path": "/8/ingredients/B/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks.json",
+    "path": "/9/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks.json",
+    "path": "/9/allowedVariants/plank/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/pan.json",
+    "path": "/0/ingredients/L/allowedVariants/-",
+    "value": "placed-duskwood-ud"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/roughhewnfence.json",
+    "path": "/0/ingredients/P/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/roughhewngate.json",
+    "path": "/0/ingredients/P/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/woodenfence.json",
+    "path": "/0/ingredients/P/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/woodenfencegate.json",
+    "path": "/0/ingredients/P/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/woodenpath.json",
+    "path": "/ingredients/P/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/tool/bowstave.json",
+    "path": "/0/ingredients/L/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/tool/club.json",
+    "path": "/0/ingredients/L/allowedVariants/-",
+    "value": "placed-duskwood-ud"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/plant/leaves/normal.json",
+    "path": "/variantgroups/1/states/-",
+    "value": "reachingpine"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/plant/leaves/branchy.json",
+    "path": "/variantgroups/1/states/-",
+    "value": "reachingpine"
+  }
+]

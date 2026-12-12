@@ -1,0 +1,14 @@
+{
+  "code": "ritualfist",
+  "class": "RetroTaleRitualFist",
+  "collisionBoxSize": { "x": 0, "y": 0 },
+  "selectionBoxSize": { "x": 0, "y": 0 },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "size": 4.3,
+    "shape": { "base": "rustremover:entity/ritualfist" },
+    "behaviors": [{ "code": "interpolateposition" }]
+  },
+  "server": { "behaviors": [] }
+}

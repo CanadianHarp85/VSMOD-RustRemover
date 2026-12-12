@@ -1,0 +1,29 @@
+{
+  "code": "reachingpinelog",
+  "blockmaterial": "Wood",
+  "shape": { "base": "game:block/basic/cube" },
+  "textures": {
+    "all": { "base": "game:block/wood/bark/redwood" },
+    "up": { "base": "game:block/wood/treetrunk/redwood" },
+    "down": { "base": "game:block/wood/treetrunk/redwood" }
+  },
+  "behaviors": [
+    { "name": "PushEventOnBlockBroken", "properties": { "eventName": "testForDecay" } }
+  ],
+  "attributes": {
+    "treeFellingGroupCode": "reachingpine",
+    "treeFellingGroupSpreadIndex": 3,
+    "preventsDecay": true
+  },
+  "replaceable": 500,
+  "resistance": 4.5,
+  "requiredMiningTier": 1,
+  "sounds": {
+    "place": "game:block/planks",
+    "walk": "game:walk/wood",
+    "hit": "game:block/chop",
+    "break": "game:block/planks"
+  },
+  "drops": [{ "type": "item", "code": "game:firewood", "quantity": { "avg": 1 } }]
+}
+

@@ -1,0 +1,142 @@
+{
+  "code": "archrursia",
+  "class": "EntityAgent",
+  "tags": [
+    "rust-creature",
+    "predator",
+    "habitat-land"
+  ],
+  "weight": 890,
+  "collisionBoxSize": {
+    "x": 1.95,
+    "y": 1.8
+  },
+  "selectionBoxSize": {
+    "x": 2.25,
+    "y": 2.7
+  },
+  "deadCollisionBoxSize": {
+    "x": 1.5,
+    "y": 1
+  },
+  "eyeHeight": 1.875,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "size": 1.5,
+    "shape": {
+      "base": "game:entity/animal/mammal/bear/brown-adult",
+      "overlays": [
+        {
+          "base": "rustremover:entity/archrursia-armor"
+        }
+      ]
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk"
+      },
+      {
+        "code": "attack",
+        "animation": "attack"
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "run",
+        "animation": "run"
+      },
+      {
+        "code": "hurt",
+        "animation": "hurt"
+      }
+    ],
+    "texture": {
+      "base": "game:entity/animal/mammal/bear/brown-adult*"
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 2.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 140,
+        "currenthealth": 140
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "priority": 2,
+            "entityCodes": [
+              "player"
+            ],
+            "damage": 16,
+            "damageTier": 3,
+            "damageType": "SlashingAttack",
+            "minDist": 2.7,
+            "minVerDist": 2,
+            "slot": 1,
+            "mincooldown": 1450,
+            "maxcooldown": 1750,
+            "attackDurationMs": 820,
+            "damagePlayerAtMs": 500,
+            "animation": "attack",
+            "sound": "game:creature/bear/attack"
+          },
+          {
+            "code": "seekentity",
+            "priority": 1.4,
+            "entityCodes": [
+              "player"
+            ],
+            "seekingRange": 26,
+            "maxFollowTime": 60,
+            "movespeed": 0.05,
+            "animation": "run",
+            "minDist": 2.4
+          }
+        ]
+      }
+    ]
+  }
+}

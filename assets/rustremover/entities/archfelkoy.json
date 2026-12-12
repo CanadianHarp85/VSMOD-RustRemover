@@ -1,0 +1,101 @@
+{
+  "code": "archfelkoy",
+  "class": "RetroTaleJuxtiel",
+  "weight": 96,
+  "tags": [
+    "humanoid",
+    "habitat-land"
+  ],
+  "collisionBoxSize": {
+    "x": 1.1,
+    "y": 2.5
+  },
+  "eyeHeight": 2.125,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "size": 1.3,
+    "shape": {
+      "base": "retrotale:entity/archvalkoyev"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk"
+      },
+      {
+        "code": "attack",
+        "animation": "attack"
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ],
+    "texture": {
+      "base": "retrotale:entity/archvalkoyev"
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 100,
+        "currenthealth": 100
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 36
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "seekentity",
+            "priority": 1.4,
+            "entityCodes": [
+              "player"
+            ],
+            "seekingRange": 22,
+            "maxFollowTime": 60,
+            "movespeed": 0.032,
+            "animation": "walk",
+            "minDist": 4
+          }
+        ]
+      }
+    ]
+  }
+}

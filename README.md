@@ -1,0 +1,126 @@
+# RustRemover
+
+Standalone Vintage Story 1.22.7 add-on with a hard dependency on RetroTale 0.10.14. The Drifter King belongs to this add-on. The design excludes the Drifter Underlord.
+
+## Factions and threat
+
+| Faction | Leader class | Units |
+| --- | --- | --- |
+| Rust | Drifter King | Drifters, Shivers, Bowtorns, their organized units, and Bulk |
+| Machine | Gearbound Hivequeen | Locusts, Bells, Minibells, Eidolon, Locust Grunts, and Radopo |
+| Insect | TBD | Kuleyda, Nihlium Kuleyda, Felmites, Lankbugs, and Red Scarabs |
+| Void | TBD | Crumb, Crumb Gloop, Heist, Tamper, Thieflet, Witness |
+| Haunted | TBD | Ponder, Dark Seraph, Archfelkoy, Wish, and Zoyette |
+| Fungal | Shroomlord | Glirt, Sod, Tiollic, Royal Razorback, and Pudcap (planned) |
+| Temporal | High Archvalkoyev of Light, High Archvalkoyev of Life, High Archvalkoyev of Time | High Archvalkoyev of Creation, Archvalkoyev, Valkoyev, Resolute Valkoyev, Tungster, Evergrowth Seraph, and Seraph Survivor |
+
+Ponder is a RetroTale creature concept from Losting. Its reference art shows a tall, bark-like figure with branch tips, a vertical red eye, and a hollow torso.
+
+Dark Seraph has an all-black body speckled with dark- and medium-gray spots in a white-noise pattern.
+
+Archfelkoy is an evil Archvalkoyev variant in the Haunted faction.
+
+Wish is a small flying mob that looks like a black dot and occasionally flickers white or dark gray. It has 1 HP and deals 1 damage per hit. Wishes linger around light sources. When five Wishes gather around the same light source, they destroy it.
+
+Zoyette has a horse-sized body and a dog's head. It has 12 HP and deals 0.5 damage per hit at five times a Drifter's attack rate. It deals double damage to all animals, fights wolves and bears, and actively hunts and eats smaller prey such as goats, rabbits, chickens, and swine.
+
+Around a player, Zoyette keeps a short distance and sometimes backs away. Once per minute it has a 1-in-20 chance to suddenly charge the player and begin attacking. After taking 10 damage or dealing 15, it flees at charging speed, then turns and waits. If the player follows, Zoyette commits to fighting the player to the death and stops retreating.
+
+In the overworld, Zoyette rarely spawns within 50 blocks of a redwood log, and Wish rarely spawns near lily pads. Both spawn at normal rates in Haunted Discs without the overworld habitat requirements.
+
+### Haunted Disc trees
+
+- **Reaching Pine** grows as tall as a redwood with a 1×1-block trunk. Harvested trunk blocks drop firewood.
+- **Weeping Duskwood** has dark reddish wood and an oak-like shape with a shorter trunk. Its canopy is 100% branchy leaves, and Bramblevine grows from those leaves.
+
+Weeping Duskwood joins the vanilla wood registry. Its logs and boards work in generic wood recipes and have Duskwood outputs where the vanilla recipe preserves the wood species, including plank blocks, slabs, stairs, doors, trapdoors, fences, gates, signs, and furniture.
+
+Both trees grow naturally in Haunted Discs and are available as seeds and saplings. The Dynamic Transplanar focus uses eight rot, four bones, and four charcoal. The starting visit lasts 27 minutes.
+
+The tracker uses a rolling weighted total per player and faction, pooling kills of that faction's units. The highest qualifying tier applies and can fall as kills age out. Ordinary kills count once, Tier 1 units count twice, and Tier 2 units count four times. Higher-tier weights remain open.
+
+| Tier | Required score | Window | Response |
+| --- | ---: | ---: | --- |
+| 0 | 0 | | Normal behavior |
+| 1 | 10 | 10 game days | Occasional Drifter Soldier, Shiver Troop, or Bowtorn Soldier |
+| 2 | 20 | 10 game days | Organized units in groups of 2–5, with more Tier 0 units |
+| 3 | 30 | 15 game days | Raids begin. Tier 1 units have a 1-in-20 chance to be capable of breaking wood, including doors and trunks. Tier 0 units can break light sources after spending more than 4 continuous seconds within 3 blocks of both the light and a Tier 1+ unit. |
+| 4 | 50 | 20 game days | Drifter Priests and Shivering Tamers join the escalation. |
+| 5 | 250 | 30 game days | The faction leader appears with a few guards. |
+
+At Tier 5, the faction leader waits somewhere within 170 blocks of the targeted Player Stronghold. The leader's guards stay nearby.
+
+### Temporal leaders
+
+The High Archvalkoyev of Light, Life, and Time each have 10% greater linear scale than a standard Archvalkoyev, including their hitboxes, 150 additional maximum HP, and 1 additional damage per hit on their inherited attacks.
+
+Every Archvalkoyev deals double damage to members of the Rust, Machine, and Fungal factions. RustRemover recognizes the entity code `archvalkoyev` and codes beginning with `archvalkoyev-` from any mod domain. It uses the attack's attributed source, including the owner of RetroTale's returning spear. For the three planned RustRemover leaders, the multiplier applies to inherited attacks and Smite.
+
+**Smite** is exclusive to these RustRemover variants. For two seconds, a large beam of temporal-colored light descends from the sky while a handful of smaller beams move around it. The central beam and every smaller beam deal heavy damage. Beam count, damage, and hit frequency are open tuning values.
+
+## Rituals
+
+Use the Tome of Ritual on an upright beacon placed on two vertically stacked blocks of matching glass. Demented Glass with an Instability Beacon summons a Nightmare Drifter. Enlightened Glass with a Stability Beacon summons a Valkoyev. Each summon consumes the beacon and both glass blocks. The tome is reusable for these summons, and neither requires a completed ritual.
+
+The Creation ritual uses an upside-down Stability Beacon below the Metal Idol, with Demented Glass on its four horizontal faces. Charge it with the Tome of Ritual and sacrifice two Drifters within six blocks to summon the High Archvalkoyev of Creation.
+
+The **Juxtiel the Demon of Discs** altar has a metal idol between two five-block glass crosses. The upper cross is Demented Glass with an upright Empowered Stability Spike on top. The lower cross is Enlightened Glass with an upside-down Empowered Instability Spike underneath. Use the Tome of Ritual on the central Temporal Field block after completing both the Thunderlord and Creation rituals in that world. Sacrifice one Archvalkoyev and one Archrursia within six blocks, in either order. The ritual consumes the entire altar just before summoning Juxtiel. His arrival breaks light-emitting blocks within nine blocks of where he appears and opens a Rusted Rift, Resolute Rift, Sanzu Rift, fungal ground rift, and a Void Hole roughly 16 blocks away where terrain allows.
+
+Archrursia is a Rust bear-drifter with protruding rusted metal and glowing red eyes. Players can find it in newly opened Rustworld Discus destinations. A rift has a 1-in-50 chance to spawn one if it has enough clearance and either a storm is active or a placed Instability Beacon is within six blocks.
+
+Juxtiel is a seven-times-scale Seraph with four heads and four arms. It uses a returning spear, electrical strikes, Great Hand, rotating red lightning, a spectral fist smash, and a 12-block area burst. Leave enough room around the altar for it to appear.
+
+Archfelkoy uses a weaker red Smite with seven strikes rotating around it and a spectral fist smash. It shares the returning spear, electrical strikes, and Great Hand with Juxtiel.
+
+A Resolute portal within six blocks of a placed Stability Beacon rolls once for a 1-in-50 chance to spawn a standard Archvalkoyev.
+
+## Difficulty
+
+On first startup, the server writes `ModConfig/rustremover.json` with `"Difficulty": "medium"`. Edit that value and restart the server to change presets.
+
+| Preset | Starting threat tier for each faction | Initial mob spawn rate |
+| --- | ---: | ---: |
+| `easy` | 0 | 35% of normal |
+| `medium` | 0 | 100% of normal |
+| `cutthroat` | 1 | 110% of normal |
+
+The starting tier acts as a floor for rolling threat scores. The spawn multipliers are available to the future spawn system.
+
+## Raids
+
+Starting at Tier 3, rust creatures can band together for a raid event. The assembled group attacks at once, with every participant trying to reach points of interest inside the targeted Player Stronghold. A cave is eligible for raid spawning only where it has walkable surface access within 20 blocks. Doors count as traversable for that check.
+
+Drifter Priests wear red and sacrifice themselves in an explosion to open a rift. At most two Priest-created rifts may be active at a time. A Priest may spawn at most once every 12 minutes.
+
+During a raid, a Shivering Tamer tries to enter the targeted stronghold and release four wolves that immediately aggro on the player. The raid state gates the release.
+
+## Player Stronghold
+
+Players can place a Home Beacon for regeneration while sleeping. Record sleep locations, Home Beacons, and locations where a player idles or stays within a 10×10 area for more than three minutes. Detect rooms and trunks as stronghold evidence.
+
+Raid points of interest include watermills, waterwheels, light sources, beds, doors, trunks, crates, livestock, Home Beacons, and bloomeries. A mob that destroys a bloomery catches fire if the bloomery was lit at the time it was destroyed.
+
+Drifters target robots and chickens. After a kill, they spend time eating before acquiring another target.
+
+## Insect creatures
+
+**Felmite.** A small, black insect with features of both a spider and a caterpillar. It has 1 HP, deals 2 damage per hit, and attacks in groups of 3–4. Felmites spawn wherever Kuleyda spawn, including habitats with Nihlium Kuleyda.
+
+**Lankbug.** A thin insect with ten long, stick-like legs and large, drooping eyes. An adult is 1.5 blocks wide, 3 blocks long, and 1 block tall. Lankbugs attack in self-defense and have a smaller baby variant. They spawn alongside Felmites and Kuleyda. When no immediate threat such as a player is nearby, Felmites and Kuleyda may turn on Lankbugs.
+
+## Radopo
+
+A slow, four-legged rusted machine shaped like a beetle. Its collision footprint is 2.5×2.5 blocks and its height is 2.75 blocks. A reddish glow comes from the internal furnace.
+
+- Retracts its legs to hunker down and heal. Its belly takes triple damage.
+- Flexes to emit fire from the joints in every direction and has a separate swipe attack.
+- Headbutts stone and can breach a 3×3 layer. A stone layer takes about 30 seconds, cobblestone adds 10 seconds, and brick adds 30 seconds.
+- Lifts its front legs to help allied mobs climb up and over a barrier.
+
+## Implementation status
+
+The server-side threat tracker, difficulty presets, and mod dependency metadata are implemented. The tracker credits player-attributed kills and persists recent history with the world save. Raid scheduling, spawning (including Tier 5 leaders and guards), stronghold detection, the beacon, rifts, terrain attacks, AI, and new creature assets remain to be implemented. The Hivequeen's escalation roster and which encounter units count as Tier 2 still need definition.
+
+A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
+
+Juxtiel has 12,000 HP. His Sanzu Rift releases one wild animal or, 10% of the time, a trader. The visitor despawns after 15 minutes.
