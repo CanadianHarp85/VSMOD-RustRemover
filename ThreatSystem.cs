@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace RustRemover;
@@ -44,10 +45,29 @@ public sealed class ThreatSystem : ModSystem
         public string Difficulty { get; set; } = "medium";
     }
 
+    public override void AssetsFinalize(ICoreAPI core)
+    {
+        if (core is not ICoreServerAPI server) return;
+        api = server;
+        LoadDifficulty();
+        ApplySpawnDifficulty();
+    }
+
+    private void ApplySpawnDifficulty()
+    {
+        if (InitialSpawnMultiplier == 1) return;
+        var adjusted = new HashSet<RuntimeSpawnConditions>(ReferenceEqualityComparer.Instance);
+        foreach (var type in api.World.EntityTypes)
+        {
+            if (GetFaction(type.Code) == null || type.Server?.SpawnConditions?.Runtime is not { } runtime ||
+                !adjusted.Add(runtime)) continue;
+            runtime.Chance = Math.Min(1, runtime.Chance * InitialSpawnMultiplier);
+        }
+    }
+
     public override void StartServerSide(ICoreServerAPI server)
     {
         api = server;
-        LoadDifficulty();
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += Save;
         api.Event.OnEntityDeath += OnDeath;
@@ -66,8 +86,8 @@ public sealed class ThreatSystem : ModSystem
         double now = api.World.Calendar.TotalDays;
         foreach (var (tier, requiredKills, days) in Thresholds)
         {
-            int score = kills.Where(kill => kill.Faction == faction
-                && kill.Day >= now - days && kill.Day <= now).Sum(kill => kill.Weight);
+            long score = kills.Where(kill => kill.Faction == faction
+                && kill.Day >= now - days && kill.Day <= now).Sum(kill => (long)kill.Weight);
             if (score >= requiredKills)
                 return tier;
         }
@@ -126,17 +146,30 @@ public sealed class ThreatSystem : ModSystem
             return;
 
         var now = api.World.Calendar.TotalDays;
+        int previous = GetTier(uid, faction);
         if (!history.TryGetValue(uid, out var kills))
             history[uid] = kills = [];
 
         kills.RemoveAll(kill => kill.Day < now - HistoryDays);
-        int weight = entity.WatchedAttributes.GetInt("rustremover.unitTier") switch
+        kills.Add(new Kill(faction, now, KillWeight(entity)));
+        int current = GetTier(uid, faction);
+        if (current > previous && player.Player is IServerPlayer serverPlayer)
+            serverPlayer.SendMessage(GlobalConstants.GeneralChatGroup,
+                Lang.GetL(serverPlayer.LanguageCode, "rustremover:notice-threat-tier",
+                    Lang.GetL(serverPlayer.LanguageCode, $"rustremover:faction-{faction.ToString().ToLowerInvariant()}"), current),
+                EnumChatType.Notification);
+    }
+
+    private static int KillWeight(Entity entity)
+    {
+        int defaultTier = entity.Code is { Domain: "rustremover",
+            Path: "drifter-soldier" or "shiver-troop" or "bowtorn-soldier" or "locust-grunt" } ? 1 : 0;
+        return entity.WatchedAttributes.GetInt("rustremover.unitTier", defaultTier) switch
         {
             1 => 2,
             2 => 4,
             _ => 1
         };
-        kills.Add(new Kill(faction, now, weight));
     }
 
     internal static RaidFaction? GetFaction(AssetLocation? code)
@@ -150,10 +183,10 @@ public sealed class ThreatSystem : ModSystem
             return path switch
             {
                 "bulk" => RaidFaction.Rust,
-                "wish" or "zoyette" => RaidFaction.Haunted,
+                "wish" or "zoyette" or "ponder" or "dark-seraph" => RaidFaction.Haunted,
                 "crumb" or "crumb-gloop" or "heist" or "tamper" or "thieflet" or "witness" => RaidFaction.Void,
                 "kuleyda" or "kuleyda-nihlium" or "red-scarab" or "felmite" or "lankbug" or "lankbug-baby" => RaidFaction.Insect,
-                "glirt" or "sod" or "tiollic" or "royal-razorback-male" or "shroomlord" => RaidFaction.Fungal,
+                "glirt" or "sod" or "tiollic" or "royal-razorback-male" or "shroomlord" or "pudcap" => RaidFaction.Fungal,
                 "archvalkoyev" or "resolute-valkoyev" or "tungster" or "evergrowth-seraph"
                     or "seraph-survivor" => RaidFaction.Temporal,
                 _ => null
