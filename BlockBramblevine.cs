@@ -15,6 +15,18 @@ public sealed class BlockBramblevine : BlockVines
         world = api.World;
     }
 
+    public override void OnNeighbourBlockChange(IWorldAccessor world, BlockPos pos, BlockPos neighbor)
+    {
+        string side = Code.Path[(Code.Path.LastIndexOf('-') + 1)..];
+        if (SupportsHanging(world.BlockAccessor.GetBlock(pos.UpCopy()).Code, side)) return;
+        base.OnNeighbourBlockChange(world, pos, neighbor);
+    }
+
+    internal static bool SupportsHanging(AssetLocation? code, string? side) =>
+        code is { Domain: "game" } && code.Path.StartsWith("leavesbranchy-", StringComparison.Ordinal) &&
+        code.Path.EndsWith("-duskwood", StringComparison.Ordinal) ||
+        side != null && code is { Domain: "rustremover" } && code.Path == $"bramblevine-section-{side}";
+
     public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer? player, float dropQuantityMultiplier = 1)
         => world.GetBlock(DropCode) is { } block ? [new ItemStack(block)] : [];
 
