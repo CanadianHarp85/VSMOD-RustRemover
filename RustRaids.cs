@@ -1,0 +1,292 @@
+using System.Text.Json;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+using Vintagestory.GameContent;
+
+namespace RustRemover;
+
+public sealed class RustRaids : ModSystem
+{
+    private const string SaveKey = "rustremover.raid-cooldowns";
+    private const string RaidKey = "rustremover.raid";
+    private const int SurfaceSearchSteps = 20;
+    private static readonly AssetLocation[] Roster =
+        [new("game:drifter-normal"), new("game:shiver-surface"), new("game:bowtorn-surface")];
+    private readonly Dictionary<string, long> retryAfter = new();
+    private Dictionary<string, double> lastRaid = new();
+    private ICoreServerAPI api = null!;
+    private ThreatSystem threat = null!;
+    private Strongholds strongholds = null!;
+
+    public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
+
+    public override void Start(ICoreAPI core)
+    {
+        if (!AiTaskRegistry.TaskCodes.ContainsKey(typeof(AiTaskRaidStronghold)))
+            AiTaskRegistry.Register<AiTaskRaidStronghold>(AiTaskRaidStronghold.TaskCode);
+    }
+
+    public override void StartServerSide(ICoreServerAPI server)
+    {
+        api = server;
+        threat = api.ModLoader.GetModSystem<ThreatSystem>();
+        strongholds = api.ModLoader.GetModSystem<Strongholds>();
+        api.Event.SaveGameLoaded += Load;
+        api.Event.GameWorldSave += () =>
+            api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(lastRaid));
+        api.Event.OnEntityLoaded += AttachRaidTask;
+        api.Event.RegisterGameTickListener(Tick, 5000);
+        api.Event.PlayerDisconnect += player => retryAfter.Remove(player.PlayerUID);
+    }
+
+    private void Load()
+    {
+        if (api.WorldManager.SaveGame.GetData(SaveKey) is not { } bytes) return;
+        try { lastRaid = JsonSerializer.Deserialize<Dictionary<string, double>>(bytes) ?? new(); }
+        catch (JsonException error) { api.Logger.Warning("[rustremover] Could not load raid cooldowns: {0}", error.Message); }
+    }
+
+    private static bool CanRaid(int tier, double day, double last) => tier >= 3 && day - last >= 1;
+
+    private void Tick(float dt)
+    {
+        var world = api.World;
+        long now = world.ElapsedMilliseconds;
+        double day = world.Calendar.TotalDays;
+        long unix = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var active = world.LoadedEntities.Values.Where(entity =>
+            entity.Alive && entity.Attributes.GetTreeAttribute(RaidKey) != null).ToArray();
+        foreach (var entity in active)
+            if (entity.Attributes.GetTreeAttribute(RaidKey).GetLong("until") <= unix)
+                entity.Die(EnumDespawnReason.Expire);
+        foreach (var player in world.AllOnlinePlayers.OfType<IServerPlayer>())
+        {
+            string uid = player.PlayerUID;
+            if (player is not { ConnectionState: EnumClientState.Playing } ||
+                player.WorldData.CurrentGameMode != EnumGameMode.Survival ||
+                player.Entity is not { Alive: true, Teleporting: false } entity ||
+                retryAfter.GetValueOrDefault(uid) > now ||
+                !CanRaid(threat.GetTier(uid, RaidFaction.Rust), day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity)))
+                continue;
+            if (strongholds.GetAnchor(uid)?.Site is not { Dimension: 0 } home || entity.Pos.Dimension != home.Dimension)
+                continue;
+            var anchor = home.Position();
+            var center = Center(anchor);
+            if (entity.Pos.XYZ.SquareDistanceTo(center) > 24 * 24 ||
+                active.Any(raider => raider.Alive && raider.Pos.Dimension == anchor.dimension &&
+                    raider.Pos.XYZ.SquareDistanceTo(center) < 36 * 36)) continue;
+            retryAfter[uid] = now + 60_000;
+            var group = FindGroup(anchor, entity.Pos.XYZ, world.Rand.Next(3, 6));
+            if (!SpawnGroup(group, anchor, unix + 600_000)) continue;
+            lastRaid[uid] = day;
+            player.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup,
+                Vintagestory.API.Config.Lang.GetL(player.LanguageCode, "rustremover:notice-rust-raid"), EnumChatType.Notification);
+            // Only one new raiding party per tick, even if several players share a stronghold.
+            break;
+        }
+    }
+
+    private List<BlockPos> FindGroup(BlockPos anchor, Vec3d player, int count)
+    {
+        var world = api.World;
+        var blocks = world.BlockAccessor;
+        var group = new List<BlockPos>();
+        for (int attempt = 0; attempt < 24 && group.Count == 0; attempt++)
+        {
+            double angle = world.Rand.NextDouble() * Math.Tau;
+            int distance = world.Rand.Next(16, 23);
+            var center = anchor.AddCopy((int)Math.Round(Math.Cos(angle) * distance), 0, (int)Math.Round(Math.Sin(angle) * distance));
+            if (!Loaded(blocks, center)) continue;
+            center.Y = blocks.GetRainMapHeightAt(center) + 1;
+            for (int x = -2; x <= 2 && group.Count < count; x++)
+            for (int z = -2; z <= 2 && group.Count < count; z++)
+            {
+                var site = center.AddCopy(x, 0, z);
+                if (!Loaded(blocks, site)) continue;
+                site.Y = blocks.GetRainMapHeightAt(site) + 1;
+                if (Math.Abs(site.Y - center.Y) <= 1 && Center(site).SquareDistanceTo(player) >= 12 * 12 &&
+                    HasSurfaceAccess(blocks, site)) group.Add(site);
+            }
+            if (group.Count < count) group.Clear();
+        }
+        return group;
+    }
+
+    private bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until)
+    {
+        if (sites.Count < 3) return false;
+        var group = new List<Entity>();
+        for (int i = 0; i < sites.Count; i++)
+        {
+            var type = api.World.GetEntityType(Roster[i % Roster.Length]);
+            if (type == null) return false;
+            var entity = api.World.ClassRegistry.CreateEntity(type);
+            if (entity == null) return false;
+            entity.Pos.SetPosWithDimension(Center(sites[i]));
+            entity.Attributes.SetAttribute(RaidKey, new TreeAttribute());
+            var order = entity.Attributes.GetTreeAttribute(RaidKey);
+            order.SetInt("x", anchor.X);
+            order.SetInt("y", anchor.Y);
+            order.SetInt("z", anchor.Z);
+            order.SetInt("dimension", anchor.dimension);
+            order.SetLong("until", until);
+            group.Add(entity);
+        }
+        foreach (var entity in group)
+        {
+            api.World.SpawnEntity(entity);
+            AttachRaidTask(entity);
+        }
+        return true;
+    }
+
+    private void AttachRaidTask(Entity entity)
+    {
+        if (entity is not EntityAgent { Alive: true } agent ||
+            agent.Attributes.GetTreeAttribute(RaidKey) is not { } order) return;
+        if (order.GetLong("until") <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
+        {
+            api.Event.EnqueueMainThreadTask(() => { if (agent.Alive) agent.Die(EnumDespawnReason.Expire); }, "rustremover-expire-raid");
+            return;
+        }
+        var manager = agent.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager;
+        if (manager == null || manager.AllTasks.Any(task => task is AiTaskRaidStronghold)) return;
+        var anchor = new BlockPos(order.GetInt("x"), order.GetInt("y"), order.GetInt("z"), order.GetInt("dimension"));
+        var task = new AiTaskRaidStronghold(agent, anchor);
+        manager.AddTask(task);
+        task.AfterInitialize();
+    }
+
+    internal static Vec3d Center(BlockPos pos) => new(pos.X + .5, pos.InternalY, pos.Z + .5);
+
+    internal static bool Loaded(IBlockAccessor blocks, BlockPos pos) =>
+        pos.Y >= 0 && pos.Y < blocks.MapSizeY && blocks.IsValidPos(pos) && blocks.GetChunkAtBlockPos(pos) != null;
+
+    private static bool Clear(IBlockAccessor blocks, BlockPos pos, bool allowDoor)
+    {
+        if (!Loaded(blocks, pos) || blocks.GetBlock(pos, BlockLayersAccess.Fluid).Id != 0) return false;
+        var solid = blocks.GetBlock(pos, BlockLayersAccess.Solid);
+        return (allowDoor && Strongholds.PointOfInterest(solid) == "door") ||
+            solid.GetCollisionBoxes(blocks, pos) is not { Length: > 0 };
+    }
+
+    internal static bool Walkable(IBlockAccessor blocks, BlockPos feet, bool allowDoor)
+    {
+        var floor = feet.DownCopy();
+        return Clear(blocks, feet, allowDoor) && Clear(blocks, feet.UpCopy(), allowDoor) &&
+            Loaded(blocks, floor) && blocks.GetBlock(floor, BlockLayersAccess.Solid).SideSolid[BlockFacing.UP.Index];
+    }
+
+    private static bool HasSurfaceAccess(IBlockAccessor blocks, BlockPos site)
+    {
+        if (!Walkable(blocks, site, false)) return false;
+        var queue = new Queue<(BlockPos Pos, int Steps)>();
+        var seen = new HashSet<BlockPos> { site };
+        queue.Enqueue((site, 0));
+        while (queue.TryDequeue(out var node))
+        {
+            var (pos, steps) = node;
+            if (pos.Y > blocks.GetRainMapHeightAt(pos)) return true;
+            if (steps >= SurfaceSearchSteps) continue;
+            foreach (var face in BlockFacing.HORIZONTALS)
+            for (int y = -1; y <= 1; y++)
+            {
+                var next = pos.AddCopy(face).Add(0, y, 0);
+                if (seen.Contains(next) || (y > 0 && !Clear(blocks, pos.UpCopy(2), true)) ||
+                    (y < 0 && !Clear(blocks, next.UpCopy(2), true)) || !Walkable(blocks, next, true)) continue;
+                seen.Add(next);
+                queue.Enqueue((next, steps + 1));
+            }
+        }
+        return false;
+    }
+}
+
+internal sealed class AiTaskRaidStronghold : AiTaskBase
+{
+    internal const string TaskCode = "rustremover-raid-stronghold";
+    private readonly BlockPos anchor;
+    private Vec3d? goal;
+    private bool finished;
+
+    internal AiTaskRaidStronghold(EntityAgent agent, BlockPos anchor)
+        : base(agent, JsonObject.FromJson("{}"), JsonObject.FromJson("{}"))
+    {
+        this.anchor = anchor;
+        Id = TaskCode;
+        Priority = 1.4f;
+        Slot = 0;
+        MinCooldownMs = 5000;
+        MaxCooldownMs = 8000;
+        timeout = TimeSpan.FromSeconds(35);
+    }
+
+    public override bool ShouldExecute()
+    {
+        if (IsOnCooldown() || !entity.Alive || entity.Pos.Dimension != anchor.dimension) return false;
+        goal = FindGoal();
+        if (goal != null && entity.Pos.XYZ.SquareDistanceTo(goal) > 2.25) return true;
+        ResetCooldown();
+        return false;
+    }
+
+    private Vec3d? FindGoal()
+    {
+        var blocks = world.BlockAccessor;
+        Vec3d? best = null;
+        double bestDistance = double.MaxValue;
+        for (int x = -7; x <= 7; x++)
+        for (int z = -7; z <= 7; z++)
+        for (int y = -2; y <= 2; y++)
+        {
+            var site = anchor.AddCopy(x, y, z);
+            if (!RustRaids.Loaded(blocks, site) || Strongholds.PointOfInterest(blocks.GetBlock(site)) == null) continue;
+            foreach (var face in BlockFacing.HORIZONTALS)
+            {
+                var feet = site.AddCopy(face);
+                if (!RustRaids.Walkable(blocks, feet, false)) continue;
+                var position = RustRaids.Center(feet);
+                double distance = entity.Pos.XYZ.SquareDistanceTo(position);
+                if (distance >= bestDistance) continue;
+                bestDistance = distance;
+                best = position;
+            }
+        }
+        foreach (var animal in world.GetEntitiesAround(RustRaids.Center(anchor), 7, 3,
+            candidate => candidate.Pos.Dimension == anchor.dimension && Strongholds.IsLivestock(candidate)))
+        {
+            double distance = entity.Pos.XYZ.SquareDistanceTo(animal.Pos.XYZ);
+            if (distance >= bestDistance) continue;
+            bestDistance = distance;
+            best = animal.Pos.XYZ;
+        }
+        if (best != null) return best;
+        var entrance = anchor.Copy();
+        for (int y = 1; y >= -2; y--)
+        {
+            entrance.Y = anchor.Y + y;
+            if (RustRaids.Walkable(blocks, entrance, false)) return RustRaids.Center(entrance);
+        }
+        return null;
+    }
+
+    public override void StartExecute()
+    {
+        base.StartExecute();
+        finished = !pathTraverser.NavigateTo_Async(goal, .031f, 1.2f, Stop, Stop, Stop);
+    }
+
+    private void Stop() => finished = true;
+
+    public override bool ContinueExecute(float dt) =>
+        base.ContinueExecute(dt) && !finished && entity.Pos.Dimension == anchor.dimension && !timeoutExceeded();
+
+    public override void FinishExecute(bool cancelled)
+    {
+        base.FinishExecute(cancelled);
+        pathTraverser.Stop();
+    }
+}

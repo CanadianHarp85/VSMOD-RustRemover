@@ -1,4 +1,5 @@
 {
+  "notice-rust-raid": "A Rust raid is approaching your stronghold.",
   "block-homebeacon": "Home Beacon",
   "blockdesc-homebeacon": "While sleeping within 16 blocks of a placed Home Beacon, you recover health.",
   "notice-threat-tier": "The {0} faction now considers you a Tier {1} threat.",
