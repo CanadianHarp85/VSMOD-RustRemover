@@ -16,7 +16,10 @@ public sealed class RustRaids : ModSystem
     private const int SurfaceSearchSteps = 20;
     private static readonly AssetLocation[] Roster =
         [new("game:drifter-normal"), new("game:shiver-surface"), new("game:bowtorn-surface")];
+    private static readonly AssetLocation[] Organized =
+        [new("rustremover:drifter-soldier"), new("rustremover:shiver-troop"), new("rustremover:bowtorn-soldier")];
     private readonly Dictionary<string, long> retryAfter = new();
+    private readonly Dictionary<string, long> patrolAfter = new();
     private Dictionary<string, double> lastRaid = new();
     private ICoreServerAPI api = null!;
     private ThreatSystem threat = null!;
@@ -40,7 +43,11 @@ public sealed class RustRaids : ModSystem
             api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(lastRaid));
         api.Event.OnEntityLoaded += AttachRaidTask;
         api.Event.RegisterGameTickListener(Tick, 5000);
-        api.Event.PlayerDisconnect += player => retryAfter.Remove(player.PlayerUID);
+        api.Event.PlayerDisconnect += player =>
+        {
+            retryAfter.Remove(player.PlayerUID);
+            patrolAfter.Remove(player.PlayerUID);
+        };
     }
 
     private void Load()
@@ -68,10 +75,12 @@ public sealed class RustRaids : ModSystem
             string uid = player.PlayerUID;
             if (player is not { ConnectionState: EnumClientState.Playing } ||
                 player.WorldData.CurrentGameMode != EnumGameMode.Survival ||
-                player.Entity is not { Alive: true, Teleporting: false } entity ||
-                retryAfter.GetValueOrDefault(uid) > now ||
-                !CanRaid(threat.GetTier(uid, RaidFaction.Rust), day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity)))
+                player.Entity is not { Alive: true, Teleporting: false } entity || entity.Pos.Dimension != 0)
                 continue;
+            int tier = threat.GetTier(uid, RaidFaction.Rust);
+            TryPatrol(uid, entity, tier, now);
+            if (retryAfter.GetValueOrDefault(uid) > now ||
+                !CanRaid(tier, day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity))) continue;
             if (strongholds.GetAnchor(uid)?.Site is not { Dimension: 0 } home || entity.Pos.Dimension != home.Dimension)
                 continue;
             var anchor = home.Position();
@@ -90,7 +99,39 @@ public sealed class RustRaids : ModSystem
         }
     }
 
-    private List<BlockPos> FindGroup(BlockPos anchor, Vec3d player, int count)
+    private void TryPatrol(string uid, EntityPlayer player, int tier, long now)
+    {
+        if (tier < 1 || patrolAfter.GetValueOrDefault(uid) > now) return;
+        patrolAfter[uid] = now + 60_000;
+        var world = api.World;
+        if (world.Rand.NextDouble() >= threat.InitialSpawnMultiplier / (tier == 1 ? 6 : 4) ||
+            world.GetEntitiesAround(player.Pos.XYZ, 40, 16, entity => entity.Alive &&
+                entity.Pos.Dimension == player.Pos.Dimension && Organized.Contains(entity.Code)).Length != 0) return;
+        int organizedCount = PatrolSize(tier, world.Rand);
+        var sites = FindGroup(player.Pos.AsBlockPos, player.Pos.XYZ, organizedCount + (tier >= 2 ? 1 : 0), dark: true);
+        SpawnPatrol(sites, organizedCount);
+    }
+
+    private static int PatrolSize(int tier, Random random) => tier < 1 ? 0 : tier == 1 ? 1 : random.Next(2, 6);
+
+    private bool SpawnPatrol(List<BlockPos> sites, int organizedCount)
+    {
+        if (organizedCount < 1 || sites.Count < organizedCount) return false;
+        int first = api.World.Rand.Next(Organized.Length);
+        var group = new List<Entity>();
+        for (int i = 0; i < sites.Count; i++)
+        {
+            bool organized = i < organizedCount;
+            var entity = CreateUnit((organized ? Organized : Roster)[(first + i) % Roster.Length], sites[i]);
+            if (entity == null) return false;
+            if (organized) entity.WatchedAttributes.SetInt(UnitTierKey, organizedCount == 1 ? 1 : 2);
+            group.Add(entity);
+        }
+        foreach (var entity in group) api.World.SpawnEntity(entity);
+        return true;
+    }
+
+    private List<BlockPos> FindGroup(BlockPos anchor, Vec3d player, int count, bool dark = false)
     {
         var world = api.World;
         var blocks = world.BlockAccessor;
@@ -108,8 +149,9 @@ public sealed class RustRaids : ModSystem
                 var site = center.AddCopy(x, 0, z);
                 if (!Loaded(blocks, site)) continue;
                 site.Y = blocks.GetRainMapHeightAt(site) + 1;
-                if (Math.Abs(site.Y - center.Y) <= 1 && Center(site).SquareDistanceTo(player) >= 12 * 12 &&
-                    HasSurfaceAccess(blocks, site)) group.Add(site);
+                if (Math.Abs(site.Y - center.Y) > 1 || Center(site).SquareDistanceTo(player) < 12 * 12 ||
+                    !HasSurfaceAccess(blocks, site) || !Clear(blocks, site.UpCopy(2), false)) continue;
+                if (!dark || blocks.GetLightLevel(site, EnumLightLevelType.MaxLight) <= 7) group.Add(site);
             }
             if (group.Count < count) group.Clear();
         }
@@ -123,11 +165,9 @@ public sealed class RustRaids : ModSystem
         string wave = Guid.NewGuid().ToString("N");
         for (int i = 0; i < sites.Count; i++)
         {
-            var type = api.World.GetEntityType(Roster[i % Roster.Length]);
-            if (type == null) return false;
-            var entity = api.World.ClassRegistry.CreateEntity(type);
+            var code = i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] : Roster[i % Roster.Length];
+            var entity = CreateUnit(code, sites[i]);
             if (entity == null) return false;
-            entity.Pos.SetPosWithDimension(Center(sites[i]));
             entity.Attributes.SetAttribute(RaidKey, new TreeAttribute());
             var order = entity.Attributes.GetTreeAttribute(RaidKey);
             order.SetInt("x", anchor.X);
@@ -149,6 +189,14 @@ public sealed class RustRaids : ModSystem
             AttachRaidTask(entity);
         }
         return true;
+    }
+
+    private Entity? CreateUnit(AssetLocation code, BlockPos site)
+    {
+        var type = api.World.GetEntityType(code);
+        var entity = type == null ? null : api.World.ClassRegistry.CreateEntity(type);
+        entity?.Pos.SetPosWithDimension(Center(site));
+        return entity;
     }
 
     private void AttachRaidTask(Entity entity)
