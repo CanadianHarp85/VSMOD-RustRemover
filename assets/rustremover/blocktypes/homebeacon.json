@@ -1,0 +1,19 @@
+{
+  "code": "homebeacon",
+  "blockmaterial": "Stone",
+  "shape": { "base": "game:block/basic/cube" },
+  "textures": {
+    "all": { "base": "game:block/glass/leaded-brown" },
+    "up": { "base": "game:block/glass/yellow" }
+  },
+  "lightHsv": [5, 3, 8],
+  "lightAbsorption": 1,
+  "creativeinventory": { "general": ["*"], "decorative": ["*"] },
+  "resistance": 2,
+  "sounds": {
+    "place": "game:block/glass",
+    "break": "game:block/glass",
+    "hit": "game:block/stone",
+    "walk": "game:walk/stone"
+  }
+}

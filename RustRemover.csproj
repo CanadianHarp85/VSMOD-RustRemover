@@ -25,6 +25,10 @@
       <HintPath>$(VintageStoryPath)/Mods/VSSurvivalMod.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(VintageStoryPath)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <None Update="modinfo.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="assets/**/*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
