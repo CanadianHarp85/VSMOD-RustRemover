@@ -109,7 +109,8 @@ public sealed class HauntedTrees : ModSystem
 
     private static bool TryGrowTrunk(IBlockAccessor blocks, BlockPos origin, int height, int crownTop, int trunk, string wood)
     {
-        if (!blocks.IsValidPos(origin) || !blocks.IsValidPos(origin.UpCopy(crownTop)) ||
+        if (origin.Y < 0 || (long)origin.Y + crownTop >= blocks.MapSizeY ||
+            !blocks.IsValidPos(origin) || !blocks.IsValidPos(origin.UpCopy(crownTop)) ||
             blocks.GetBlock(origin, BlockLayersAccess.Fluid).Id != 0)
             return false;
 
