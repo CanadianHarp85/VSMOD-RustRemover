@@ -1,4 +1,7 @@
 {
+  "entity-drifter-soldier": "Drifter Soldier",
+  "entity-shiver-troop": "Shiver Troop",
+  "entity-bowtorn-soldier": "Bowtorn Soldier",
   "notice-rust-raid": "A Rust raid is approaching your stronghold.",
   "block-homebeacon": "Home Beacon",
   "blockdesc-homebeacon": "While sleeping within 16 blocks of a placed Home Beacon, you recover health.",

@@ -1,0 +1,156 @@
+{
+  "code": "bowtorn-soldier",
+  "class": "EntityAgent",
+  "tags": [
+    "rust-creature",
+    "habitat-land"
+  ],
+  "canClimb": true,
+  "hitboxSize": {
+    "x": 0.7,
+    "y": 2.3
+  },
+  "eyeHeight": 1.8,
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:entity/lore/bowtorn/surface"
+    },
+    "textures": {
+      "skin": {
+        "base": "game:entity/lore/bowtorn/surface2"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk"
+      },
+      {
+        "code": "run",
+        "animation": "run"
+      },
+      {
+        "code": "stab",
+        "animation": "stab"
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "turret",
+        "animation": "turret"
+      },
+      {
+        "code": "load",
+        "animation": "load"
+      },
+      {
+        "code": "hold",
+        "animation": "hold"
+      },
+      {
+        "code": "unload",
+        "animation": "unload"
+      },
+      {
+        "code": "reload",
+        "animation": "reload"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 18,
+        "currenthealth": 18
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 3
+      },
+      { "code": "despawn", "minPlayerDistance": 48, "minSeconds": 60 },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "damage": 2.5,
+            "damageTier": 0,
+            "mincooldown": 600,
+            "maxcooldown": 1400,
+            "damagePlayerAtMs": 380,
+            "attackDurationMs": 900,
+            "animation": "stab"
+          },
+          {
+            "code": "turretmode",
+            "priority": 2,
+            "sensingRange": 29,
+            "firingRangeMin": 13,
+            "firingRangeMax": 26,
+            "abortRange": 12,
+            "projectileDamage": 5.5,
+            "projectileDamageTier": 0,
+            "projectileCode": "game:bowtornprojectile"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "seekingRange": 20,
+            "movespeed": 0.025,
+            "animation": "run",
+            "mincooldown": 400,
+            "maxcooldown": 800
+          },
+          {
+            "code": "wander",
+            "priority": 1,
+            "movespeed": 0.014,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}
