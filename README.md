@@ -74,6 +74,8 @@ Archfelkoy uses a weaker red Smite with seven strikes rotating around it and a s
 
 A Resolute portal within six blocks of a placed Stability Beacon rolls once for a 1-in-50 chance to spawn a standard Archvalkoyev.
 
+Run `/rustthreat` to see your current threat tier for all seven factions.
+
 ## Difficulty
 
 On first startup, the server writes `ModConfig/rustremover.json` with `"Difficulty": "medium"`. Edit that value and restart the server to change presets.
@@ -119,7 +121,7 @@ A slow, four-legged rusted machine shaped like a beetle. Its collision footprint
 
 ## Implementation status
 
-The server-side threat tracker, difficulty presets, and mod dependency metadata are implemented. The tracker credits player-attributed kills and persists recent history with the world save. Raid scheduling, spawning (including Tier 5 leaders and guards), stronghold detection, the beacon, rifts, terrain attacks, AI, and new creature assets remain to be implemented. The Hivequeen's escalation roster and which encounter units count as Tier 2 still need definition.
+The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Raid scheduling, faction spawn modifiers, Tier 5 encounters, stronghold tracking, and Home Beacon gameplay are still pending.
 
 A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
 
