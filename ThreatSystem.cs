@@ -33,6 +33,7 @@ public sealed class ThreatSystem : ModSystem
     private ICoreServerAPI api = null!;
     private Dictionary<string, List<Kill>> history = new();
     private int startingTier;
+    private byte[]? unreadableHistory;
 
     public double InitialSpawnMultiplier { get; private set; } = 1.0;
 
@@ -50,6 +51,11 @@ public sealed class ThreatSystem : ModSystem
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += Save;
         api.Event.OnEntityDeath += OnDeath;
+        api.ChatCommands.Create("rustthreat")
+            .WithDescription("Show your current RustRemover threat tier by faction")
+            .RequiresPrivilege(Privilege.chat)
+            .RequiresPlayer()
+            .HandleWith(args => TextCommandResult.Success(string.Join(", ", GetThreatLevels(args.Caller.Player.PlayerUID))));
     }
 
     public int GetTier(string playerUid, RaidFaction faction)
@@ -69,9 +75,22 @@ public sealed class ThreatSystem : ModSystem
         return startingTier;
     }
 
+    internal string[] GetThreatLevels(string playerUid) => Enum.GetValues<RaidFaction>()
+        .Select(faction => $"{faction} {GetTier(playerUid, faction)}")
+        .ToArray();
+
     private void LoadDifficulty()
     {
-        Config? config = api.LoadModConfig<Config>(ConfigFile);
+        Config? config;
+        try
+        {
+            config = api.LoadModConfig<Config>(ConfigFile);
+        }
+        catch (Exception error) when (error is IOException or Newtonsoft.Json.JsonException)
+        {
+            api.Logger.Warning("[rustremover] Could not read {0}; using medium: {1}", ConfigFile, error.Message);
+            config = new Config();
+        }
         if (config is null)
         {
             config = new Config();
@@ -170,10 +189,35 @@ public sealed class ThreatSystem : ModSystem
         return null;
     }
 
+    internal static Dictionary<string, List<Kill>> ReadHistory(byte[] data)
+    {
+        var rows = JsonSerializer.Deserialize<Dictionary<string, List<Kill>?>>(data)
+            ?? new Dictionary<string, List<Kill>?>();
+        var result = new Dictionary<string, List<Kill>>();
+        foreach (var (player, kills) in rows)
+        {
+            if (string.IsNullOrWhiteSpace(player) || kills == null) continue;
+            var valid = kills.Where(kill => kill != null && double.IsFinite(kill.Day) &&
+                Enum.IsDefined(kill.Faction) && kill.Weight is 1 or 2 or 4).ToList();
+            if (valid.Count > 0) result.Add(player, valid);
+        }
+        return result;
+    }
+
     private void Load()
     {
         byte[]? data = api.WorldManager.SaveGame.GetData(SaveKey);
-        history = data is null ? new() : JsonSerializer.Deserialize<Dictionary<string, List<Kill>>>(data) ?? new();
+        unreadableHistory = null;
+        try
+        {
+            history = data is null ? new() : ReadHistory(data);
+        }
+        catch (JsonException error)
+        {
+            history = new();
+            unreadableHistory = data;
+            api.Logger.Warning("[rustremover] Threat history is unreadable and will be backed up: {0}", error.Message);
+        }
     }
 
     private void Save()
@@ -186,6 +230,13 @@ public sealed class ThreatSystem : ModSystem
                 history.Remove(uid);
         }
 
+        if (unreadableHistory != null)
+        {
+            string backup = $"{SaveKey}.backup.{Guid.NewGuid():N}";
+            api.WorldManager.SaveGame.StoreData(backup, unreadableHistory);
+            unreadableHistory = null;
+            api.Logger.Warning("[rustremover] Preserved unreadable threat history under {0}.", backup);
+        }
         api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(history));
     }
 
