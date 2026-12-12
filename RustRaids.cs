@@ -11,7 +11,8 @@ namespace RustRemover;
 public sealed class RustRaids : ModSystem
 {
     private const string SaveKey = "rustremover.raid-cooldowns";
-    private const string RaidKey = "rustremover.raid";
+    internal const string RaidKey = "rustremover.raid";
+    internal const string UnitTierKey = "rustremover.unitTier";
     private const int SurfaceSearchSteps = 20;
     private static readonly AssetLocation[] Roster =
         [new("game:drifter-normal"), new("game:shiver-surface"), new("game:bowtorn-surface")];
@@ -119,6 +120,7 @@ public sealed class RustRaids : ModSystem
     {
         if (sites.Count < 3) return false;
         var group = new List<Entity>();
+        string wave = Guid.NewGuid().ToString("N");
         for (int i = 0; i < sites.Count; i++)
         {
             var type = api.World.GetEntityType(Roster[i % Roster.Length]);
@@ -133,6 +135,12 @@ public sealed class RustRaids : ModSystem
             order.SetInt("z", anchor.Z);
             order.SetInt("dimension", anchor.dimension);
             order.SetLong("until", until);
+            order.SetString("wave", wave);
+            if (i == 0)
+            {
+                entity.WatchedAttributes.SetInt(UnitTierKey, 1);
+                order.SetBool("breakWood", api.World.Rand.Next(20) == 0);
+            }
             group.Add(entity);
         }
         foreach (var entity in group)

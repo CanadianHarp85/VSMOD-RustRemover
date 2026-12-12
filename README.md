@@ -92,6 +92,8 @@ The starting tier acts as a floor for rolling threat scores. The multipliers adj
 
 Starting at Rust Tier 3, an Overworld player near their stronghold can trigger a group of three to five Drifters, Shivers, and Bowtorns. They arrive together on nearby surface ground and path toward the closest stronghold point of interest. Each player has a one-game-day cooldown, and surviving raiders expire after ten real minutes. The spawn validator checks for a walkable path to the surface within 20 steps and treats doors as traversable.
 
+Each wave has one Tier 1 raider with a 1-in-20 chance to break wood. Tier 0 raiders can break a light after more than four continuous seconds within three blocks of both the light and a Tier 1 raider from the same wave. Tier 1 raiders can also destroy bloomeries and catch fire when they break a lit one.
+
 Drifter Priests wear red and sacrifice themselves in an explosion to open a rift. At most two Priest-created rifts may be active at a time. A Priest may spawn at most once every 12 minutes.
 
 During a raid, a Shivering Tamer tries to enter the targeted stronghold and release four wolves that immediately aggro on the player. The raid state gates the release.
@@ -121,7 +123,7 @@ A slow, four-legged rusted machine shaped like a beetle. Its collision footprint
 
 ## Implementation status
 
-The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Organized raid specialists, block sabotage, and Tier 5 encounters are still pending.
+The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Named organized raid units, Tier 4 specialists, and Tier 5 encounters are still pending.
 
 A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
 

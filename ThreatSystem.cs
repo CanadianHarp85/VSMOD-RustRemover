@@ -164,7 +164,7 @@ public sealed class ThreatSystem : ModSystem
     {
         int defaultTier = entity.Code is { Domain: "rustremover",
             Path: "drifter-soldier" or "shiver-troop" or "bowtorn-soldier" or "locust-grunt" } ? 1 : 0;
-        return entity.WatchedAttributes.GetInt("rustremover.unitTier", defaultTier) switch
+        return entity.WatchedAttributes.GetInt(RustRaids.UnitTierKey, defaultTier) switch
         {
             1 => 2,
             2 => 4,
