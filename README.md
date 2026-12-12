@@ -98,7 +98,7 @@ During a raid, a Shivering Tamer tries to enter the targeted stronghold and rele
 
 ## Player Stronghold
 
-Players can place a Home Beacon for regeneration while sleeping. Record sleep locations, Home Beacons, and locations where a player idles or stays within a 10×10 area for more than three minutes. Detect rooms and trunks as stronghold evidence.
+Craft a Home Beacon from plain glass, a lit torch, and granite cobblestone. Sleeping within 16 blocks of a placed beacon restores 0.1 HP per second. The world saves each player's placed beacons, latest bed used, and latest 10×10 area occupied for more than three minutes. Enclosed rooms and nearby trunks are recorded as evidence. The stronghold anchor prefers the latest placed beacon, then the most recent bed, then the activity site.
 
 Raid points of interest include watermills, waterwheels, light sources, beds, doors, trunks, crates, livestock, Home Beacons, and bloomeries. A mob that destroys a bloomery catches fire if the bloomery was lit at the time it was destroyed.
 
@@ -121,7 +121,7 @@ A slow, four-legged rusted machine shaped like a beetle. Its collision footprint
 
 ## Implementation status
 
-The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Raid scheduling, Tier 5 encounters, stronghold tracking, and Home Beacon gameplay are still pending.
+The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Raid scheduling and Tier 5 encounters are still pending.
 
 A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
 

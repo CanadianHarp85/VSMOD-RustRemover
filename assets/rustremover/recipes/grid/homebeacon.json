@@ -1,0 +1,11 @@
+{
+  "ingredientPattern": "_G_,GTG,SSS",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "G": { "type": "block", "code": "game:glass-plain" },
+    "T": { "type": "block", "code": "game:torch-basic-lit-up" },
+    "S": { "type": "block", "code": "game:cobblestone-granite" }
+  },
+  "output": { "type": "block", "code": "rustremover:homebeacon" }
+}
