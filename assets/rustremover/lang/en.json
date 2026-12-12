@@ -1,4 +1,12 @@
 {
+  "notice-threat-tier": "The {0} faction now considers you a Tier {1} threat.",
+  "faction-rust": "Rust",
+  "faction-machine": "Machine",
+  "faction-insect": "Insect",
+  "faction-void": "Void",
+  "faction-haunted": "Haunted",
+  "faction-fungal": "Fungal",
+  "faction-temporal": "Temporal",
   "block-reachingpinelog": "Reaching Pine Log",
   "block-bramblevine-*": "Bramblevine",
   "game:item-treeseed-reachingpine": "Reaching Pine Seed",

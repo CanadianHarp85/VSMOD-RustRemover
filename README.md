@@ -86,7 +86,7 @@ On first startup, the server writes `ModConfig/rustremover.json` with `"Difficul
 | `medium` | 0 | 100% of normal |
 | `cutthroat` | 1 | 110% of normal |
 
-The starting tier acts as a floor for rolling threat scores. The spawn multipliers are available to the future spawn system.
+The starting tier acts as a floor for rolling threat scores. The multipliers adjust natural runtime spawn chances for faction creatures. A player receives a notification when a kill increases their threat tier.
 
 ## Raids
 
@@ -121,7 +121,7 @@ A slow, four-legged rusted machine shaped like a beetle. Its collision footprint
 
 ## Implementation status
 
-The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Raid scheduling, faction spawn modifiers, Tier 5 encounters, stronghold tracking, and Home Beacon gameplay are still pending.
+The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Raid scheduling, Tier 5 encounters, stronghold tracking, and Home Beacon gameplay are still pending.
 
 A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
 
