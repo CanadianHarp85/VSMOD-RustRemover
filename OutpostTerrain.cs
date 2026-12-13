@@ -70,17 +70,20 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         return center;
     }
 
-    internal bool Build(BlockPos center, int stage)
+    internal bool Build(BlockPos center, int stage, RaidFaction faction)
     {
         int cx = center.X / Size, cz = center.Z / Size;
         if (!IsUntouched(cx, cz)) return false;
-        int floor = Id("packeddirt"), wall = Id("cobblestone-granite"), wood = Id("planks-aged-ns");
-        if (wood == 0) wood = Id("planks-oak-ns");
-        if (floor == 0 || wall == 0 || wood == 0) return false;
+        bool machine = faction == RaidFaction.Machine;
+        int light = Id(machine ? "metalblock-corroded-plain-rusty-iron" : "planks-aged-ns");
+        if (!machine && light == 0) light = Id("planks-oak-ns");
+        int reinforced = machine ? Id("metalblock-corroded-riveted-rusty-iron") : light;
+        int floor = machine ? light : Id("packeddirt");
+        if (floor == 0 || light == 0 || reinforced == 0) return false;
         if (stage == 1)
         {
             Level(center, 5, floor);
-            Hut(center, 4, 3, wood, wood);
+            Hut(center, 4, 3, light, light);
         }
         else
         {
@@ -93,7 +96,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
                 Level(at, 0, floor);
                 bool door = z == -radius && Math.Abs(x) <= 1;
                 for (int y = 1; y <= (stage == 2 ? 2 : 4); y++)
-                    Set(at, 0, y, 0, door && y <= 3 ? 0 : stage == 2 ? wood : wall);
+                    Set(at, 0, y, 0, door && y <= 3 ? 0 : stage == 2 ? light : reinforced);
             }
             if (stage == 3)
             {
@@ -103,9 +106,9 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
                 {
                     var shed = center.AddCopy(x, 0, z);
                     Level(shed, 2, floor);
-                    Hut(shed, 2, 2, wood, wood);
+                    Hut(shed, 2, 2, light, light);
                 }
-                Hut(center, 4, 4, wall, wood);
+                Hut(center, 4, 4, reinforced, light);
             }
         }
         return true;
