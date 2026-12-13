@@ -95,5 +95,16 @@
   "entity-overlord-1": "Overlord Priest",
   "entity-outpost-keeper": "Drifter Outpost Keeper",
   "item-creature-envoy-0": "Envoy of the Thunderlord",
-  "item-creature-envoy-1": "Envoy of the Thunderlord"
+  "item-creature-envoy-1": "Envoy of the Thunderlord",
+  "entity-locust-grunt": "Locust Grunt",
+  "item-creature-locust-grunt": "Locust Grunt",
+  "entity-locust-sentry": "Locust Sentry",
+  "item-creature-locust-sentry": "Locust Sentry",
+  "entity-locust-enforcer": "Locust Enforcer",
+  "item-creature-locust-enforcer": "Locust Enforcer",
+  "entity-locust-royal-guard": "Locust Royal Guard",
+  "item-creature-locust-royal-guard": "Locust Royal Guard",
+  "entity-gearbound-hivequeen": "Gearbound Hivequeen",
+  "item-creature-gearbound-hivequeen": "Gearbound Hivequeen",
+  "notice-machine-raid": "The Gearbound Hivequeen has sent a Machine wave toward your stronghold."
 }

@@ -80,6 +80,7 @@ public sealed class ThreatSystem : ModSystem
 
     public int GetTier(string playerUid, RaidFaction faction)
     {
+        if (faction == RaidFaction.Machine && api.ModLoader.GetModSystem<RustOutposts>()?.MachineDefeated(playerUid) == true) return 0;
         if (faction == RaidFaction.Rust && api.ModLoader.GetModSystem<RustOutposts>()?.CampaignTier(playerUid) is int campaignTier)
             return campaignTier;
         if (!history.TryGetValue(playerUid, out var kills))
@@ -152,7 +153,9 @@ public sealed class ThreatSystem : ModSystem
             || GetFaction(entity.Code) is not { } faction)
             return;
 
-        if (faction == RaidFaction.Rust && api.ModLoader.GetModSystem<RustOutposts>()?.CampaignTier(uid) != null) return;
+        var outposts = api.ModLoader.GetModSystem<RustOutposts>();
+        if (faction == RaidFaction.Rust && outposts?.CampaignTier(uid) != null ||
+            faction == RaidFaction.Machine && outposts?.MachineDefeated(uid) == true) return;
 
         var now = api.World.Calendar.TotalDays;
         int previous = GetTier(uid, faction);
@@ -211,7 +214,7 @@ public sealed class ThreatSystem : ModSystem
             {
                 "drifter-soldier" or "shiver-troop" or "bowtorn-soldier"
                     or "drifter-priest" or "shivering-tamer" => RaidFaction.Rust,
-                "locust-grunt" or "radopo" => RaidFaction.Machine,
+                "locust-grunt" or "locust-sentry" or "locust-enforcer" or "locust-royal-guard" or "radopo" or "gearbound-hivequeen" => RaidFaction.Machine,
                 "archrursia" or "rustwolf" or "rustmoose" or "drifter-infiltrator" or "drifter-king" => RaidFaction.Rust,
                 "archfelkoy" => RaidFaction.Haunted,
                 "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation" => RaidFaction.Temporal,

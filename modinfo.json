@@ -2,7 +2,7 @@
   "type": "code",
   "modid": "rustremover",
   "name": "RustRemover",
-  "version": "0.1.23",
+  "version": "0.1.24",
   "side": "Universal",
   "description": "Faction retaliation for Vintage Story and RetroTale.",
   "dependencies": {

@@ -78,7 +78,8 @@ public sealed class RustRaids : ModSystem
         foreach (var entity in active)
         {
             var order = entity.Attributes.GetTreeAttribute(RaidKey);
-            if (order.GetLong("until") <= unix || outposts.CampaignTier(order.GetString("target")) == 0)
+            if (order.GetLong("until") <= unix || (RustOutposts.ActorFaction(order) == RaidFaction.Machine
+                ? outposts.MachineDefeated(order.GetString("target")) : outposts.CampaignTier(order.GetString("target")) == 0))
                 entity.Die(EnumDespawnReason.Expire);
             else if (entity.Code == TamerCode)
                 TryReleaseWolves(entity);
@@ -94,9 +95,11 @@ public sealed class RustRaids : ModSystem
                 continue;
             int tier = threat.GetTier(uid, RaidFaction.Rust);
             TryPatrol(uid, entity, tier, now);
-            if (retryAfter.GetValueOrDefault(uid) > now ||
-                !(tier >= 5 ? outposts.CanSendWave(uid, day) :
-                    CanRaid(tier, day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity)))) continue;
+            if (retryAfter.GetValueOrDefault(uid) > now) continue;
+            bool rustReady = tier >= 5 ? outposts.CanSendWave(uid, day, RaidFaction.Rust)
+                : CanRaid(tier, day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity));
+            bool machineReady = outposts.CanSendWave(uid, day, RaidFaction.Machine);
+            if (!rustReady && !machineReady) continue;
             if (strongholds.GetAnchor(uid)?.Site is not { Dimension: 0 } home || entity.Pos.Dimension != home.Dimension)
                 continue;
             var anchor = home.Position();
@@ -106,13 +109,14 @@ public sealed class RustRaids : ModSystem
                     raider.Pos.XYZ.SquareDistanceTo(center) < 36 * 36)) continue;
             retryAfter[uid] = now + 60_000;
             var group = FindGroup(anchor, entity.Pos.XYZ, world.Rand.Next(3, 6));
-            bool spawned = tier >= 5
-                ? outposts.TrySendWave(uid, day, group, anchor, unix + 600_000)
+            var faction = rustReady ? RaidFaction.Rust : RaidFaction.Machine;
+            bool spawned = faction == RaidFaction.Machine || tier >= 5
+                ? outposts.TrySendWave(uid, day, group, anchor, unix + 600_000, faction)
                 : SpawnGroup(group, anchor, unix + 600_000, tier, uid);
             if (!spawned) continue;
-            lastRaid[uid] = day;
+            if (faction == RaidFaction.Rust) lastRaid[uid] = day;
             player.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup,
-                Vintagestory.API.Config.Lang.GetL(player.LanguageCode, "rustremover:notice-rust-raid"), EnumChatType.Notification);
+                Vintagestory.API.Config.Lang.GetL(player.LanguageCode, faction == RaidFaction.Machine ? "rustremover:notice-machine-raid" : "rustremover:notice-rust-raid"), EnumChatType.Notification);
             // Only one new raiding party per tick, even if several players share a stronghold.
             break;
         }
@@ -177,17 +181,19 @@ public sealed class RustRaids : ModSystem
         return group;
     }
 
-    internal bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid)
+    internal bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid, RaidFaction faction = RaidFaction.Rust)
     {
         if (sites.Count < 3) return false;
         var group = new List<Entity>();
         string wave = Guid.NewGuid().ToString("N");
-        bool includeMoose = sites.Count >= 4 && tier >= 3 && api.World.Rand.Next(8) == 0;
+        bool includeMoose = faction == RaidFaction.Rust && sites.Count >= 4 && tier >= 3 && api.World.Rand.Next(8) == 0;
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-        bool includePriest = priests.CanSpawn(tier, now);
+        bool includePriest = faction == RaidFaction.Rust && priests.CanSpawn(tier, now);
         for (int i = 0; i < sites.Count; i++)
         {
-            var code = i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :
+            int machineTier = i < 2 ? 4 : i == 2 ? 3 : 2;
+            var code = faction == RaidFaction.Machine ? RustOutposts.CodeFor(faction, machineTier, i) :
+                i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :
                 i == 1 && tier >= 4 ? TamerCode :
                 i == 2 && includePriest ? PriestRifts.PriestCode :
                 i == 3 && tier >= 3 && (!includeMoose || sites.Count >= 5 || tier >= 5) ? Infiltration.Code :
@@ -204,7 +210,9 @@ public sealed class RustRaids : ModSystem
             order.SetString("wave", wave);
             order.SetString("target", targetUid);
             order.SetInt("threatTier", tier);
-            if (i == 0)
+            order.SetInt("faction", (int)faction);
+            if (faction == RaidFaction.Machine) entity.WatchedAttributes.SetInt(UnitTierKey, machineTier);
+            else if (i == 0)
             {
                 entity.WatchedAttributes.SetInt(UnitTierKey, 1);
                 order.SetBool("breakWood", api.World.Rand.Next(20) == 0);
