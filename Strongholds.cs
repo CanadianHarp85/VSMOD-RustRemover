@@ -23,7 +23,7 @@ public sealed class Strongholds : ModSystem
         internal BlockPos Position() => new(X, Y, Z, Dimension);
     }
 
-    public sealed record Evidence(Site Site, bool EnclosedRoom, bool NearbyTrunk);
+    public sealed record Evidence(Site Site, bool EnclosedRoom, bool NearbyTrunk, string[]? NearbyPoints = null);
     public sealed record Home(List<Evidence> Beacons, Evidence? Sleep = null, Evidence? Activity = null);
     private sealed record Dwell(Site Origin, long Started, bool Recorded = false);
 
@@ -139,18 +139,19 @@ public sealed class Strongholds : ModSystem
     private Evidence Inspect(BlockPos pos)
     {
         var blocks = api.World.BlockAccessor;
-        bool hasTrunk = false;
-        for (int x = -5; x <= 5 && !hasTrunk; x++)
-        for (int z = -5; z <= 5 && !hasTrunk; z++)
-        for (int y = -2; y <= 2 && !hasTrunk; y++)
+        var points = new HashSet<string>(StringComparer.Ordinal);
+        for (int x = -5; x <= 5; x++)
+        for (int z = -5; z <= 5; z++)
+        for (int y = -2; y <= 2; y++)
         {
             var at = pos.AddCopy(x, y, z);
-            if (at.Y >= 0 && at.Y < blocks.MapSizeY && blocks.IsValidPos(at) && blocks.GetChunkAtBlockPos(at) != null)
-                hasTrunk = PointOfInterest(blocks.GetBlock(at)) == "trunk";
+            if (RustRaids.Loaded(blocks, at) && PointOfInterest(blocks.GetBlock(at)) is { } point)
+                points.Add(point);
         }
         var roomPos = blocks.GetBlock(pos, BlockLayersAccess.Solid).SideSolid[BlockFacing.UP.Index] ? pos.UpCopy() : pos;
         var room = roomPos.Y < blocks.MapSizeY ? rooms?.GetRoomForPosition(roomPos) : null;
-        return new Evidence(new Site(pos), room is { ExitCount: 0, AnyChunkUnloaded: 0 }, hasTrunk);
+        return new Evidence(new Site(pos), room is { ExitCount: 0, AnyChunkUnloaded: 0 },
+            points.Contains("trunk"), points.Order(StringComparer.Ordinal).ToArray());
     }
 
     internal static string? PointOfInterest(Block block)
@@ -164,6 +165,10 @@ public sealed class Strongholds : ModSystem
         if (path.StartsWith("door-", StringComparison.Ordinal)) return "door";
         if (path.StartsWith("trunk-", StringComparison.Ordinal) || path.StartsWith("chest-trunk", StringComparison.Ordinal))
             return "trunk";
+        if (path.StartsWith("anvil-", StringComparison.Ordinal)) return "anvil";
+        if (path.StartsWith("storagevessel-", StringComparison.Ordinal)) return "vessel";
+        if (path.StartsWith("chest-", StringComparison.Ordinal) || path.StartsWith("reedchest-", StringComparison.Ordinal))
+            return "chest";
         if (path.StartsWith("crate-", StringComparison.Ordinal)) return "crate";
         return block.LightHsv[2] > 0 ? "light" : null;
     }
