@@ -171,10 +171,12 @@ public sealed class RustRaids : ModSystem
         if (sites.Count < 3) return false;
         var group = new List<Entity>();
         string wave = Guid.NewGuid().ToString("N");
+        bool includeMoose = sites.Count >= 4 && tier >= 3 && api.World.Rand.Next(8) == 0;
         for (int i = 0; i < sites.Count; i++)
         {
             var code = i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :
-                i == 1 && tier >= 4 ? TamerCode : Roster[i % Roster.Length];
+                i == 1 && tier >= 4 ? TamerCode :
+                includeMoose && i == sites.Count - 1 ? EntityRustmoose.CodeId : Roster[i % Roster.Length];
             var entity = CreateUnit(code, sites[i]);
             if (entity == null) return false;
             entity.Attributes.SetAttribute(RaidKey, new TreeAttribute());
