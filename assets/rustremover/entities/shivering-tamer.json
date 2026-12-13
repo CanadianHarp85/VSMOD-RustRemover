@@ -1,0 +1,125 @@
+{
+  "code": "shivering-tamer",
+  "class": "EntityAgent",
+  "tags": [
+    "rust-creature",
+    "habitat-land"
+  ],
+  "canClimb": true,
+  "hitboxSize": {
+    "x": 1.1,
+    "y": 1.1
+  },
+  "eyeHeight": 1.25,
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:entity/lore/shiver/surface"
+    },
+    "textures": {
+      "skin": {
+        "base": "game:entity/lore/shiver/surface3"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk"
+      },
+      {
+        "code": "run",
+        "animation": "run"
+      },
+      {
+        "code": "bite",
+        "animation": "bite"
+      },
+      {
+        "code": "die",
+        "animation": "Death",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 28,
+        "currenthealth": 28
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 3
+      },
+      { "code": "despawn", "minPlayerDistance": 48, "minSeconds": 60 },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "damage": 3.5,
+            "damageTier": 0,
+            "mincooldown": 600,
+            "maxcooldown": 1400,
+            "damagePlayerAtMs": 380,
+            "attackDurationMs": 900,
+            "animation": "bite"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "seekingRange": 20,
+            "movespeed": 0.048,
+            "animation": "run",
+            "mincooldown": 400,
+            "maxcooldown": 800
+          },
+          {
+            "code": "wander",
+            "priority": 1,
+            "movespeed": 0.014,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -98,7 +98,7 @@ Each wave has one named Tier 1 soldier or troop with a 1-in-20 chance to break w
 
 Drifter Priests wear red and sacrifice themselves in an explosion to open a rift. At most two Priest-created rifts may be active at a time. A Priest may spawn at most once every 12 minutes.
 
-During a raid, a Shivering Tamer tries to enter the targeted stronghold and release four wolves that immediately aggro on the player. The raid state gates the release.
+At Rust Tier 4, one Shivering Tamer joins the raid. It approaches the stronghold anchor and releases four wolves once it gets inside the stronghold and finds four walkable spaces. The pack immediately pursues the raid's target. Tamers only release wolves during an active raid.
 
 ## Player Stronghold
 
@@ -125,7 +125,7 @@ A slow, four-legged rusted machine shaped like a beetle. Its collision footprint
 
 ## Implementation status
 
-The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Tier 4 specialists and Tier 5 encounters are still pending.
+The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Drifter Priests and Tier 5 encounters are still pending.
 
 A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
 

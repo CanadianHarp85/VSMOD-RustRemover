@@ -13,6 +13,8 @@ public sealed class RustRaids : ModSystem
     private const string SaveKey = "rustremover.raid-cooldowns";
     internal const string RaidKey = "rustremover.raid";
     internal const string UnitTierKey = "rustremover.unitTier";
+    internal static readonly AssetLocation TamerCode = new("rustremover:shivering-tamer");
+    private static readonly AssetLocation WolfCode = new("game:wolf-eurasian-adult-male");
     private const int SurfaceSearchSteps = 20;
     private static readonly AssetLocation[] Roster =
         [new("game:drifter-normal"), new("game:shiver-surface"), new("game:bowtorn-surface")];
@@ -31,6 +33,8 @@ public sealed class RustRaids : ModSystem
     {
         if (!AiTaskRegistry.TaskCodes.ContainsKey(typeof(AiTaskRaidStronghold)))
             AiTaskRegistry.Register<AiTaskRaidStronghold>(AiTaskRaidStronghold.TaskCode);
+        if (!AiTaskRegistry.TaskCodes.ContainsKey(typeof(AiTaskRaidWolf)))
+            AiTaskRegistry.Register<AiTaskRaidWolf>(AiTaskRaidWolf.TaskCode);
     }
 
     public override void StartServerSide(ICoreServerAPI server)
@@ -68,8 +72,12 @@ public sealed class RustRaids : ModSystem
         var active = world.LoadedEntities.Values.Where(entity =>
             entity.Alive && entity.Attributes.GetTreeAttribute(RaidKey) != null).ToArray();
         foreach (var entity in active)
+        {
             if (entity.Attributes.GetTreeAttribute(RaidKey).GetLong("until") <= unix)
                 entity.Die(EnumDespawnReason.Expire);
+            else if (entity.Code == TamerCode)
+                TryReleaseWolves(entity);
+        }
         foreach (var player in world.AllOnlinePlayers.OfType<IServerPlayer>())
         {
             string uid = player.PlayerUID;
@@ -90,7 +98,7 @@ public sealed class RustRaids : ModSystem
                     raider.Pos.XYZ.SquareDistanceTo(center) < 36 * 36)) continue;
             retryAfter[uid] = now + 60_000;
             var group = FindGroup(anchor, entity.Pos.XYZ, world.Rand.Next(3, 6));
-            if (!SpawnGroup(group, anchor, unix + 600_000)) continue;
+            if (!SpawnGroup(group, anchor, unix + 600_000, tier, uid)) continue;
             lastRaid[uid] = day;
             player.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup,
                 Vintagestory.API.Config.Lang.GetL(player.LanguageCode, "rustremover:notice-rust-raid"), EnumChatType.Notification);
@@ -158,14 +166,15 @@ public sealed class RustRaids : ModSystem
         return group;
     }
 
-    private bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until)
+    private bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid)
     {
         if (sites.Count < 3) return false;
         var group = new List<Entity>();
         string wave = Guid.NewGuid().ToString("N");
         for (int i = 0; i < sites.Count; i++)
         {
-            var code = i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] : Roster[i % Roster.Length];
+            var code = i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :
+                i == 1 && tier >= 4 ? TamerCode : Roster[i % Roster.Length];
             var entity = CreateUnit(code, sites[i]);
             if (entity == null) return false;
             entity.Attributes.SetAttribute(RaidKey, new TreeAttribute());
@@ -176,11 +185,13 @@ public sealed class RustRaids : ModSystem
             order.SetInt("dimension", anchor.dimension);
             order.SetLong("until", until);
             order.SetString("wave", wave);
+            order.SetString("target", targetUid);
             if (i == 0)
             {
                 entity.WatchedAttributes.SetInt(UnitTierKey, 1);
                 order.SetBool("breakWood", api.World.Rand.Next(20) == 0);
             }
+            if (code == TamerCode) entity.WatchedAttributes.SetInt(UnitTierKey, 4);
             group.Add(entity);
         }
         foreach (var entity in group)
@@ -189,6 +200,64 @@ public sealed class RustRaids : ModSystem
             AttachRaidTask(entity);
         }
         return true;
+    }
+
+    private void TryReleaseWolves(Entity tamer)
+    {
+        var order = tamer.Attributes.GetTreeAttribute(RaidKey);
+        if (api.World.PlayerByUid(order.GetString("target")) is not IServerPlayer { ConnectionState: EnumClientState.Playing } player ||
+            player.WorldData.CurrentGameMode != EnumGameMode.Survival ||
+            player.Entity is not { Alive: true, Teleporting: false } victim || victim.Pos.Dimension != tamer.Pos.Dimension)
+            return;
+        ReleaseWolves(tamer, victim, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    }
+
+    private bool ReleaseWolves(Entity tamer, Entity victim, long unix)
+    {
+        if (tamer.Code != TamerCode || !tamer.Alive || !victim.Alive || victim.Pos.Dimension != tamer.Pos.Dimension ||
+            tamer.Attributes.GetTreeAttribute(RaidKey) is not { } order ||
+            order.GetLong("until") <= unix || order.GetBool("released") ||
+            order.GetInt("dimension") != tamer.Pos.Dimension) return false;
+        var anchor = new BlockPos(order.GetInt("x"), order.GetInt("y"), order.GetInt("z"), tamer.Pos.Dimension);
+        var blocks = api.World.BlockAccessor;
+        if (tamer.Pos.XYZ.SquareDistanceTo(Center(anchor)) > 16 || !Loaded(blocks, anchor)) return false;
+        var registry = api.ModLoader.GetModSystem<RoomRegistry>();
+        var room = registry?.GetRoomForPosition(anchor.UpCopy());
+        if (room is { ExitCount: 0, AnyChunkUnloaded: 0 } && !room.Contains(tamer.Pos.AsBlockPos)) return false;
+
+        var center = tamer.Pos.AsBlockPos;
+        var wolves = new List<Entity>();
+        for (int radius = 1; radius <= 2 && wolves.Count < 4; radius++)
+        for (int x = -radius; x <= radius && wolves.Count < 4; x++)
+        for (int z = -radius; z <= radius && wolves.Count < 4; z++)
+        {
+            if (Math.Max(Math.Abs(x), Math.Abs(z)) != radius) continue;
+            var site = center.AddCopy(x, 0, z);
+            if ((room is { ExitCount: 0, AnyChunkUnloaded: 0 } && !room.Contains(site)) ||
+                !Walkable(blocks, site, false) || CreateUnit(WolfCode, site) is not { } wolf) continue;
+            var wolfOrder = (ITreeAttribute)order.Clone();
+            wolfOrder.SetBool("wolf", true);
+            wolf.Attributes.SetAttribute(RaidKey, wolfOrder);
+            wolves.Add(wolf);
+        }
+        if (wolves.Count != 4) return false;
+        order.SetBool("released", true);
+        foreach (var wolf in wolves)
+        {
+            api.World.SpawnEntity(wolf);
+            TargetWolf(wolf, victim);
+        }
+        return true;
+    }
+
+    private static void TargetWolf(Entity wolf, Entity victim)
+    {
+        if (wolf is not EntityAgent agent || wolf.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager is not { } manager ||
+            manager.GetTask<AiTaskRaidWolf>() != null) return;
+        var chase = new AiTaskRaidWolf(agent, victim);
+        manager.AddTask(chase);
+        chase.AfterInitialize();
+        manager.ExecuteTask(chase, chase.Slot);
     }
 
     private Entity? CreateUnit(AssetLocation code, BlockPos site)
@@ -206,6 +275,12 @@ public sealed class RustRaids : ModSystem
         if (order.GetLong("until") <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
         {
             api.Event.EnqueueMainThreadTask(() => { if (agent.Alive) agent.Die(EnumDespawnReason.Expire); }, "rustremover-expire-raid");
+            return;
+        }
+        if (order.GetBool("wolf"))
+        {
+            if (api.World.PlayerByUid(order.GetString("target"))?.Entity is { Alive: true } player &&
+                player.Pos.Dimension == agent.Pos.Dimension) TargetWolf(agent, player);
             return;
         }
         var manager = agent.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager;
@@ -261,6 +336,58 @@ public sealed class RustRaids : ModSystem
     }
 }
 
+internal sealed class AiTaskRaidWolf : AiTaskBase
+{
+    internal const string TaskCode = "rustremover-raid-wolf";
+    public Entity Target { get; }
+    private Vec3d? destination;
+    private bool finished;
+
+    internal AiTaskRaidWolf(EntityAgent wolf, Entity target)
+        : base(wolf, JsonObject.FromJson("{}"), JsonObject.FromJson("{}"))
+    {
+        Target = target;
+        Id = TaskCode;
+        Priority = 2.2f;
+        Slot = 0;
+        MinCooldownMs = 300;
+        MaxCooldownMs = 600;
+        timeout = TimeSpan.FromSeconds(12);
+    }
+
+    public override bool ShouldExecute() => !IsOnCooldown() && CanChase();
+
+    private bool CanChase() => entity.Alive && Target is { Alive: true, Teleporting: false } &&
+        entity.Pos.Dimension == Target.Pos.Dimension && entity.Pos.XYZ.SquareDistanceTo(Target.Pos.XYZ) > 2.25;
+
+    public override void StartExecute()
+    {
+        base.StartExecute();
+        Navigate();
+    }
+
+    private void Navigate()
+    {
+        destination = Target.Pos.XYZ;
+        finished = !pathTraverser.NavigateTo_Async(destination, .045f, 1.35f, Stop, Stop, Stop);
+    }
+
+    private void Stop() => finished = true;
+
+    public override bool ContinueExecute(float dt)
+    {
+        if (!base.ContinueExecute(dt) || finished || timeoutExceeded() || !CanChase()) return false;
+        if (destination!.SquareDistanceTo(Target.Pos.XYZ) > 4) Navigate();
+        return !finished;
+    }
+
+    public override void FinishExecute(bool cancelled)
+    {
+        base.FinishExecute(cancelled);
+        pathTraverser.Stop();
+    }
+}
+
 internal sealed class AiTaskRaidStronghold : AiTaskBase
 {
     internal const string TaskCode = "rustremover-raid-stronghold";
@@ -292,6 +419,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
     private Vec3d? FindGoal()
     {
         var blocks = world.BlockAccessor;
+        if (entity.Code == RustRaids.TamerCode) return FindEntrance(blocks);
         Vec3d? best = null;
         double bestDistance = double.MaxValue;
         for (int x = -7; x <= 7; x++)
@@ -320,6 +448,11 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
             best = animal.Pos.XYZ;
         }
         if (best != null) return best;
+        return FindEntrance(blocks);
+    }
+
+    private Vec3d? FindEntrance(IBlockAccessor blocks)
+    {
         var entrance = anchor.Copy();
         for (int y = 1; y >= -2; y--)
         {
