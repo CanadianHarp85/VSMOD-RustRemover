@@ -27,6 +27,7 @@ public sealed class RustRaids : ModSystem
     private ThreatSystem threat = null!;
     private Strongholds strongholds = null!;
     private PriestRifts priests = null!;
+    private RustOutposts outposts = null!;
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -44,6 +45,7 @@ public sealed class RustRaids : ModSystem
         threat = api.ModLoader.GetModSystem<ThreatSystem>();
         strongholds = api.ModLoader.GetModSystem<Strongholds>();
         priests = api.ModLoader.GetModSystem<PriestRifts>();
+        outposts = api.ModLoader.GetModSystem<RustOutposts>();
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += () =>
             api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(lastRaid));
@@ -75,7 +77,8 @@ public sealed class RustRaids : ModSystem
             entity.Alive && entity.Attributes.GetTreeAttribute(RaidKey) != null).ToArray();
         foreach (var entity in active)
         {
-            if (entity.Attributes.GetTreeAttribute(RaidKey).GetLong("until") <= unix)
+            var order = entity.Attributes.GetTreeAttribute(RaidKey);
+            if (order.GetLong("until") <= unix || outposts.CampaignTier(order.GetString("target")) == 0)
                 entity.Die(EnumDespawnReason.Expire);
             else if (entity.Code == TamerCode)
                 TryReleaseWolves(entity);
@@ -92,7 +95,8 @@ public sealed class RustRaids : ModSystem
             int tier = threat.GetTier(uid, RaidFaction.Rust);
             TryPatrol(uid, entity, tier, now);
             if (retryAfter.GetValueOrDefault(uid) > now ||
-                !CanRaid(tier, day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity))) continue;
+                !(tier >= 5 ? outposts.CanSendWave(uid, day) :
+                    CanRaid(tier, day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity)))) continue;
             if (strongholds.GetAnchor(uid)?.Site is not { Dimension: 0 } home || entity.Pos.Dimension != home.Dimension)
                 continue;
             var anchor = home.Position();
@@ -102,7 +106,10 @@ public sealed class RustRaids : ModSystem
                     raider.Pos.XYZ.SquareDistanceTo(center) < 36 * 36)) continue;
             retryAfter[uid] = now + 60_000;
             var group = FindGroup(anchor, entity.Pos.XYZ, world.Rand.Next(3, 6));
-            if (!SpawnGroup(group, anchor, unix + 600_000, tier, uid)) continue;
+            bool spawned = tier >= 5
+                ? outposts.TrySendWave(uid, day, group, anchor, unix + 600_000)
+                : SpawnGroup(group, anchor, unix + 600_000, tier, uid);
+            if (!spawned) continue;
             lastRaid[uid] = day;
             player.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup,
                 Vintagestory.API.Config.Lang.GetL(player.LanguageCode, "rustremover:notice-rust-raid"), EnumChatType.Notification);
@@ -170,7 +177,7 @@ public sealed class RustRaids : ModSystem
         return group;
     }
 
-    private bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid)
+    internal bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid)
     {
         if (sites.Count < 3) return false;
         var group = new List<Entity>();

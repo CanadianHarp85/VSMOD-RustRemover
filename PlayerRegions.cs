@@ -46,6 +46,17 @@ public sealed class PlayerRegions : ModSystem
 
     internal bool HasSnapshot(string uid) => regions.ContainsKey(uid);
 
+    internal double DistanceToRegionInChunks(string uid, int cx, int cz, int dimension)
+    {
+        if (!regions.TryGetValue(uid, out var region)) return double.PositiveInfinity;
+        return Math.Sqrt(region.Where(column => column.Dimension == dimension).Select(column =>
+        {
+            double dx = column.X / Vintagestory.API.Config.GlobalConstants.ChunkSize - cx;
+            double dz = column.Z / Vintagestory.API.Config.GlobalConstants.ChunkSize - cz;
+            return dx * dx + dz * dz;
+        }).DefaultIfEmpty(double.PositiveInfinity).Min());
+    }
+
     internal bool Contains(string uid, BlockPos pos) =>
         regions.TryGetValue(uid, out var region) && region.Contains(new Column(pos));
 

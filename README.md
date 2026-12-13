@@ -50,7 +50,7 @@ At Rust Tier 1, occasional nighttime patrols introduce Drifter Soldiers, Shiver 
 | 4 | 50 | 20 game days | Drifter Priests and Shivering Tamers join the escalation. |
 | 5 | 250 | 30 game days | The faction leader appears with a few guards. |
 
-At Tier 5, the faction leader waits somewhere within 170 blocks of the targeted Player Stronghold. The leader's guards stay nearby.
+At Tier 5, the Rust leader arrives at the completed outpost with Tier 4 escorts.
 
 ### Temporal leaders
 
@@ -131,7 +131,15 @@ A slow, four-legged rusted machine shaped like a beetle. Its collision footprint
 
 ## Implementation status
 
-The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Tier 5 encounters are still pending.
+The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history.
+
+### Rust outposts
+
+Tier 2 starts construction on an unedited, unclaimed chunk 20–30 chunks from the target PlayerRegion and at least 12 chunks from every other PlayerRegion. Ruins reaching within 20 blocks of the local ground surface rule out the site. The camp starts by clearing trees one chunk out and completes its first building after two game days. Stage 2 takes three more days and adds a fence, an entrance, and guards. Stage 3 requires Tier 3 and four more days, adds stone fortifications and sheds, and extends clearing to four chunks. Overhung cave mouths are partly capped with packed dirt.
+
+Stage 1 patrols contain three Tier 1 units and range out two chunks. Stage 2 adds a Tier 2 unit and increases the range to three chunks. Stage 3 patrols contain four Tier 2 and two Tier 3 units. Tier 4 adds one Tier 4 member and upgrades the garrison. Patrols hunt animals and harvest ripe wild berries on their routes.
+
+At Tier 5, a completed camp adds the Drifter King and three Tier 4 escorts. The King is a modest boss who stays in the keep. His first stronghold wave is eligible after half a game day, with successive waves at least three quarters of a day apart. Waves assemble near the target stronghold while its player is nearby. Killing a leader clears that player's Rust threat and stops organized attacks. After 15–40 game days, two Tier 3 specials and a Tier 4 keeper occupy the outpost. The targeted player can defeat the keeper to unlock the next tier. Tiers 7 and 9 build new outposts. Tiers 6, 8, and 10 reuse the old one. Tier 9's Envoy encounter ends when all four double-health units fall. Tier 10's Overlord brings six double-health escorts with 5% faster movement and ends the player's Rust campaign permanently when defeated.
 
 A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
 
