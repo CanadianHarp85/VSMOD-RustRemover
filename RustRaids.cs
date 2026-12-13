@@ -14,7 +14,7 @@ public sealed class RustRaids : ModSystem
     internal const string RaidKey = "rustremover.raid";
     internal const string UnitTierKey = "rustremover.unitTier";
     internal static readonly AssetLocation TamerCode = new("rustremover:shivering-tamer");
-    private static readonly AssetLocation WolfCode = new("game:wolf-eurasian-adult-male");
+    private static readonly AssetLocation WolfCode = new("rustremover:rustwolf");
     private const int SurfaceSearchSteps = 20;
     private static readonly AssetLocation[] Roster =
         [new("game:drifter-normal"), new("game:shiver-surface"), new("game:bowtorn-surface")];
@@ -353,6 +353,7 @@ internal sealed class AiTaskRaidWolf : AiTaskBase
         MinCooldownMs = 300;
         MaxCooldownMs = 600;
         timeout = TimeSpan.FromSeconds(12);
+        animMeta = new AnimationMetaData { Code = "Run", Animation = "Run" }.Init();
     }
 
     public override bool ShouldExecute() => !IsOnCooldown() && CanChase();

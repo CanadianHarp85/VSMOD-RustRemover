@@ -1,0 +1,477 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textureSizes": {
+    "rust": [
+      16,
+      16
+    ]
+  },
+  "textures": {
+    "rust": "rustremover:entity/ritual-palette"
+  },
+  "elements": [
+    {
+      "name": "Shoulder spine left",
+      "stepParentName": "Chest",
+      "from": [
+        3.5,
+        7.7,
+        0.5
+      ],
+      "to": [
+        4.8,
+        12.4,
+        1.75
+      ],
+      "rotationX": -23,
+      "rotationZ": -12,
+      "rotationOrigin": [
+        4.15,
+        7.7,
+        1.125
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Shoulder spine right",
+      "stepParentName": "Chest",
+      "from": [
+        4.6,
+        7.85,
+        4.75
+      ],
+      "to": [
+        5.95,
+        12.05,
+        6.05
+      ],
+      "rotationX": 24,
+      "rotationZ": -19,
+      "rotationOrigin": [
+        5.275,
+        7.85,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Braced middle spine",
+      "stepParentName": "Midsection",
+      "from": [
+        2.15,
+        6.75,
+        2
+      ],
+      "to": [
+        3.55,
+        11.1,
+        3.4
+      ],
+      "rotationX": -10,
+      "rotationZ": -29,
+      "rotationOrigin": [
+        2.8499999999999996,
+        6.75,
+        2.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Short hind spine",
+      "stepParentName": "Rear",
+      "from": [
+        4.3,
+        6.65,
+        1.05
+      ],
+      "to": [
+        5.55,
+        10.1,
+        2.3
+      ],
+      "rotationX": 16,
+      "rotationZ": -27,
+      "rotationOrigin": [
+        4.925,
+        6.65,
+        1.6749999999999998
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rear rib spike",
+      "stepParentName": "Rear",
+      "from": [
+        2,
+        5.9,
+        3.65
+      ],
+      "to": [
+        3.7,
+        9.7,
+        4.9
+      ],
+      "rotationX": 27,
+      "rotationZ": 10,
+      "rotationOrigin": [
+        2.85,
+        5.9,
+        4.275
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rusted neck shard",
+      "stepParentName": "Neck",
+      "from": [
+        4.2,
+        4.8,
+        1.7
+      ],
+      "to": [
+        5.3,
+        8.4,
+        2.8
+      ],
+      "rotationX": -11,
+      "rotationZ": -31,
+      "rotationOrigin": [
+        4.75,
+        4.8,
+        2.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#rust",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}
