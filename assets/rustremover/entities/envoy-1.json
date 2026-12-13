@@ -36,6 +36,10 @@
       },
       {
         "code": "interpolateposition"
+      },
+      {
+        "code": "boss",
+        "bossHpBarRange": 28
       }
     ],
     "animations": [
