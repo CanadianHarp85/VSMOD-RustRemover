@@ -1,0 +1,801 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "elements": [
+    {
+      "name": "Crossed stick 1",
+      "from": [
+        0,
+        0.2,
+        0.5
+      ],
+      "to": [
+        1.8,
+        15.8,
+        7.75
+      ],
+      "rotationOrigin": [
+        1,
+        7.5,
+        5
+      ],
+      "rotationZ": -8,
+      "faces": {
+        "north": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crossed stick 2",
+      "from": [
+        2.6,
+        0.2,
+        7.5
+      ],
+      "to": [
+        4.4,
+        15.8,
+        14.75
+      ],
+      "rotationOrigin": [
+        3.6,
+        7.5,
+        12
+      ],
+      "rotationZ": 8,
+      "faces": {
+        "north": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crossed stick 3",
+      "from": [
+        5.2,
+        0.2,
+        0.5
+      ],
+      "to": [
+        7,
+        15.8,
+        7.75
+      ],
+      "rotationOrigin": [
+        6.2,
+        7.5,
+        5
+      ],
+      "rotationZ": -8,
+      "faces": {
+        "north": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crossed stick 4",
+      "from": [
+        7.800000000000001,
+        0.2,
+        7.5
+      ],
+      "to": [
+        9.600000000000001,
+        15.8,
+        14.75
+      ],
+      "rotationOrigin": [
+        8.8,
+        7.5,
+        12
+      ],
+      "rotationZ": 8,
+      "faces": {
+        "north": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crossed stick 5",
+      "from": [
+        10.4,
+        0.2,
+        0.5
+      ],
+      "to": [
+        12.200000000000001,
+        15.8,
+        7.75
+      ],
+      "rotationOrigin": [
+        11.4,
+        7.5,
+        5
+      ],
+      "rotationZ": -8,
+      "faces": {
+        "north": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crossed stick 6",
+      "from": [
+        13,
+        0.2,
+        7.5
+      ],
+      "to": [
+        14.8,
+        15.8,
+        14.75
+      ],
+      "rotationOrigin": [
+        14,
+        7.5,
+        12
+      ],
+      "rotationZ": 8,
+      "faces": {
+        "north": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#sticks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Loose rock 1",
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        3.5,
+        3.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Loose rock 2",
+      "from": [
+        3.1,
+        0,
+        5
+      ],
+      "to": [
+        6.6,
+        4.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Loose rock 3",
+      "from": [
+        6.2,
+        0,
+        2
+      ],
+      "to": [
+        9.7,
+        5.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Loose rock 4",
+      "from": [
+        9.3,
+        0,
+        5
+      ],
+      "to": [
+        12.8,
+        3.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Loose rock 5",
+      "from": [
+        12.4,
+        0,
+        2
+      ],
+      "to": [
+        15.9,
+        4.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#rocks",
+          "uv": [
+            0,
+            0,
+            12,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

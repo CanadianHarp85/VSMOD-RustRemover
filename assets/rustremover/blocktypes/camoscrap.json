@@ -1,0 +1,18 @@
+{
+  "code": "camoscrap",
+  "blockmaterial": "Wood",
+  "shape": { "base": "rustremover:block/camoscrap" },
+  "textures": {
+    "sticks": { "base": "game:block/wood/bark/oak" },
+    "rocks": { "base": "game:block/stone/rock/granite1" }
+  },
+  "sidesolid": { "all": true },
+  "sideopaque": { "all": false },
+  "resistance": 1.2,
+  "collisionbox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 1, "z2": 1 },
+  "creativeinventory": { "general": ["*"] },
+  "drops": [
+    { "type": "item", "code": "game:stick", "quantity": { "avg": 2 } },
+    { "type": "item", "code": "game:stone-granite", "quantity": { "avg": 2 } }
+  ]
+}
