@@ -15,6 +15,7 @@ public sealed class PriestRifts : ModSystem
     private const int RiftCap = 2;
     private ICoreServerAPI api = null!;
     private ModSystemRifts? rifts;
+    private RoomRegistry? rooms;
     private State state = new(0, []);
 
     private sealed record Portal(int Id, double X, double Y, double Z, double Opened);
@@ -26,6 +27,7 @@ public sealed class PriestRifts : ModSystem
     {
         api = server;
         rifts = api.ModLoader.GetModSystem<ModSystemRifts>();
+        rooms = api.ModLoader.GetModSystem<RoomRegistry>();
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += Save;
     }
@@ -42,10 +44,9 @@ public sealed class PriestRifts : ModSystem
             order.GetLong("until") <= now || order.GetInt("dimension") != priest.Pos.Dimension ||
             rifts?.riftsById == null || ActiveCount() >= RiftCap) return false;
 
-        var anchor = new BlockPos(order.GetInt("x"), order.GetInt("y"), order.GetInt("z"), priest.Pos.Dimension);
         var at = priest.Pos.AsBlockPos;
-        if (priest.Pos.XYZ.SquareDistanceTo(RustRaids.Center(anchor)) > 16 ||
-            !RustRaids.Walkable(api.World.BlockAccessor, at, false)) return false;
+        if (!RustRaids.Walkable(api.World.BlockAccessor, at, false) ||
+            !HasSacrificeFixture(at, order.GetString("target"))) return false;
 
         double opened = api.World.Calendar.TotalHours;
         int id;
@@ -71,6 +72,42 @@ public sealed class PriestRifts : ModSystem
             position.AddCopy(-.3, -.5, -.3), position.AddCopy(.3, .35, .3), new Vec3f(-2, .4f, -2),
             new Vec3f(2, 3, 2), .6f, .25f, .11f, .22f, EnumParticleModel.Quad));
         return true;
+    }
+
+    private bool HasSacrificeFixture(BlockPos origin, string uid)
+    {
+        var regions = api.ModLoader.GetModSystem<PlayerRegions>();
+        var blocks = api.World.BlockAccessor;
+        for (int x = -7; x <= 7; x++)
+        for (int z = -7; z <= 7; z++)
+        for (int y = -7; y <= 7; y++)
+        {
+            int distance = x * x + y * y + z * z;
+            if (distance > 49) continue;
+            var site = origin.AddCopy(x, y, z);
+            if (!RustRaids.Loaded(blocks, site) || (regions.HasSnapshot(uid) && !regions.Contains(uid, site))) continue;
+            var block = blocks.GetBlock(site, BlockLayersAccess.Solid);
+            string? kind = Strongholds.PointOfInterest(block);
+            if (kind == "bed" && distance <= 36) return true;
+            if (kind is not ("anvil" or "chest" or "vessel")) continue;
+            // A fixture may occupy a solid block; the space immediately above it is still in its room.
+            var roomPos = block.SideSolid[BlockFacing.UP.Index] ? site.UpCopy() : site;
+            if (RustRaids.Loaded(blocks, roomPos) && QualifiesRoom(kind, rooms?.GetRoomForPosition(roomPos)))
+                return true;
+        }
+        return false;
+    }
+
+    private static bool QualifiesRoom(string kind, Room? room)
+    {
+        if (room is not { ExitCount: 0, AnyChunkUnloaded: 0 }) return false;
+        return kind switch
+        {
+            "anvil" => true,
+            "chest" => room.SkylightCount > 0 && room.SkylightCount >= room.NonSkylightCount,
+            "vessel" => room.IsSmallRoom,
+            _ => false
+        };
     }
 
     private int ActiveCount()
