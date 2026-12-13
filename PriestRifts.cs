@@ -76,23 +76,33 @@ public sealed class PriestRifts : ModSystem
 
     private bool HasSacrificeFixture(BlockPos origin, string uid)
     {
+        const int maximumRange = 15;
         var regions = api.ModLoader.GetModSystem<PlayerRegions>();
         var blocks = api.World.BlockAccessor;
-        for (int x = -7; x <= 7; x++)
-        for (int z = -7; z <= 7; z++)
-        for (int y = -7; y <= 7; y++)
+        bool hasRegion = regions.HasSnapshot(uid);
+        for (int x = -maximumRange; x <= maximumRange; x++)
+        for (int z = -maximumRange; z <= maximumRange; z++)
+        for (int y = -maximumRange; y <= maximumRange; y++)
         {
             int distance = x * x + y * y + z * z;
-            if (distance > 49) continue;
+            if (distance > maximumRange * maximumRange) continue;
             var site = origin.AddCopy(x, y, z);
-            if (!RustRaids.Loaded(blocks, site) || (regions.HasSnapshot(uid) && !regions.Contains(uid, site))) continue;
+            if (!RustRaids.Loaded(blocks, site)) continue;
             var block = blocks.GetBlock(site, BlockLayersAccess.Solid);
             string? kind = Strongholds.PointOfInterest(block);
-            if (kind == "bed" && distance <= 36) return true;
-            if (kind is not ("anvil" or "chest" or "vessel")) continue;
+            int range = kind switch
+            {
+                "bed" => 6,
+                "anvil" or "chest" or "vessel" => 7,
+                "bloomery" => 10,
+                "resonator" => maximumRange,
+                _ => 0
+            };
+            if (range == 0 || distance > range * range || (hasRegion && !regions.Contains(uid, site))) continue;
+            if (kind is "bed" or "bloomery" or "resonator") return true;
             // A fixture may occupy a solid block; the space immediately above it is still in its room.
             var roomPos = block.SideSolid[BlockFacing.UP.Index] ? site.UpCopy() : site;
-            if (RustRaids.Loaded(blocks, roomPos) && QualifiesRoom(kind, rooms?.GetRoomForPosition(roomPos)))
+            if (RustRaids.Loaded(blocks, roomPos) && QualifiesRoom(kind!, rooms?.GetRoomForPosition(roomPos)))
                 return true;
         }
         return false;

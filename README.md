@@ -96,7 +96,7 @@ Starting at Rust Tier 3, an Overworld player near their stronghold can trigger a
 
 Each wave has one named Tier 1 soldier or troop with a 1-in-20 chance to break wood. Tier 0 raiders can break a light after more than four continuous seconds within three blocks of both the light and a Tier 1 raider from the same wave. Tier 1 raiders can also destroy bloomeries and catch fire when they break a lit one.
 
-Drifter Priests wear red and join Tier 4 raids. They sacrifice themselves within seven blocks of an anvil in an enclosed room, a chest in a greenhouse, or a storage vessel in a cellar, or within six blocks of a bed. Walls do not block the trigger. A Priest's Rusted Rift lasts up to two game hours. At most two Priest-created rifts may be active world-wide, and a Priest may spawn at most once every 12 real minutes across the world.
+Drifter Priests wear red and join Tier 4 raids. They sacrifice themselves within seven blocks of an anvil in an enclosed room, a chest in a greenhouse, or a storage vessel in a cellar. A bed can trigger a sacrifice within six blocks, a bloomery within ten, and a resonator within fifteen. Walls do not block the trigger. A Priest's Rusted Rift lasts up to two game hours. At most two Priest-created rifts may be active world-wide, and a Priest may spawn at most once every 12 real minutes across the world.
 
 At Rust Tier 4, one Shivering Tamer joins the raid. It approaches the stronghold anchor and releases four Rustwolves once it gets inside the stronghold and finds four walkable spaces. Rustwolves are wolf-sized Rust creatures with rusted spikes through their shoulders and backs. The pack immediately pursues the raid's target. Tamers only release Rustwolves during an active raid.
 
