@@ -1,4 +1,5 @@
 {
+  "entity-drifter-king": "Drifter King",
   "entity-drifter-infiltrator": "Drifter Infiltrator",
   "block-camoscrap": "Camoscrap",
   "entity-drifter-priest": "Drifter Priest",
@@ -83,6 +84,14 @@
   "entity-archvalkoyev-creation": "High Archvalkoyev of Creation",
   "entity-archrursia": "Archrursia",
   "entity-juxtiel": "Juxtiel the Demon of Discs",
-  "entity-archfelkoy": "Archfelkoy"
+  "entity-archfelkoy": "Archfelkoy",
+  "entity-drifter-king-6": "Drifter King II",
+  "entity-drifter-king-7": "Drifter King III",
+  "entity-drifter-king-8": "Drifter King IV",
+  "entity-drifter-king-10": "Drifter Overlord",
+  "entity-envoy-0": "Envoy of the Thunderlord",
+  "entity-envoy-1": "Envoy of the Thunderlord",
+  "entity-overlord-0": "Overlord Tamer",
+  "entity-overlord-1": "Overlord Priest",
+  "entity-outpost-keeper": "Drifter Outpost Keeper"
 }
-

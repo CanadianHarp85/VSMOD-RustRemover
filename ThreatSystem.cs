@@ -80,6 +80,8 @@ public sealed class ThreatSystem : ModSystem
 
     public int GetTier(string playerUid, RaidFaction faction)
     {
+        if (faction == RaidFaction.Rust && api.ModLoader.GetModSystem<RustOutposts>()?.CampaignTier(playerUid) is int campaignTier)
+            return campaignTier;
         if (!history.TryGetValue(playerUid, out var kills))
             return startingTier;
 
@@ -93,6 +95,11 @@ public sealed class ThreatSystem : ModSystem
         }
 
         return startingTier;
+    }
+
+    internal void ResetFaction(string uid, RaidFaction faction)
+    {
+        if (history.TryGetValue(uid, out var kills)) kills.RemoveAll(kill => kill.Faction == faction);
     }
 
     internal string[] GetThreatLevels(string playerUid) => Enum.GetValues<RaidFaction>()
@@ -144,6 +151,8 @@ public sealed class ThreatSystem : ModSystem
         if (source?.GetCauseEntity() is not EntityPlayer player || player.PlayerUID is not { } uid
             || GetFaction(entity.Code) is not { } faction)
             return;
+
+        if (faction == RaidFaction.Rust && api.ModLoader.GetModSystem<RustOutposts>()?.CampaignTier(uid) != null) return;
 
         var now = api.World.Calendar.TotalDays;
         int previous = GetTier(uid, faction);
@@ -203,7 +212,7 @@ public sealed class ThreatSystem : ModSystem
                 "drifter-soldier" or "shiver-troop" or "bowtorn-soldier"
                     or "drifter-priest" or "shivering-tamer" => RaidFaction.Rust,
                 "locust-grunt" or "radopo" => RaidFaction.Machine,
-                "archrursia" or "rustwolf" or "rustmoose" or "drifter-infiltrator" => RaidFaction.Rust,
+                "archrursia" or "rustwolf" or "rustmoose" or "drifter-infiltrator" or "drifter-king" => RaidFaction.Rust,
                 "archfelkoy" => RaidFaction.Haunted,
                 "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation" => RaidFaction.Temporal,
                 _ => null
