@@ -100,6 +100,8 @@ Drifter Priests wear red and sacrifice themselves in an explosion to open a rift
 
 At Rust Tier 4, one Shivering Tamer joins the raid. It approaches the stronghold anchor and releases four Rustwolves once it gets inside the stronghold and finds four walkable spaces. Rustwolves are wolf-sized Rust creatures with rusted spikes through their shoulders and backs. The pack immediately pursues the raid's target. Tamers only release Rustwolves during an active raid.
 
+A Rustmoose can join larger Rust raids. It is 20% larger than a normal moose and has rusted spikes and red eyes. Its charge must cover seven blocks before it can break an obstacle. It can ram dirt and wood at any tier, cobble and cracked rock at Tier 3, and ordinary stone and stone brick at Tier 5. It never breaks ore.
+
 ## Player Stronghold
 
 Craft a Home Beacon from plain glass, a lit torch, and granite cobblestone. Sleeping within 16 blocks of a placed beacon restores 0.1 HP per second. The world saves each player's placed beacons, latest bed used, and latest 10×10 area occupied for more than three minutes. Enclosed rooms and nearby trunks are recorded as evidence. The stronghold anchor prefers the latest placed beacon, then the most recent bed, then the activity site.

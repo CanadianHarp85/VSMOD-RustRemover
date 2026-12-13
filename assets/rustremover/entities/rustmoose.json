@@ -1,0 +1,152 @@
+{
+  "code": "rustmoose",
+  "class": "RustRemoverRustmoose",
+  "tags": [
+    "rust-creature",
+    "habitat-land"
+  ],
+  "weight": 780,
+  "hitboxSize": {
+    "x": 1.32,
+    "y": 2.28
+  },
+  "deadHitboxSize": {
+    "x": 1.8,
+    "y": 0.72
+  },
+  "eyeHeight": 2.16,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "size": 1.2,
+    "shape": {
+      "base": "game:entity/animal/mammal/hooved/deer/moose/adult",
+      "overlays": [
+        {
+          "base": "game:entity/animal/mammal/hooved/deer/moose/antlers09"
+        },
+        {
+          "base": "rustremover:entity/rustmoose-armor"
+        }
+      ]
+    },
+    "texture": {
+      "base": "game:entity/animal/mammal/hooved/deer/moose-adult"
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "Idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "die",
+        "animation": "Die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "Walk"
+      },
+      {
+        "code": "run",
+        "animation": "Run"
+      },
+      {
+        "code": "charge",
+        "animation": "Charge"
+      },
+      {
+        "code": "hurt",
+        "animation": "Hurt"
+      },
+      {
+        "code": "attack",
+        "animation": "Attack"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "health",
+        "maxhealth": 28,
+        "currenthealth": 28
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 48
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "damage": 5,
+            "mincooldown": 900,
+            "maxcooldown": 1600,
+            "attackDurationMs": 900,
+            "damagePlayerAtMs": 450,
+            "animation": "attack"
+          },
+          {
+            "code": "rustremover-rustmoose-ram",
+            "id": "rustremover-rustmoose-ram",
+            "priority": 2.6,
+            "mincooldown": 5000,
+            "maxcooldown": 9000,
+            "animation": "charge"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.028,
+            "seekingRange": 20,
+            "animation": "run"
+          },
+          {
+            "code": "wander",
+            "priority": 1,
+            "movespeed": 0.015,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}

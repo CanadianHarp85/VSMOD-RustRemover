@@ -203,7 +203,7 @@ public sealed class ThreatSystem : ModSystem
                 "drifter-soldier" or "shiver-troop" or "bowtorn-soldier"
                     or "drifter-priest" or "shivering-tamer" => RaidFaction.Rust,
                 "locust-grunt" or "radopo" => RaidFaction.Machine,
-                "archrursia" or "rustwolf" => RaidFaction.Rust,
+                "archrursia" or "rustwolf" or "rustmoose" => RaidFaction.Rust,
                 "archfelkoy" => RaidFaction.Haunted,
                 "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation" => RaidFaction.Temporal,
                 _ => null

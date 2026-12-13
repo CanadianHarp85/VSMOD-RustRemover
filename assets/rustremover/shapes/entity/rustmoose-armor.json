@@ -1,0 +1,643 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textureSizes": {
+    "palette": [
+      16,
+      16
+    ]
+  },
+  "textures": {
+    "palette": "rustremover:entity/ritual-palette"
+  },
+  "elements": [
+    {
+      "name": "Rusted shoulder spike",
+      "stepParentName": "Chest",
+      "from": [
+        2,
+        11.6,
+        1.15
+      ],
+      "to": [
+        4.1,
+        18.7,
+        3.25
+      ],
+      "rotationX": -20,
+      "rotationZ": -19,
+      "rotationOrigin": [
+        3.05,
+        11.6,
+        2.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rusted shoulder spur",
+      "stepParentName": "Chest",
+      "from": [
+        5.7,
+        11.8,
+        6.35
+      ],
+      "to": [
+        7.5,
+        17.6,
+        8.5
+      ],
+      "rotationX": 29,
+      "rotationZ": -24,
+      "rotationOrigin": [
+        6.6,
+        11.8,
+        7.425
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rusted withers plate",
+      "stepParentName": "Chest",
+      "from": [
+        2.5,
+        11.7,
+        2.9
+      ],
+      "to": [
+        7.2,
+        13.3,
+        7.4
+      ],
+      "rotationX": 4,
+      "rotationZ": -7,
+      "rotationOrigin": [
+        4.85,
+        11.7,
+        5.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rusted hip spike",
+      "stepParentName": "Rear",
+      "from": [
+        3.5,
+        10.7,
+        1
+      ],
+      "to": [
+        5.15,
+        16,
+        2.8
+      ],
+      "rotationX": -22,
+      "rotationZ": -14,
+      "rotationOrigin": [
+        4.325,
+        10.7,
+        1.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rusted hind spike",
+      "stepParentName": "Rear",
+      "from": [
+        6.4,
+        10.9,
+        5.7
+      ],
+      "to": [
+        8.2,
+        15.5,
+        7.5
+      ],
+      "rotationX": 21,
+      "rotationZ": -32,
+      "rotationOrigin": [
+        7.3,
+        10.9,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rusted neck blade",
+      "stepParentName": "Neck",
+      "from": [
+        3,
+        8.9,
+        1.25
+      ],
+      "to": [
+        4.5,
+        14.5,
+        2.8
+      ],
+      "rotationX": -17,
+      "rotationZ": -29,
+      "rotationOrigin": [
+        3.75,
+        8.9,
+        2.025
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            4,
+            4,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Red left eye",
+      "stepParentName": "L Eye2",
+      "from": [
+        0.17,
+        0.08,
+        0.609
+      ],
+      "to": [
+        0.66,
+        0.47,
+        0.66
+      ],
+      "rotationX": 0,
+      "rotationZ": 0,
+      "rotationOrigin": [
+        0.41500000000000004,
+        0.08,
+        0.6345000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        }
+      }
+    },
+    {
+      "name": "Red right eye",
+      "stepParentName": "R Eye2",
+      "from": [
+        0.17,
+        0.08,
+        -0.052
+      ],
+      "to": [
+        0.66,
+        0.47,
+        0.012
+      ],
+      "rotationX": 0,
+      "rotationZ": 0,
+      "rotationOrigin": [
+        0.41500000000000004,
+        0.08,
+        -0.019999999999999997
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            12,
+            4,
+            16,
+            8
+          ],
+          "glow": 180
+        }
+      }
+    }
+  ]
+}
