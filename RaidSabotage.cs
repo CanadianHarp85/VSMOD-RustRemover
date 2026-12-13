@@ -36,7 +36,9 @@ public sealed class RaidSabotage : ModSystem
 
     private void Track(Entity entity)
     {
-        if (entity.Attributes.HasAttribute(RustRaids.RaidKey)) raiders[entity.EntityId] = entity;
+        if (entity.Code != RustRaids.TamerCode &&
+            entity.Attributes.GetTreeAttribute(RustRaids.RaidKey) is { } order && !order.GetBool("wolf"))
+            raiders[entity.EntityId] = entity;
     }
 
     private void UpdateRaider(Entity entity, long now, long unix)
