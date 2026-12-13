@@ -26,6 +26,7 @@ public sealed class RustRaids : ModSystem
     private ICoreServerAPI api = null!;
     private ThreatSystem threat = null!;
     private Strongholds strongholds = null!;
+    private PriestRifts priests = null!;
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -42,6 +43,7 @@ public sealed class RustRaids : ModSystem
         api = server;
         threat = api.ModLoader.GetModSystem<ThreatSystem>();
         strongholds = api.ModLoader.GetModSystem<Strongholds>();
+        priests = api.ModLoader.GetModSystem<PriestRifts>();
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += () =>
             api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(lastRaid));
@@ -77,6 +79,8 @@ public sealed class RustRaids : ModSystem
                 entity.Die(EnumDespawnReason.Expire);
             else if (entity.Code == TamerCode)
                 TryReleaseWolves(entity);
+            else if (entity.Code == PriestRifts.PriestCode)
+                priests.TrySacrifice(entity, unix);
         }
         foreach (var player in world.AllOnlinePlayers.OfType<IServerPlayer>())
         {
@@ -172,10 +176,13 @@ public sealed class RustRaids : ModSystem
         var group = new List<Entity>();
         string wave = Guid.NewGuid().ToString("N");
         bool includeMoose = sites.Count >= 4 && tier >= 3 && api.World.Rand.Next(8) == 0;
+        long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        bool includePriest = priests.CanSpawn(tier, now);
         for (int i = 0; i < sites.Count; i++)
         {
             var code = i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :
                 i == 1 && tier >= 4 ? TamerCode :
+                i == 2 && includePriest ? PriestRifts.PriestCode :
                 includeMoose && i == sites.Count - 1 ? EntityRustmoose.CodeId : Roster[i % Roster.Length];
             var entity = CreateUnit(code, sites[i]);
             if (entity == null) return false;
@@ -193,12 +200,13 @@ public sealed class RustRaids : ModSystem
                 entity.WatchedAttributes.SetInt(UnitTierKey, 1);
                 order.SetBool("breakWood", api.World.Rand.Next(20) == 0);
             }
-            if (code == TamerCode) entity.WatchedAttributes.SetInt(UnitTierKey, 4);
+            if (code == TamerCode || code == PriestRifts.PriestCode) entity.WatchedAttributes.SetInt(UnitTierKey, 4);
             group.Add(entity);
         }
         foreach (var entity in group)
         {
             api.World.SpawnEntity(entity);
+            if (entity.Code == PriestRifts.PriestCode) priests.RecordSpawn(now);
             AttachRaidTask(entity);
         }
         return true;
@@ -422,7 +430,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
     private Vec3d? FindGoal()
     {
         var blocks = world.BlockAccessor;
-        if (entity.Code == RustRaids.TamerCode) return FindEntrance(blocks);
+        if (entity.Code == RustRaids.TamerCode || entity.Code == PriestRifts.PriestCode) return FindEntrance(blocks);
         Vec3d? best = null;
         double bestDistance = double.MaxValue;
         for (int x = -7; x <= 7; x++)

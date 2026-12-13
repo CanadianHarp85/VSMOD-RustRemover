@@ -96,7 +96,7 @@ Starting at Rust Tier 3, an Overworld player near their stronghold can trigger a
 
 Each wave has one named Tier 1 soldier or troop with a 1-in-20 chance to break wood. Tier 0 raiders can break a light after more than four continuous seconds within three blocks of both the light and a Tier 1 raider from the same wave. Tier 1 raiders can also destroy bloomeries and catch fire when they break a lit one.
 
-Drifter Priests wear red and sacrifice themselves in an explosion to open a rift. At most two Priest-created rifts may be active at a time. A Priest may spawn at most once every 12 minutes.
+Drifter Priests wear red and join Tier 4 raids. Near the stronghold, a Priest sacrifices itself in a burst of particles to open a Rusted Rift. It lasts up to two game hours. At most two Priest-created rifts may be active world-wide, and a Priest may spawn at most once every 12 real minutes across the world.
 
 At Rust Tier 4, one Shivering Tamer joins the raid. It approaches the stronghold anchor and releases four Rustwolves once it gets inside the stronghold and finds four walkable spaces. Rustwolves are wolf-sized Rust creatures with rusted spikes through their shoulders and backs. The pack immediately pursues the raid's target. Tamers only release Rustwolves during an active raid.
 
@@ -106,7 +106,7 @@ A Rustmoose can join larger Rust raids. It is 20% larger than a normal moose and
 
 Craft a Home Beacon from plain glass, a lit torch, and granite cobblestone. Sleeping within 16 blocks of a placed beacon restores 0.1 HP per second. The world saves each player's placed beacons, latest bed used, and latest 10×10 area occupied for more than three minutes. Enclosed rooms and nearby trunks are recorded as evidence. The stronghold anchor prefers the latest placed beacon, then the most recent bed, then the activity site.
 
-Raid points of interest include watermills, waterwheels, light sources, beds, doors, trunks, crates, livestock, Home Beacons, and bloomeries. A mob that destroys a bloomery catches fire if the bloomery was lit at the time it was destroyed.
+Raid points of interest include watermills, waterwheels, light sources, beds, doors, anvils, storage vessels, chests, trunks, crates, livestock, Home Beacons, and bloomeries. The stronghold survey records nearby block types when it saves a beacon, bed, or activity site. A mob that destroys a bloomery catches fire if the bloomery was lit at the time it was destroyed.
 
 Drifters target robots and chickens. After a kill, they spend time eating before acquiring another target.
 
@@ -127,7 +127,7 @@ A slow, four-legged rusted machine shaped like a beetle. Its collision footprint
 
 ## Implementation status
 
-The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Drifter Priests and Tier 5 encounters are still pending.
+The threat tracker credits player-attributed kills and saves recent history with the world. If a saved history cannot be read, the tracker preserves the original bytes under a separate world-data key before writing fresh history. Tier 5 encounters are still pending.
 
 A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
 
