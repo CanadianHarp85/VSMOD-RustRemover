@@ -11,6 +11,7 @@ namespace RustRemover;
 public sealed class RustOutposts : ModSystem
 {
     private const string SaveKey = "rustremover.rust-outposts";
+    private static readonly (int X, int Z)[] EscortPosts = [(-2,-2), (2,-2), (1,2), (-2,2), (0,-3), (0,3)];
     internal const string OrderKey = "rustremover.outpost";
     private static readonly AssetLocation KeeperCode = new("rustremover:outpost-keeper");
     internal static readonly AssetLocation KingCode = new("rustremover:drifter-king");
@@ -78,7 +79,6 @@ public sealed class RustOutposts : ModSystem
 
     private void Tick(float dt)
     {
-        RallyEscorts();
         double day = api.World.Calendar.TotalDays;
         foreach (var player in api.World.AllOnlinePlayers.OfType<IServerPlayer>())
         {
@@ -259,12 +259,11 @@ public sealed class RustOutposts : ModSystem
         if (camp.Stage != 3 || camp.Rank < 5 || camp.KingArrived || camp.KingDefeated) return;
         int tier = Math.Max(5, CampaignTier(uid) ?? 5);
         var leaders = new List<(AssetLocation Code, BlockPos At, string Role, int Rank)>();
-        (int X, int Z)[] posts = [(-2,-2), (2,-2), (1,2), (-2,2), (0,-3), (0,3)];
         if (tier != 9)
             leaders.Add((tier == 5 ? KingCode : new AssetLocation($"rustremover:drifter-king-{tier}"), center.UpCopy(), "king", tier));
         for (int i = 0; i < (tier == 10 ? 6 : tier == 9 ? 4 : 3); i++)
         {
-            var (x, z) = posts[i];
+            var (x, z) = EscortPosts[i];
             var code = tier is 9 or 10
                 ? new AssetLocation($"rustremover:{(tier == 9 ? "envoy" : "overlord")}-{i % 2}")
                 : CodeFor(4, i);
@@ -367,25 +366,6 @@ public sealed class RustOutposts : ModSystem
     }
 
     internal Entity? FindKing(string uid) => Actors(uid).FirstOrDefault(actor => Order(actor).GetString("role") == "king");
-
-    private void RallyEscorts()
-    {
-        var world = api.World;
-        foreach (var king in world.LoadedEntities.Values.Where(entity => entity.Alive && Order(entity)?.GetString("role") == "king").ToArray())
-        {
-            string? uid = Order(king)?.GetString("uid");
-            if (uid == null) continue;
-            foreach (var escort in Actors(uid).Where(entity => Order(entity).GetString("role") == "escort" &&
-                entity.Pos.Dimension == king.Pos.Dimension && entity.Pos.XYZ.SquareDistanceTo(king.Pos.XYZ) > 25))
-            {
-                var manager = escort.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager;
-                if (manager?.GetTask<AiTaskOutpostDuty>() is not { } duty ||
-                    manager.ActiveTasksBySlot.Any(task => ReferenceEquals(task, duty))) continue;
-                duty.RallyTo(king.Pos.XYZ);
-                manager.ExecuteTask(duty, duty.Slot);
-            }
-        }
-    }
 
     internal bool IsPrey(Entity entity) => entity is EntityAgent { Alive: true } and not EntityPlayer &&
         (hasAnimalTag && entity.Properties.Tags.Overlaps(animalTag) || Strongholds.IsLivestock(entity));
@@ -499,10 +479,13 @@ internal sealed class AiTaskOutpostDuty : AiTaskBase
         if (!entity.Alive || IsOnCooldown()) return false;
         string role = order.GetString("role");
         var post = new BlockPos(order.GetInt("x"), order.GetInt("y"), order.GetInt("z"), entity.Pos.Dimension);
-        if (role == "escort" && camps.FindKing(order.GetString("uid")) is { } king)
+        if (role == "escort" && camps.FindKing(order.GetString("uid")) is { } king &&
+            king.Pos.Dimension == entity.Pos.Dimension)
         {
             if (entity.Pos.XYZ.SquareDistanceTo(king.Pos.XYZ) <= 5 * 5) return false;
-            goal = king.Pos.XYZ;
+            goal = king.Pos.XYZ.AddCopy(post.X - order.GetInt("campX"), 0,
+                post.Z - order.GetInt("campZ"));
+            if (!RustRaids.Walkable(world.BlockAccessor, goal.AsBlockPos, false)) goal = RustRaids.Center(post);
             return true;
         }
         if (role == "patrol")
@@ -544,22 +527,10 @@ internal sealed class AiTaskOutpostDuty : AiTaskBase
     {
         base.StartExecute();
         float speed = entity.Code.Path.StartsWith("overlord-", StringComparison.Ordinal) ? .0336f : .032f;
-        if (order.GetString("role") == "escort" && goal != null &&
-            entity.Pos.XYZ.SquareDistanceTo(goal) <= 12 * 12 && ClearWalkTo(goal))
-            finished = !pathTraverser.WalkTowards(goal, speed, 1, Stop, Stop, EnumAICreatureType.Humanoid);
-        else
-            finished = !pathTraverser.NavigateTo_Async(goal, speed, 1, Stop, Stop, Stop, 1200);
-    }
-
-    internal void RallyTo(Vec3d position) => goal = position;
-
-    private bool ClearWalkTo(Vec3d position)
-    {
-        BlockSelection? block = null;
-        EntitySelection? ignored = null;
-        world.RayTraceForSelection(entity.Pos.XYZ.AddCopy(0, .9, 0), position.AddCopy(0, .9, 0),
-            ref block, ref ignored, (at, candidate) => candidate.GetCollisionBoxes(world.BlockAccessor, at) is { Length: > 0 }, _ => false);
-        return block == null;
+        finished = order.GetString("role") == "escort"
+            ? !pathTraverser.NavigateTo_Async(goal, speed, .6f, Stop, Stop, Stop, 1800,
+                creatureType: EnumAICreatureType.Humanoid)
+            : !pathTraverser.NavigateTo_Async(goal, speed, 1, Stop, Stop, Stop, 1200);
     }
 
     private void Stop() => finished = true;

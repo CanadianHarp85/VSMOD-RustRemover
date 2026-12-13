@@ -93,5 +93,7 @@
   "entity-envoy-1": "Envoy of the Thunderlord",
   "entity-overlord-0": "Overlord Tamer",
   "entity-overlord-1": "Overlord Priest",
-  "entity-outpost-keeper": "Drifter Outpost Keeper"
+  "entity-outpost-keeper": "Drifter Outpost Keeper",
+  "item-creature-envoy-0": "Envoy of the Thunderlord",
+  "item-creature-envoy-1": "Envoy of the Thunderlord"
 }
