@@ -171,6 +171,7 @@ public sealed class Strongholds : ModSystem
         if (path.StartsWith("watermill", StringComparison.Ordinal)) return "mill";
         if (path.StartsWith("waterwheel", StringComparison.Ordinal)) return "waterwheel";
         if (path.StartsWith("bloomery", StringComparison.Ordinal)) return "bloomery";
+        if (path == "resonator" || path.StartsWith("resonator-", StringComparison.Ordinal)) return "resonator";
         if (path.StartsWith("bed-", StringComparison.Ordinal)) return "bed";
         if (path.StartsWith("door-", StringComparison.Ordinal)) return "door";
         if (path.StartsWith("trunk-", StringComparison.Ordinal) || path.StartsWith("chest-trunk", StringComparison.Ordinal))

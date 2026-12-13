@@ -107,7 +107,7 @@ public sealed class PlayerRegions : ModSystem
         {
             var at = origin.AddCopy(x, y, z);
             if (!RustRaids.Loaded(blocks, at) || Strongholds.PointOfInterest(blocks.GetBlock(at)) is not
-                ("bed" or "anvil" or "bloomery" or "vessel" or "chest" or "trunk" or "beacon")) continue;
+                ("bed" or "anvil" or "bloomery" or "resonator" or "vessel" or "chest" or "trunk" or "beacon")) continue;
             result.Add(new Column(at));
             AddRoom(at);
         }
