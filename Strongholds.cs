@@ -55,6 +55,16 @@ public sealed class Strongholds : ModSystem
 
     private Home GetHome(string uid) => homes.TryGetValue(uid, out var home) ? home : homes[uid] = new Home([]);
 
+    internal IEnumerable<string> KnownPlayers => homes.Keys;
+
+    internal IEnumerable<Site> RegionSites(string uid)
+    {
+        if (!homes.TryGetValue(uid, out var home)) yield break;
+        GetAnchor(uid); // Drop beacons whose loaded blocks have been removed.
+        var sites = home.Beacons.Select(entry => entry.Site).Append(home.Sleep?.Site).Append(home.Activity?.Site);
+        foreach (var site in sites.OfType<Site>().Distinct()) yield return site;
+    }
+
     private void OnPlace(IServerPlayer player, int oldId, BlockSelection selection, ItemStack stack)
     {
         if (stack?.Collectible.Code == BeaconCode && selection?.Position is { } pos)

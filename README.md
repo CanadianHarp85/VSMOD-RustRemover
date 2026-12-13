@@ -96,7 +96,7 @@ Starting at Rust Tier 3, an Overworld player near their stronghold can trigger a
 
 Each wave has one named Tier 1 soldier or troop with a 1-in-20 chance to break wood. Tier 0 raiders can break a light after more than four continuous seconds within three blocks of both the light and a Tier 1 raider from the same wave. Tier 1 raiders can also destroy bloomeries and catch fire when they break a lit one.
 
-Drifter Priests wear red and join Tier 4 raids. Near the stronghold, a Priest sacrifices itself in a burst of particles to open a Rusted Rift. It lasts up to two game hours. At most two Priest-created rifts may be active world-wide, and a Priest may spawn at most once every 12 real minutes across the world.
+Drifter Priests wear red and join Tier 4 raids. They sacrifice themselves within seven blocks of an anvil in an enclosed room, a chest in a greenhouse, or a storage vessel in a cellar, or within six blocks of a bed. Walls do not block the trigger. A Priest's Rusted Rift lasts up to two game hours. At most two Priest-created rifts may be active world-wide, and a Priest may spawn at most once every 12 real minutes across the world.
 
 At Rust Tier 4, one Shivering Tamer joins the raid. It approaches the stronghold anchor and releases four Rustwolves once it gets inside the stronghold and finds four walkable spaces. Rustwolves are wolf-sized Rust creatures with rusted spikes through their shoulders and backs. The pack immediately pursues the raid's target. Tamers only release Rustwolves during an active raid.
 
@@ -107,6 +107,8 @@ A Rustmoose can join larger Rust raids. It is 20% larger than a normal moose and
 Craft a Home Beacon from plain glass, a lit torch, and granite cobblestone. Sleeping within 16 blocks of a placed beacon restores 0.1 HP per second. The world saves each player's placed beacons, latest bed used, and latest 10×10 area occupied for more than three minutes. Enclosed rooms and nearby trunks are recorded as evidence. The stronghold anchor prefers the latest placed beacon, then the most recent bed, then the activity site.
 
 Raid points of interest include watermills, waterwheels, light sources, beds, doors, anvils, storage vessels, chests, trunks, crates, livestock, Home Beacons, and bloomeries. The stronghold survey records nearby block types when it saves a beacon, bed, or activity site. A mob that destroys a bloomery catches fire if the bloomery was lit at the time it was destroyed.
+
+PlayerRegions combine detected room footprints with the nearby stronghold fixtures and extend their horizontal boundary by five blocks. The server schedules each known player for a refresh at in-game noon in player-ID order, with two in-game seconds between slots. Natural rifts cannot form in any saved region. Priests, rituals, and deliberately placed rifts can still open there.
 
 Drifters target robots and chickens. After a kill, they spend time eating before acquiring another target.
 
