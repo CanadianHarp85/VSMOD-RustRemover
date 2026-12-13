@@ -183,6 +183,7 @@ public sealed class RustRaids : ModSystem
             var code = i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :
                 i == 1 && tier >= 4 ? TamerCode :
                 i == 2 && includePriest ? PriestRifts.PriestCode :
+                i == 3 && tier >= 3 && (!includeMoose || sites.Count >= 5 || tier >= 5) ? Infiltration.Code :
                 includeMoose && i == sites.Count - 1 ? EntityRustmoose.CodeId : Roster[i % Roster.Length];
             var entity = CreateUnit(code, sites[i]);
             if (entity == null) return false;
@@ -195,6 +196,7 @@ public sealed class RustRaids : ModSystem
             order.SetLong("until", until);
             order.SetString("wave", wave);
             order.SetString("target", targetUid);
+            order.SetInt("threatTier", tier);
             if (i == 0)
             {
                 entity.WatchedAttributes.SetInt(UnitTierKey, 1);

@@ -102,6 +102,8 @@ At Rust Tier 4, one Shivering Tamer joins the raid. It approaches the stronghold
 
 A Rustmoose can join larger Rust raids. It is 20% larger than a normal moose and has rusted spikes and red eyes. Its charge must cover seven blocks before it can break an obstacle. It can ram dirt and wood at any tier, cobble and cracked rock at Tier 3, and ordinary stone and stone brick at Tier 5. It never breaks ore.
 
+The red Drifter Infiltrator is 70% of a normal Drifter's size and can join larger raids starting at Tier 3. It digs through soil around short blocked passages and covers its entrance with Camoscrap. It goes back outside to retrieve nearby Rust creatures and escorts them through the concealed entrance. At Tier 5 it instead lays and lights a vanilla rock bomb beside the obstruction.
+
 ## Player Stronghold
 
 Craft a Home Beacon from plain glass, a lit torch, and granite cobblestone. Sleeping within 16 blocks of a placed beacon restores 0.1 HP per second. The world saves each player's placed beacons, latest bed used, and latest 10×10 area occupied for more than three minutes. Enclosed rooms and nearby trunks are recorded as evidence. The stronghold anchor prefers the latest placed beacon, then the most recent bed, then the activity site.
