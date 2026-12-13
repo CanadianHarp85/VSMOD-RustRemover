@@ -98,7 +98,7 @@ Each wave has one named Tier 1 soldier or troop with a 1-in-20 chance to break w
 
 Drifter Priests wear red and sacrifice themselves in an explosion to open a rift. At most two Priest-created rifts may be active at a time. A Priest may spawn at most once every 12 minutes.
 
-At Rust Tier 4, one Shivering Tamer joins the raid. It approaches the stronghold anchor and releases four wolves once it gets inside the stronghold and finds four walkable spaces. The pack immediately pursues the raid's target. Tamers only release wolves during an active raid.
+At Rust Tier 4, one Shivering Tamer joins the raid. It approaches the stronghold anchor and releases four Rustwolves once it gets inside the stronghold and finds four walkable spaces. Rustwolves are wolf-sized Rust creatures with rusted spikes through their shoulders and backs. The pack immediately pursues the raid's target. Tamers only release Rustwolves during an active raid.
 
 ## Player Stronghold
 

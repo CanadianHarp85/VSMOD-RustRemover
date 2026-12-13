@@ -1,0 +1,147 @@
+{
+  "code": "rustwolf",
+  "class": "EntityAgent",
+  "tags": [
+    "rust-creature",
+    "predator",
+    "habitat-land"
+  ],
+  "weight": 76,
+  "hitboxSize": {
+    "x": 1.2,
+    "y": 1
+  },
+  "deadHitboxSize": {
+    "x": 1,
+    "y": 0.75
+  },
+  "eyeHeight": 0.9,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "size": 1.05,
+    "shape": {
+      "base": "game:entity/animal/mammal/wolf/eurasian-adult",
+      "overlays": [
+        {
+          "base": "rustremover:entity/rustwolf-spikes"
+        }
+      ]
+    },
+    "texture": {
+      "base": "game:entity/animal/mammal/wolf/eurasian-adult5"
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "Walk",
+        "animation": "Walk"
+      },
+      {
+        "code": "Run",
+        "animation": "Run"
+      },
+      {
+        "code": "hurt",
+        "animation": "hurt"
+      },
+      {
+        "code": "attack-withwindup",
+        "animation": "attack-withwindup"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "health",
+        "currenthealth": 15,
+        "maxhealth": 15
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 2.1,
+            "slot": 1,
+            "damage": 8,
+            "damageTier": 2,
+            "damageType": "SlashingAttack",
+            "mincooldown": 500,
+            "maxcooldown": 1500,
+            "attackDurationMs": 1200,
+            "damagePlayerAtMs": 900,
+            "animation": "attack-withwindup",
+            "sound": "game:creature/wolf/attack*"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.045,
+            "seekingRange": 15,
+            "animation": "Run"
+          },
+          {
+            "code": "wander",
+            "priority": 1,
+            "movespeed": 0.018,
+            "animation": "Walk"
+          }
+        ]
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "game:creature/wolf/hurt",
+    "death": "game:creature/wolf/hurt",
+    "idle": "game:creature/wolf/growl*"
+  }
+}
