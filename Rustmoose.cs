@@ -37,6 +37,8 @@ public sealed class AiTaskRustmooseRam(EntityAgent agent, JsonObject taskConfig,
     private bool finished;
     private int tier;
 
+    internal RaidIntent Intent => new("charging", !finished, Target: target);
+
     public override bool ShouldExecute()
     {
         if (IsOnCooldown() || !entity.Alive || !entity.OnGround || entity.Swimming) return false;

@@ -16,6 +16,9 @@ public sealed class RaidSabotage : ModSystem
 
     private sealed record Attempt(BlockPos Target, int BlockId, long Started);
 
+    internal BlockPos? ActiveTarget(long entityId) =>
+        attempts.TryGetValue(entityId, out var attempt) ? attempt.Target : null;
+
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
     public override void StartServerSide(ICoreServerAPI api)
