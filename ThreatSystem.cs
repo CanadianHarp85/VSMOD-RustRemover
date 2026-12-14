@@ -221,6 +221,8 @@ public sealed class ThreatSystem : ModSystem
                     or "broodmother-envoy" or "brood-overlord-guard" or "logimar-beetle" or "infantrybug" => RaidFaction.Insect,
                 "glirt-warden" or "tiollic-sentry" or "glirt-elite" or "fungal-outpost-keeper" or "shroomlord-6"
                     or "shroomlord-7" or "shroomlord-8" or "shroomlord-10" or "shroomlord-envoy" or "fungal-overlord-guard" => RaidFaction.Fungal,
+                "thieflet-scout" or "void-skirmisher" or "void-sentinel" or "void-monarch-guard" or "void-monarch"
+                    or "void-outpost-keeper" or "void-monarch-envoy" or "void-overlord-guard" => RaidFaction.Void,
                 "archfelkoy" or "dark-seraph" or "dark-seraph-stalker" or "dark-seraph-guard"
                     or "dark-seraph-escort" or "haunting-outpost-keeper" or "archfelkoy-envoy"
                     or "haunting-overlord-guard" => RaidFaction.Haunted,

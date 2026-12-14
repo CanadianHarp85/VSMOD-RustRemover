@@ -1,0 +1,27 @@
+{
+  "code": "outpost-void-shale",
+  "drawtype": "cube",
+  "blockmaterial": "Stone",
+  "resistance": 1.8,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/stone/rock/shale1"
+    }
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:stone-shale",
+      "quantity": {
+        "avg": 0.06,
+        "var": 0
+      }
+    }
+  ]
+}
