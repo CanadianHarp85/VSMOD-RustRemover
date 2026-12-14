@@ -1,0 +1,27 @@
+{
+  "code": "outpost-timber",
+  "drawtype": "cube",
+  "blockmaterial": "Wood",
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "resistance": 2,
+  "textures": {
+    "all": {
+      "base": "game:block/wood/planks/aged1"
+    }
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:firewood",
+      "quantity": {
+        "avg": 0.07,
+        "var": 0
+      }
+    }
+  ]
+}

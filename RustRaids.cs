@@ -78,8 +78,7 @@ public sealed class RustRaids : ModSystem
         foreach (var entity in active)
         {
             var order = entity.Attributes.GetTreeAttribute(RaidKey);
-            if (order.GetLong("until") <= unix || (RustOutposts.ActorFaction(order) == RaidFaction.Machine
-                ? outposts.MachineDefeated(order.GetString("target")) : outposts.CampaignTier(order.GetString("target")) == 0))
+            if (order.GetLong("until") <= unix || outposts.CampaignTier(order.GetString("target"), RustOutposts.ActorFaction(order)) == 0)
                 entity.Die(EnumDespawnReason.Expire);
             else if (entity.Code == TamerCode)
                 TryReleaseWolves(entity);

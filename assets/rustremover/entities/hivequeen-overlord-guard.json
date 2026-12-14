@@ -1,0 +1,123 @@
+{
+  "code": "hivequeen-overlord-guard",
+  "class": "EntityAgent",
+  "tags": [
+    "mechanical",
+    "habitat-land"
+  ],
+  "weight": 90,
+  "canClimb": true,
+  "hitboxSize": {
+    "x": 0.65,
+    "y": 0.6
+  },
+  "eyeHeight": 0.3,
+  "attributes": {
+    "isMechanical": true,
+    "spawnDamageParticles": true
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:entity/lore/locust/locust-corrupt-sawblade"
+    },
+    "size": 1.35,
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idlecalm",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "attack",
+        "animation": "attack"
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ],
+    "textures": {
+      "locust": {
+        "base": "game:entity/lore/locust/sawblade"
+      }
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 92,
+        "currenthealth": 92
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 6
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "damage": 10,
+            "damageTier": 3,
+            "damagePlayerAtMs": 500,
+            "attackDurationMs": 850,
+            "animation": "attack",
+            "mincooldown": 800,
+            "maxcooldown": 1300
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "seekingRange": 16,
+            "movespeed": 0.0294,
+            "animation": "run"
+          }
+        ]
+      }
+    ]
+  }
+}
