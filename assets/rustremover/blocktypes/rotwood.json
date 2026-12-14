@@ -1,0 +1,16 @@
+{
+  "code": "rotwood",
+  "class": "RustRemoverRotwood",
+  "drawtype": "Cube",
+  "blockmaterial": "Wood",
+  "resistance": 2,
+  "sidesolid": { "all": true },
+  "sideopaque": { "all": true },
+  "textures": {
+    "all": { "base": "game:block/wood/charred" }
+  },
+  "creativeinventory": {
+    "general": ["*"],
+    "flora": ["*"]
+  }
+}
