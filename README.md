@@ -149,8 +149,16 @@ Both campaigns reset to Tier 0 when the leader falls. After 15–40 game days, t
 
 Insect outposts are built mostly from barren soil and low-fertility soil, with wooden supports and woven leaf trim. The roofs and exposed nest caps use forest floor in every biome. These breakable nest blocks yield little salvage. Felmites, Kuleyda, Nihlium Kuleyda, and Broodguards fill the patrol and garrison ranks. Red Scarabs perch at the entrance when available. The Broodmother Kuleyda arrives at Tier 5 with three Broodguards and sends Insect waves. The same recovery, rebuild, and Tier 6–10 rules apply. Insect outposts activate when RetroTale provides the required creatures.
 
+Fungal outposts use soil and Rotpile mushroom beds. Glirts and Tiollic Sentries patrol the outpost, and Shroomlord arrives with three escorts at Tier 5. The Fungal campaign uses the shared recovery and succession rules through Tier 10. Sod remain in the discs and do not join waves, outposts, or Fungal Holes.
+
 At Tier 5, a completed Rust camp adds the Drifter King and three Tier 4 escorts. The King is a modest boss who stays in the keep. His first stronghold wave is eligible after half a game day, with successive waves at least three quarters of a day apart. Waves assemble near the target stronghold while its player is nearby. Killing a leader clears that player's Rust threat and stops organized attacks. After 15–40 game days, two Tier 3 specials and a Tier 4 keeper occupy the outpost. The targeted player can defeat the keeper to unlock the next tier. Tiers 7 and 9 build new outposts. Tiers 6, 8, and 10 reuse the old one. Tier 9's Envoy encounter ends when all four double-health units fall. Tier 10's Overlord brings six double-health escorts with 5% faster movement and ends the player's Rust campaign permanently when defeated.
 
 A Void Hole has a 5% chance to open as an Electric Void Hole, including holes opened by Juxtiel. Regular holes release Void creatures. Electric holes release installed Haunted creatures.
 
 Juxtiel has 12,000 HP. His Sanzu Rift releases one wild animal or, 10% of the time, a trader. The visitor despawns after 15 minutes.
+
+### Rotpiles
+
+Craft one Rotpile by putting two rot in each slot of a 3×3 crafting grid. Bury a connected batch with solid blocks closing its exposed faces, except for a full water source directly above one pile. Leave it sealed and watered for 18 game hours. Opening a side or removing the water restarts the timer. The pit shrinks to 25–50% of its original size, with integer rounding for very small batches. Each resulting soil block has a 5% chance of being Terra Preta. Otherwise it becomes High Fertility Soil.
+
+Nearby mushrooms spread to exposed Rotpiles within one game day when they have room to grow. New Mycodom terrain and Fungal outposts include Rotpiles.

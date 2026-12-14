@@ -15,16 +15,19 @@ public sealed class RustOutposts : ModSystem
     internal const string OrderKey = "rustremover.outpost";
     private static readonly AssetLocation KeeperCode = new("rustremover:outpost-keeper");
     internal static readonly AssetLocation HivequeenCode = new("rustremover:gearbound-hivequeen");
-    internal static readonly RaidFaction[] Factions = [RaidFaction.Rust, RaidFaction.Machine, RaidFaction.Insect];
+    internal static readonly RaidFaction[] Factions = [RaidFaction.Rust, RaidFaction.Machine, RaidFaction.Insect, RaidFaction.Fungal];
+    private static readonly AssetLocation ShroomlordCode = new("retrotale:shroomlord");
     internal static readonly AssetLocation KingCode = new("rustremover:drifter-king");
     private static readonly AssetLocation[] Soldiers =
         [new("rustremover:drifter-soldier"), new("rustremover:shiver-troop"), new("rustremover:bowtorn-soldier")];
     private Dictionary<string, Camp> camps = new();
     private Dictionary<string, Camp> machineCamps = new();
     private Dictionary<string, Camp> insectCamps = new();
+    private Dictionary<string, Camp> fungalCamps = new();
     private Dictionary<string, int> progress = new();
     private Dictionary<string, int> machineProgress = new();
     private Dictionary<string, int> insectProgress = new();
+    private Dictionary<string, int> fungalProgress = new();
     private Dictionary<string, List<Strongholds.Site>> abandoned = new();
     private readonly Dictionary<(string Uid, RaidFaction Faction), long> scoutAfter = new();
     private ICoreServerAPI api = null!;
@@ -97,7 +100,9 @@ public sealed class RustOutposts : ModSystem
             string uid = player.PlayerUID;
             foreach (var faction in Factions)
             {
-                if (faction == RaidFaction.Insect && InsectUnits.Any(code => api.World.GetEntityType(code) == null)) continue;
+                if (faction == RaidFaction.Insect && InsectUnits.Any(code => api.World.GetEntityType(code) == null) ||
+                    faction == RaidFaction.Fungal && (api.World.GetEntityType(ShroomlordCode) == null ||
+                        FungalUnits.Any(code => api.World.GetEntityType(code) == null))) continue;
                 int tier = threat.GetTier(uid, faction);
                 if (Camps(faction).TryGetValue(uid, out var camp))
                 {
@@ -122,6 +127,7 @@ public sealed class RustOutposts : ModSystem
     {
         RaidFaction.Machine => machineCamps,
         RaidFaction.Insect => insectCamps,
+        RaidFaction.Fungal => fungalCamps,
         _ => camps
     };
 
@@ -164,6 +170,7 @@ public sealed class RustOutposts : ModSystem
     {
         RaidFaction.Machine => machineProgress,
         RaidFaction.Insect => insectProgress,
+        RaidFaction.Fungal => fungalProgress,
         _ => progress
     };
 
@@ -195,6 +202,7 @@ public sealed class RustOutposts : ModSystem
                 {
                     RaidFaction.Machine => new AssetLocation("rustremover:machine-outpost-keeper"),
                     RaidFaction.Insect => new AssetLocation("rustremover:insect-outpost-keeper"),
+                    RaidFaction.Fungal => new AssetLocation("rustremover:fungal-outpost-keeper"),
                     _ => KeeperCode
                 };
                 camp.KeeperArrived = SpawnRoster(uid, camp, new[]
@@ -314,9 +322,11 @@ public sealed class RustOutposts : ModSystem
             {
                 RaidFaction.Machine => HivequeenCode.Path,
                 RaidFaction.Insect => "broodmother-kuleyda",
+                RaidFaction.Fungal => "shroomlord",
                 _ => KingCode.Path
             };
-            var code = new AssetLocation("rustremover", tier == 5 ? leader : $"{leader}-{tier}");
+            var code = camp.Faction == RaidFaction.Fungal && tier == 5 ? ShroomlordCode
+                : new AssetLocation("rustremover", tier == 5 ? leader : $"{leader}-{tier}");
             leaders.Add((code, center.UpCopy(), "king", tier));
         }
         for (int i = 0; i < (tier == 10 ? 6 : tier == 9 ? 4 : 3); i++)
@@ -328,12 +338,14 @@ public sealed class RustOutposts : ModSystem
                 {
                     RaidFaction.Machine => new AssetLocation("rustremover:hivequeen-envoy"),
                     RaidFaction.Insect => new AssetLocation("rustremover:broodmother-envoy"),
+                    RaidFaction.Fungal => new AssetLocation("rustremover:shroomlord-envoy"),
                     _ => new AssetLocation($"rustremover:envoy-{i % 2}")
                 },
                 10 => camp.Faction switch
                 {
                     RaidFaction.Machine => new AssetLocation("rustremover:hivequeen-overlord-guard"),
                     RaidFaction.Insect => new AssetLocation("rustremover:brood-overlord-guard"),
+                    RaidFaction.Fungal => new AssetLocation("rustremover:fungal-overlord-guard"),
                     _ => new AssetLocation($"rustremover:overlord-{i % 2}")
                 },
                 _ => CodeFor(camp.Faction, 4, i)
@@ -374,10 +386,17 @@ public sealed class RustOutposts : ModSystem
         new("rustremover:kuleyda-broodguard")
     ];
 
+    private static readonly AssetLocation[] FungalUnits =
+    [
+        new("retrotale:glirt"), new("rustremover:glirt-warden"), new("rustremover:tiollic-sentry"),
+        new("rustremover:glirt-elite")
+    ];
+
     internal static AssetLocation CodeFor(RaidFaction faction, int tier, int i) => faction switch
     {
         RaidFaction.Machine => MachineUnits[tier < 4 ? tier - 1 : 3 + i % 2],
         RaidFaction.Insect => InsectUnits[Math.Clamp(tier, 1, 4) - 1],
+        RaidFaction.Fungal => FungalUnits[Math.Clamp(tier, 1, 4) - 1],
         _ when tier >= 4 && i % 3 == 1 => RustRaids.TamerCode,
         _ when tier >= 4 && i % 3 == 2 => PriestRifts.PriestCode,
         _ => Soldiers[i % Soldiers.Length]
@@ -557,8 +576,10 @@ public sealed class RustOutposts : ModSystem
             try { machineCamps = JsonSerializer.Deserialize<Dictionary<string, Camp>>(machine) ?? new(); }
             catch (JsonException error) { api.Logger.Warning("[rustremover] Could not load Machine outposts: {0}", error.Message); }
         }
-        insectCamps = LoadInsectState<Camp>(".insect");
-        insectProgress = LoadInsectState<int>(".insect-campaign");
+        insectCamps = LoadFactionState<Camp>(".insect");
+        insectProgress = LoadFactionState<int>(".insect-campaign");
+        fungalCamps = LoadFactionState<Camp>(".fungal");
+        fungalProgress = LoadFactionState<int>(".fungal-campaign");
         // Version 0.1.24 saved a defeated Hivequeen without a recovery date or campaign tier.
         foreach (var (uid, camp) in machineCamps)
             if (camp.KingDefeated) machineProgress.TryAdd(uid, -Math.Max(5, camp.Rank));
@@ -567,19 +588,21 @@ public sealed class RustOutposts : ModSystem
         catch (JsonException error) { api.Logger.Warning("[rustremover] Could not load outposts: {0}", error.Message); }
     }
 
-    private Dictionary<string, T> LoadInsectState<T>(string suffix)
+    private Dictionary<string, T> LoadFactionState<T>(string suffix)
     {
         if (api.WorldManager.SaveGame.GetData(SaveKey + suffix) is not { } bytes) return new();
         try { return JsonSerializer.Deserialize<Dictionary<string, T>>(bytes) ?? new(); }
         catch (JsonException error)
         {
-            api.Logger.Warning("[rustremover] Could not load Insect outpost data {0}: {1}", suffix, error.Message);
+            api.Logger.Warning("[rustremover] Could not load faction outpost data {0}: {1}", suffix, error.Message);
             return new();
         }
     }
 
     private void Save()
     {
+        api.WorldManager.SaveGame.StoreData(SaveKey + ".fungal", JsonSerializer.SerializeToUtf8Bytes(fungalCamps));
+        api.WorldManager.SaveGame.StoreData(SaveKey + ".fungal-campaign", JsonSerializer.SerializeToUtf8Bytes(fungalProgress));
         api.WorldManager.SaveGame.StoreData(SaveKey + ".insect", JsonSerializer.SerializeToUtf8Bytes(insectCamps));
         api.WorldManager.SaveGame.StoreData(SaveKey + ".insect-campaign", JsonSerializer.SerializeToUtf8Bytes(insectProgress));
         api.WorldManager.SaveGame.StoreData(SaveKey + ".machine-campaign", JsonSerializer.SerializeToUtf8Bytes(machineProgress));
@@ -665,7 +688,7 @@ internal sealed class AiTaskOutpostDuty : AiTaskBase
     {
         base.StartExecute();
         bool eliteGuard = entity.Code.Path.StartsWith("overlord-", StringComparison.Ordinal) ||
-            entity.Code.Path is "hivequeen-overlord-guard" or "brood-overlord-guard";
+            entity.Code.Path is "hivequeen-overlord-guard" or "brood-overlord-guard" or "fungal-overlord-guard";
         float speed = entity.Code == EntityLogimar.CodeId ? .023f : eliteGuard ? .0336f : .032f;
         finished = order.GetString("role") == "escort"
             ? !pathTraverser.NavigateTo_Async(goal, speed, .6f, Stop, Stop, Stop, 1800,

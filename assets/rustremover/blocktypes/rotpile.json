@@ -1,0 +1,26 @@
+{
+  "code": "rotpile",
+  "entityClass": "RustRemoverRotpile",
+  "drawtype": "Cube",
+  "blockmaterial": "Soil",
+  "resistance": 1.5,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/soil/peat"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "flora": [
+      "*"
+    ]
+  }
+}
