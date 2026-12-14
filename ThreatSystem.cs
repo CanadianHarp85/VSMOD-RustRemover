@@ -80,8 +80,7 @@ public sealed class ThreatSystem : ModSystem
 
     public int GetTier(string playerUid, RaidFaction faction)
     {
-        if ((faction is RaidFaction.Rust or RaidFaction.Machine) &&
-            api.ModLoader.GetModSystem<RustOutposts>()?.CampaignTier(playerUid, faction) is int campaignTier)
+        if (api.ModLoader.GetModSystem<RustOutposts>()?.CampaignTier(playerUid, faction) is int campaignTier)
             return campaignTier;
         if (!history.TryGetValue(playerUid, out var kills))
             return startingTier;
@@ -154,7 +153,7 @@ public sealed class ThreatSystem : ModSystem
             return;
 
         var outposts = api.ModLoader.GetModSystem<RustOutposts>();
-        if ((faction is RaidFaction.Rust or RaidFaction.Machine) && outposts?.CampaignTier(uid, faction) != null) return;
+        if (outposts?.CampaignTier(uid, faction) != null) return;
 
         var now = api.World.Calendar.TotalDays;
         int previous = GetTier(uid, faction);
@@ -217,6 +216,9 @@ public sealed class ThreatSystem : ModSystem
                     or "gearbound-hivequeen-8" or "gearbound-hivequeen-10" or "machine-outpost-keeper"
                     or "hivequeen-envoy" or "hivequeen-overlord-guard" => RaidFaction.Machine,
                 "archrursia" or "rustwolf" or "rustmoose" or "drifter-infiltrator" or "drifter-king" => RaidFaction.Rust,
+                "kuleyda-broodguard" or "insect-outpost-keeper" or "broodmother-kuleyda" or "broodmother-kuleyda-6"
+                    or "broodmother-kuleyda-7" or "broodmother-kuleyda-8" or "broodmother-kuleyda-10"
+                    or "broodmother-envoy" or "brood-overlord-guard" => RaidFaction.Insect,
                 "archfelkoy" => RaidFaction.Haunted,
                 "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation" => RaidFaction.Temporal,
                 _ => null

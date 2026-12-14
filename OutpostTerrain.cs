@@ -75,15 +75,26 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         int cx = center.X / Size, cz = center.Z / Size;
         if (!IsUntouched(cx, cz)) return false;
         bool machine = faction == RaidFaction.Machine;
-        int light = Id(machine ? "outpost-iron-corroded" : "outpost-timber", "rustremover");
-        int reinforced = machine ? Id("outpost-iron-riveted", "rustremover") : light;
-        int floor = machine ? light : Id("packeddirt");
+        bool rust = faction == RaidFaction.Rust;
+        int light = Id(faction switch
+        {
+            RaidFaction.Machine => "outpost-iron-corroded",
+            RaidFaction.Insect => "outpost-nest-earth",
+            _ => "outpost-timber"
+        }, "rustremover");
+        int reinforced = faction switch
+        {
+            RaidFaction.Machine => Id("outpost-iron-riveted", "rustremover"),
+            RaidFaction.Insect => Id("outpost-nest-hardened", "rustremover"),
+            _ => light
+        };
+        int floor = rust ? Id("packeddirt") : light;
         if (floor == 0 || light == 0 || reinforced == 0) return false;
         if (stage == 1)
         {
             Level(center, 5, floor);
             Hut(center, 4, 3, light, light);
-            if (!machine) PlaceEntranceDefenses(center, 4);
+            if (rust) PlaceEntranceDefenses(center, 4);
         }
         else
         {
@@ -96,11 +107,11 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
                 Level(at, 0, floor);
                 bool door = z == -radius && Math.Abs(x) <= 1;
                 string side = Math.Abs(z) == radius ? (z < 0 ? "north" : "south") : (x < 0 ? "west" : "east");
-                int lowerWall = machine ? (stage == 2 ? light : reinforced) : Id("outpost-palisade-" + side, "rustremover");
+                int lowerWall = rust ? Id("outpost-palisade-" + side, "rustremover") : stage == 2 ? light : reinforced;
                 for (int y = 1; y <= (stage == 2 ? 2 : 4); y++)
                     Set(at, 0, y, 0, door && y <= 3 ? 0 : y == 1 ? lowerWall : stage == 2 ? light : reinforced);
             }
-            if (!machine) PlaceEntranceDefenses(center, radius);
+            if (rust) PlaceEntranceDefenses(center, radius);
             if (stage == 3)
             {
                 // Leave the old fence as the internal line around the keep.

@@ -1,0 +1,124 @@
+{
+  "code": "broodmother-kuleyda-6",
+  "class": "EntityAgent",
+  "tags": [
+    "habitat-land"
+  ],
+  "weight": 100,
+  "hitboxSize": {
+    "x": 1,
+    "y": 2.6
+  },
+  "eyeHeight": 2.1,
+  "client": {
+    "renderer": "Shape",
+    "size": 0.72,
+    "shape": {
+      "base": "retrotale:entity/kuleyda"
+    },
+    "textures": {
+      "fur": {
+        "base": "retrotale:entity/kuleyda-blue"
+      },
+      "chitin": {
+        "base": "game:block/cloth/wool/red3"
+      },
+      "eye": {
+        "base": "game:block/cloth/wool/red3"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "boss",
+        "bossHpBarRange": 28
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "attack",
+        "animation": "attack",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "weight": 8,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 160,
+        "currenthealth": 160
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 6
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "slot": 1,
+            "damage": 8,
+            "damageTier": 3,
+            "damageType": "SlashingAttack",
+            "minDist": 2,
+            "minVerDist": 1.3,
+            "mincooldown": 1050,
+            "maxcooldown": 1450,
+            "attackDurationMs": 850,
+            "damagePlayerAtMs": 500,
+            "animation": "attack"
+          }
+        ]
+      }
+    ]
+  }
+}

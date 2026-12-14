@@ -1,0 +1,18 @@
+{
+  "code": "outpost-nest-hardened",
+  "drawtype": "cube",
+  "blockmaterial": "Soil",
+  "resistance": 2,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/soil/flooring/packeddirt5"
+    }
+  },
+  "drops": []
+}

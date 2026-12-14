@@ -28,6 +28,7 @@ public sealed class RustRaids : ModSystem
     private Strongholds strongholds = null!;
     private PriestRifts priests = null!;
     private RustOutposts outposts = null!;
+    private readonly Dictionary<(string Uid, RaidFaction Faction), double> lastFactionRaid = new();
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -97,8 +98,9 @@ public sealed class RustRaids : ModSystem
             if (retryAfter.GetValueOrDefault(uid) > now) continue;
             bool rustReady = tier >= 5 ? outposts.CanSendWave(uid, day, RaidFaction.Rust)
                 : CanRaid(tier, day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity));
-            bool machineReady = outposts.CanSendWave(uid, day, RaidFaction.Machine);
-            if (!rustReady && !machineReady) continue;
+            var ready = RustOutposts.Factions.Where(faction => faction == RaidFaction.Rust ? rustReady : outposts.CanSendWave(uid, day, faction))
+                .OrderBy(faction => lastFactionRaid.GetValueOrDefault((uid, faction), double.NegativeInfinity)).ToArray();
+            if (ready.Length == 0) continue;
             if (strongholds.GetAnchor(uid)?.Site is not { Dimension: 0 } home || entity.Pos.Dimension != home.Dimension)
                 continue;
             var anchor = home.Position();
@@ -108,14 +110,20 @@ public sealed class RustRaids : ModSystem
                     raider.Pos.XYZ.SquareDistanceTo(center) < 36 * 36)) continue;
             retryAfter[uid] = now + 60_000;
             var group = FindGroup(anchor, entity.Pos.XYZ, world.Rand.Next(3, 6));
-            var faction = rustReady ? RaidFaction.Rust : RaidFaction.Machine;
-            bool spawned = faction == RaidFaction.Machine || tier >= 5
+            var faction = ready[0];
+            bool spawned = faction != RaidFaction.Rust || tier >= 5
                 ? outposts.TrySendWave(uid, day, group, anchor, unix + 600_000, faction)
                 : SpawnGroup(group, anchor, unix + 600_000, tier, uid);
             if (!spawned) continue;
+            lastFactionRaid[(uid, faction)] = day;
             if (faction == RaidFaction.Rust) lastRaid[uid] = day;
             player.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup,
-                Vintagestory.API.Config.Lang.GetL(player.LanguageCode, faction == RaidFaction.Machine ? "rustremover:notice-machine-raid" : "rustremover:notice-rust-raid"), EnumChatType.Notification);
+                Vintagestory.API.Config.Lang.GetL(player.LanguageCode, faction switch
+                {
+                    RaidFaction.Machine => "rustremover:notice-machine-raid",
+                    RaidFaction.Insect => "rustremover:notice-insect-raid",
+                    _ => "rustremover:notice-rust-raid"
+                }), EnumChatType.Notification);
             // Only one new raiding party per tick, even if several players share a stronghold.
             break;
         }
@@ -191,9 +199,9 @@ public sealed class RustRaids : ModSystem
         bool includePriest = faction == RaidFaction.Rust && priests.CanSpawn(tier, now);
         for (int i = 0; i < sites.Count; i++)
         {
-            int machineTier = i < 2 ? 4 : i == 2 ? 3 : 2;
+            int alliedTier = i < 2 ? 4 : i == 2 ? 3 : faction == RaidFaction.Insect && i == sites.Count - 1 ? 1 : 2;
             var code = i == 0 && radopoSite != null ? EntityRadopo.CodeId :
-                faction == RaidFaction.Machine ? RustOutposts.CodeFor(faction, machineTier, i) :
+                faction != RaidFaction.Rust ? RustOutposts.CodeFor(faction, alliedTier, i) :
                 i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :
                 i == 1 && tier >= 4 ? TamerCode :
                 i == 2 && includePriest ? PriestRifts.PriestCode :
@@ -212,7 +220,7 @@ public sealed class RustRaids : ModSystem
             order.SetString("target", targetUid);
             order.SetInt("threatTier", tier);
             order.SetInt("faction", (int)faction);
-            if (faction == RaidFaction.Machine) entity.WatchedAttributes.SetInt(UnitTierKey, machineTier);
+            if (faction != RaidFaction.Rust) entity.WatchedAttributes.SetInt(UnitTierKey, alliedTier);
             else if (i == 0)
             {
                 entity.WatchedAttributes.SetInt(UnitTierKey, 1);

@@ -8,7 +8,7 @@ Standalone Vintage Story 1.22.7 add-on with a hard dependency on RetroTale 0.10.
 | --- | --- | --- |
 | Rust | Drifter King | Drifters, Shivers, Bowtorns, their organized units, and Bulk |
 | Machine | Gearbound Hivequeen | Locusts, Bells, Minibells, Eidolon, Locust Grunts, and Radopo |
-| Insect | TBD | Kuleyda, Nihlium Kuleyda, Felmites, Lankbugs, and Red Scarabs |
+| Insect | Broodmother Kuleyda | Kuleyda, Nihlium Kuleyda, Felmites, Lankbugs, and Red Scarabs |
 | Void | TBD | Crumb, Crumb Gloop, Heist, Tamper, Thieflet, Witness |
 | Haunted | TBD | Ponder, Dark Seraph, Archfelkoy, Wish, and Zoyette |
 | Fungal | Shroomlord | Glirt, Sod, Tiollic, Royal Razorback, and Pudcap (planned) |
@@ -142,6 +142,8 @@ Stage 1 patrols contain three Tier 1 units and range out two chunks. Stage 2 add
 Rust uses wood for the buildings and walls with packed-earth foundations. Machine uses corroded iron for floors, walls, and roofs, with riveted iron on its full fortifications. Machine patrols use Locust Grunts, Sentries, Enforcers, Royal Guards, and Minibells. Its Tier 5 leader is the Gearbound Hivequeen, who stays in the keep with three Tier 4 escorts and sends Machine waves on the same schedule as the King. Machine and Rust camps track each player separately. New outpost materials are breakable and yield occasional firewood or metal scrap. Existing construction retains its original blocks. Tier 0 drifters take damage from palisades and spikes. Tier 1 drifters gain immunity, and completed Tier 2 Rust camps build palisades and stakes around their approaches.
 
 Both campaigns reset to Tier 0 when the leader falls. After 15–40 game days, two Tier 3 units and a Tier 4 keeper occupy the outpost. Defeating its keeper unlocks the next tier. Tiers 6, 8, and 10 reuse the previous outpost. Tiers 7 and 9 build at a new site. Machine's Tier 9 encounter is four double-health Hivequeen Envoys and ends when all four die. The Tier 10 Hive Overlord brings six double-health guards with 5% faster movement. Defeating her permanently ends the targeted player's Machine campaign.
+
+Insect outposts use breakable packed-earth walls and harden them during Stage 3. Felmites, Kuleyda, Nihlium Kuleyda, and Broodguards fill the patrol and garrison ranks. Red Scarabs perch at the entrance when available. The Broodmother Kuleyda arrives at Tier 5 with three Broodguards and sends Insect waves. The same recovery, rebuild, and Tier 6–10 rules apply. Insect outposts activate when RetroTale provides the required creatures.
 
 At Tier 5, a completed Rust camp adds the Drifter King and three Tier 4 escorts. The King is a modest boss who stays in the keep. His first stronghold wave is eligible after half a game day, with successive waves at least three quarters of a day apart. Waves assemble near the target stronghold while its player is nearby. Killing a leader clears that player's Rust threat and stops organized attacks. After 15–40 game days, two Tier 3 specials and a Tier 4 keeper occupy the outpost. The targeted player can defeat the keeper to unlock the next tier. Tiers 7 and 9 build new outposts. Tiers 6, 8, and 10 reuse the old one. Tier 9's Envoy encounter ends when all four double-health units fall. Tier 10's Overlord brings six double-health escorts with 5% faster movement and ends the player's Rust campaign permanently when defeated.
 
