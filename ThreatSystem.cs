@@ -224,7 +224,9 @@ public sealed class ThreatSystem : ModSystem
                 "archfelkoy" or "dark-seraph" or "dark-seraph-stalker" or "dark-seraph-guard"
                     or "dark-seraph-escort" or "haunting-outpost-keeper" or "archfelkoy-envoy"
                     or "haunting-overlord-guard" => RaidFaction.Haunted,
-                "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation" => RaidFaction.Temporal,
+                "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation"
+                    or "temporal-seraph-sentry" or "valkoyev-trooper" or "tungster-guard" or "resolute-vanguard"
+                    or "temporal-outpost-keeper" or "archvalkoyev-envoy" or "temporal-overlord-guard" => RaidFaction.Temporal,
                 _ => null
             };
         }

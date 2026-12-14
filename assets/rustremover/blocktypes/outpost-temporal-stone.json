@@ -1,0 +1,27 @@
+{
+  "code": "outpost-temporal-stone",
+  "drawtype": "cube",
+  "blockmaterial": "Stone",
+  "resistance": 2,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/stone/brick/sandstone1"
+    }
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:stone-sandstone",
+      "quantity": {
+        "avg": 0.06,
+        "var": 0
+      }
+    }
+  ]
+}

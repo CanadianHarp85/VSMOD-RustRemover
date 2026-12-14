@@ -1,0 +1,121 @@
+{
+  "code": "archvalkoyev-light",
+  "class": "RustRemoverHighArchvalkoyev",
+  "tags": [
+    "humanoid",
+    "habitat-land",
+    "boss"
+  ],
+  "weight": 75,
+  "hitboxSize": {
+    "x": 1.452,
+    "y": 3.3
+  },
+  "deadHitboxSize": {
+    "x": 1.452,
+    "y": 0.924
+  },
+  "eyeHeight": 2.805,
+  "client": {
+    "renderer": "Shape",
+    "size": 1.716,
+    "shape": {
+      "base": "game:entity/humanoid/seraph-hairless",
+      "overlays": [
+        {
+          "base": "rustremover:entity/temporal-wings"
+        }
+      ]
+    },
+    "textures": {
+      "seraph": {
+        "base": "game:entity/humanoid/seraph-naked-hairless",
+        "blendedOverlays": [
+          {
+            "base": "game:entity/humanoid/seraphskinparts/underwear/hide-twopiece",
+            "blendMode": "Normal"
+          }
+        ]
+      },
+      "wing": {
+        "base": "game:block/cloth/wool/white1"
+      },
+      "wingTrim": {
+        "base": "game:block/cloth/wool/yellow2"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "boss",
+        "bossHpBarRange": 34
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle1",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "attack",
+        "animation": "spearhit",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "weight": 8,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 350,
+        "currenthealth": 350
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      },
+      {
+        "code": "taskai",
+        "aitasks": []
+      }
+    ]
+  }
+}

@@ -84,6 +84,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
             RaidFaction.Machine => "outpost-iron-corroded",
             RaidFaction.Insect or RaidFaction.Fungal => "outpost-nest-earth",
             RaidFaction.Haunted => "outpost-duskwood-planks",
+            RaidFaction.Temporal => "outpost-temporal-stone",
             _ => "outpost-timber"
         }, "rustremover");
         int reinforced = faction switch
@@ -91,6 +92,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
             RaidFaction.Machine => Id("outpost-iron-riveted", "rustremover"),
             RaidFaction.Insect or RaidFaction.Fungal => Id("outpost-nest-hardened", "rustremover"),
             RaidFaction.Haunted => Id("outpost-duskwood-timber", "rustremover"),
+            RaidFaction.Temporal => Id("outpost-temporal-inlay", "rustremover"),
             _ => light
         };
         int floor = rust || haunting ? Id("packeddirt") : light;
@@ -99,7 +101,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         int supports = insect ? Id("outpost-timber", "rustremover") : 0;
         if (floor == 0 || light == 0 || reinforced == 0 ||
             (insect || fungal) && forestFloor == 0 || insect && (leaves == 0 || supports == 0)) return false;
-        int roof = insect || fungal ? forestFloor : light;
+        int roof = insect || fungal ? forestFloor : faction == RaidFaction.Temporal ? reinforced : light;
         int surface = insect ? reinforced : floor;
         if (stage == 1)
         {

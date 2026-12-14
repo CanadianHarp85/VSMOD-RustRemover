@@ -1,0 +1,934 @@
+{
+  "textureWidth": 32,
+  "textureHeight": 32,
+  "textures": {
+    "wing": "game:block/cloth/wool/white1",
+    "wingTrim": "game:block/cloth/wool/yellow2"
+  },
+  "elements": [
+    {
+      "name": "Left wing feather 1",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        -2.45,
+        0.65,
+        1.05
+      ],
+      "to": [
+        -1,
+        6.25,
+        1.53
+      ],
+      "rotationOrigin": [
+        -1,
+        0.65,
+        1.05
+      ],
+      "rotationZ": -18,
+      "rotationY": -7,
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left wing feather 2",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        -3.37,
+        -0.28,
+        1.31
+      ],
+      "to": [
+        -1.8599999999999999,
+        4.9799999999999995,
+        1.79
+      ],
+      "rotationOrigin": [
+        -1.8599999999999999,
+        -0.28,
+        1.31
+      ],
+      "rotationZ": -21,
+      "rotationY": -7,
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left wing feather 3",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        -4.29,
+        -1.21,
+        1.57
+      ],
+      "to": [
+        -2.7199999999999998,
+        3.7099999999999995,
+        2.05
+      ],
+      "rotationOrigin": [
+        -2.7199999999999998,
+        -1.21,
+        1.57
+      ],
+      "rotationZ": -24,
+      "rotationY": -7,
+      "faces": {
+        "north": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left wing feather 4",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        -5.210000000000001,
+        -2.14,
+        1.83
+      ],
+      "to": [
+        -3.58,
+        2.4399999999999995,
+        2.31
+      ],
+      "rotationOrigin": [
+        -3.58,
+        -2.14,
+        1.83
+      ],
+      "rotationZ": -27,
+      "rotationY": -7,
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left wing feather 5",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        -6.130000000000001,
+        -3.0700000000000003,
+        2.09
+      ],
+      "to": [
+        -4.4399999999999995,
+        1.1699999999999993,
+        2.57
+      ],
+      "rotationOrigin": [
+        -4.4399999999999995,
+        -3.0700000000000003,
+        2.09
+      ],
+      "rotationZ": -30,
+      "rotationY": -7,
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Left wing feather 6",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        -7.050000000000001,
+        -4,
+        2.35
+      ],
+      "to": [
+        -5.3,
+        -0.10000000000000053,
+        2.83
+      ],
+      "rotationOrigin": [
+        -5.3,
+        -4,
+        2.35
+      ],
+      "rotationZ": -33,
+      "rotationY": -7,
+      "faces": {
+        "north": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right wing feather 1",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        1,
+        0.65,
+        1.05
+      ],
+      "to": [
+        2.45,
+        6.25,
+        1.53
+      ],
+      "rotationOrigin": [
+        1,
+        0.65,
+        1.05
+      ],
+      "rotationZ": 18,
+      "rotationY": 7,
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right wing feather 2",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        1.8599999999999999,
+        -0.28,
+        1.31
+      ],
+      "to": [
+        3.37,
+        4.9799999999999995,
+        1.79
+      ],
+      "rotationOrigin": [
+        1.8599999999999999,
+        -0.28,
+        1.31
+      ],
+      "rotationZ": 21,
+      "rotationY": 7,
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right wing feather 3",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        2.7199999999999998,
+        -1.21,
+        1.57
+      ],
+      "to": [
+        4.29,
+        3.7099999999999995,
+        2.05
+      ],
+      "rotationOrigin": [
+        2.7199999999999998,
+        -1.21,
+        1.57
+      ],
+      "rotationZ": 24,
+      "rotationY": 7,
+      "faces": {
+        "north": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right wing feather 4",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        3.58,
+        -2.14,
+        1.83
+      ],
+      "to": [
+        5.210000000000001,
+        2.4399999999999995,
+        2.31
+      ],
+      "rotationOrigin": [
+        3.58,
+        -2.14,
+        1.83
+      ],
+      "rotationZ": 27,
+      "rotationY": 7,
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right wing feather 5",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        4.4399999999999995,
+        -3.0700000000000003,
+        2.09
+      ],
+      "to": [
+        6.130000000000001,
+        1.1699999999999993,
+        2.57
+      ],
+      "rotationOrigin": [
+        4.4399999999999995,
+        -3.0700000000000003,
+        2.09
+      ],
+      "rotationZ": 30,
+      "rotationY": 7,
+      "faces": {
+        "north": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wing",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Right wing feather 6",
+      "stepParentName": "UpperBackAttachment",
+      "from": [
+        5.3,
+        -4,
+        2.35
+      ],
+      "to": [
+        7.050000000000001,
+        -0.10000000000000053,
+        2.83
+      ],
+      "rotationOrigin": [
+        5.3,
+        -4,
+        2.35
+      ],
+      "rotationZ": 33,
+      "rotationY": 7,
+      "faces": {
+        "north": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#wingTrim",
+          "uv": [
+            0,
+            0,
+            5,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

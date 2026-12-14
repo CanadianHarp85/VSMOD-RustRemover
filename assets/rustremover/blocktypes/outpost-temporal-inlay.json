@@ -1,0 +1,33 @@
+{
+  "code": "outpost-temporal-inlay",
+  "drawtype": "cube",
+  "blockmaterial": "Stone",
+  "resistance": 2.8,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/stone/agedbrick/sandstone1"
+    },
+    "up": {
+      "base": "game:block/stone/agedbrick/sandstone1",
+      "overlays": [
+        "game:block/glass/multicolored/blue-green"
+      ]
+    }
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:stone-sandstone",
+      "quantity": {
+        "avg": 0.06,
+        "var": 0
+      }
+    }
+  ]
+}

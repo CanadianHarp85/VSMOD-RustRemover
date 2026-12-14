@@ -24,10 +24,12 @@ public sealed class ArchvalkoyevDamage : ModSystem
             || __0.Type == EnumDamageType.Heal)
             return;
 
+        Entity? attacker = __0.GetCauseEntity();
+        if (attacker is EntityHighArchvalkoyev && __0.SourceEntity?.Code is { Domain: "retrotale", Path: "arch-spear" })
+            __1 += 1;
+
         if (ThreatSystem.GetFaction(__instance.Code) is not (RaidFaction.Rust or RaidFaction.Machine or RaidFaction.Fungal))
             return;
-
-        Entity? attacker = __0.GetCauseEntity();
         if (attacker?.Code?.Path is { } path &&
             (path.Equals("archvalkoyev", StringComparison.Ordinal) ||
                 path.StartsWith("archvalkoyev-", StringComparison.Ordinal)))

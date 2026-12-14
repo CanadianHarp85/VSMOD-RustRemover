@@ -1,0 +1,134 @@
+{
+  "code": "temporal-seraph-sentry",
+  "class": "EntityAgent",
+  "tags": [
+    "humanoid",
+    "habitat-land"
+  ],
+  "weight": 75,
+  "hitboxSize": {
+    "x": 0.68,
+    "y": 1.85
+  },
+  "deadHitboxSize": {
+    "x": 0.68,
+    "y": 0.58
+  },
+  "eyeHeight": 1.5725,
+  "client": {
+    "renderer": "Shape",
+    "size": 1,
+    "shape": {
+      "base": "game:entity/humanoid/seraph-hairless"
+    },
+    "textures": {
+      "seraph": {
+        "base": "game:entity/humanoid/seraph-naked-hairless",
+        "blendedOverlays": [
+          {
+            "base": "game:entity/humanoid/seraphskinparts/underwear/rags-twopiece",
+            "blendMode": "Normal"
+          }
+        ]
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle1",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "attack",
+        "animation": "spearhit",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "weight": 8,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 17,
+        "currenthealth": 17
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 12
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "slot": 1,
+            "damage": 2,
+            "damageTier": 1,
+            "damageType": "BluntAttack",
+            "minDist": 1.45,
+            "minVerDist": 1.4,
+            "mincooldown": 900,
+            "maxcooldown": 1450,
+            "damagePlayerAtMs": 500,
+            "attackDurationMs": 820,
+            "animation": "attack"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.024,
+            "seekingRange": 16,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}
