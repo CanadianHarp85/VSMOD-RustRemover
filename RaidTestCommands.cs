@@ -1,5 +1,8 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace RustRemover;
@@ -7,6 +10,7 @@ namespace RustRemover;
 public sealed class RaidTestCommands : ModSystem
 {
     private const string FactionNames = "rust, machine, insect, fungal, haunting, temporal, or void";
+    private const string SequenceSaveKey = "rustremover.test-raid-sequences";
     private static readonly Dictionary<string, RaidFaction> Factions = new(StringComparer.OrdinalIgnoreCase)
     {
         ["rust"] = RaidFaction.Rust,
@@ -24,6 +28,15 @@ public sealed class RaidTestCommands : ModSystem
     private PlayerRegions regions = null!;
     private RaidTestStatus status = null!;
     private RaidTestHistory history = null!;
+    private ICoreServerAPI server = null!;
+    private Dictionary<string, Sequence> sequences = new();
+
+    private sealed record Sequence(Strongholds.Site Anchor)
+    {
+        public int WavesStarted { get; set; }
+        [JsonIgnore]
+        public string? LastWaitMessage { get; set; }
+    }
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -31,16 +44,21 @@ public sealed class RaidTestCommands : ModSystem
     {
         // Let the standalone helper register the command in profiles that still have it enabled.
         if (api.ModLoader.IsModEnabled("rustremoverraidtest")) return;
+        server = api;
         raids = api.ModLoader.GetModSystem<RustRaids>();
         strongholds = api.ModLoader.GetModSystem<Strongholds>();
         regions = api.ModLoader.GetModSystem<PlayerRegions>();
         history = api.ModLoader.GetModSystem<RaidTestHistory>();
         status = new RaidTestStatus(api, raids, regions);
+        api.Event.SaveGameLoaded += LoadSequences;
+        api.Event.GameWorldSave += () =>
+            api.WorldManager.SaveGame.StoreData(SequenceSaveKey, JsonSerializer.SerializeToUtf8Bytes(sequences));
+        api.Event.RegisterGameTickListener(_ => AdvanceSequences(), 2000);
         api.ChatCommands.Create("rrtestraid")
             .WithDescription("Start, inspect, report on, or clear a test raid")
             .RequiresPrivilege(Privilege.controlserver)
             .RequiresPlayer()
-            .WithArgs(api.ChatCommands.Parsers.Word("faction-status-report-or-clear"),
+            .WithArgs(api.ChatCommands.Parsers.Word("faction-all-status-report-or-clear"),
                 api.ChatCommands.Parsers.OptionalWord("report-faction-or-all"))
             .HandleWith(Execute);
     }
@@ -65,28 +83,83 @@ public sealed class RaidTestCommands : ModSystem
             return TextCommandResult.Success(status.Report(uid));
         if (argument.Equals("clear", StringComparison.OrdinalIgnoreCase))
         {
+            bool cancelled = sequences.Remove(uid);
             var members = raids.TestRaiders(uid).ToArray();
             foreach (var entity in members) entity.Die(EnumDespawnReason.Expire);
             history.Clear(uid);
-            return TextCommandResult.Success($"Cleared {members.Length} loaded test raiders.");
+            return TextCommandResult.Success($"Cleared {members.Length} loaded test raiders." +
+                (cancelled ? " Cancelled the remaining waves." : ""));
         }
-        if (!Factions.TryGetValue(argument, out var faction))
-            return TextCommandResult.Error("Use /rrtestraid rust, machine, insect, fungal, haunting, temporal, void, status, report, or clear.");
+        bool runAll = argument.Equals("all", StringComparison.OrdinalIgnoreCase);
+        if (!Factions.TryGetValue(argument, out var faction) && !runAll)
+            return TextCommandResult.Error("Use /rrtestraid all, a faction name, status, report, or clear.");
         if (args.Caller.Player.Entity is not { Alive: true, Teleporting: false } player || player.Pos.Dimension != 0)
             return TextCommandResult.Error("Run this while alive in the Overworld.");
-        if (strongholds.GetRaidAnchor(uid, player) is not { Dimension: 0 } site ||
-            player.Pos.XYZ.SquareDistanceTo(site.X + .5, site.Y, site.Z + .5) > 24 * 24)
-            return TextCommandResult.Error("Place a Home Beacon and stand within 24 blocks of it.");
-        if (raids.TestRaiders(uid).Any() || history.IsActive(uid))
+        if (sequences.ContainsKey(uid) || IsWaveActive(uid))
             return TextCommandResult.Error("Finish the current test wave or run /rrtestraid clear.");
 
+        var site = strongholds.GetRaidAnchor(uid, player);
+        if (site == null || !NearAnchor(player, site)) site = new Strongholds.Site(player.Pos.AsBlockPos);
+        if (runAll) faction = RustOutposts.Factions[0];
+        if (StartWave(uid, player, site, faction) is { } error) return TextCommandResult.Error(error);
+        if (!runAll) return TextCommandResult.Success($"{faction} test raid started.");
+        sequences.Add(uid, new Sequence(site) { WavesStarted = 1 });
+        return TextCommandResult.Success($"Wave 1/{RustOutposts.Factions.Length} started ({faction}). The next wave starts when this one ends.");
+    }
+
+    private bool IsWaveActive(string uid) => history.IsActive(uid) || raids.TestRaiders(uid).Any();
+
+    private static bool NearAnchor(Entity player, Strongholds.Site site) =>
+        player.Pos.Dimension == site.Dimension &&
+        player.Pos.XYZ.SquareDistanceTo(site.X + .5, site.Y, site.Z + .5) <= 24 * 24;
+
+    private string? StartWave(string uid, Entity player, Strongholds.Site site, RaidFaction faction)
+    {
         var anchor = site.Position();
         var sites = raids.FindGroup(anchor, player.Pos.XYZ, 5);
-        if (sites.Count < 5)
-            return TextCommandResult.Error("No suitable spawn site. Use a stronghold with flat open ground around it.");
-        regions.Refresh(uid);
-        return raids.SpawnTestRaid(sites, anchor, uid, faction)
-            ? TextCommandResult.Success($"{faction} test raid started.")
-            : TextCommandResult.Error("The raid roster could not spawn. Check that the required mods are loaded.");
+        if (sites.Count < 5) return "No suitable spawn site. Use an area with flat open ground around the target.";
+        regions.RefreshForTest(uid, site);
+        return raids.SpawnTestRaid(sites, anchor, uid, faction) ? null :
+            "The raid roster could not spawn. Check that the required mods are loaded.";
     }
+
+    private void AdvanceSequences()
+    {
+        foreach (var (uid, sequence) in sequences.ToArray())
+        {
+            if (IsWaveActive(uid) ||
+                server.World.PlayerByUid(uid) is not IServerPlayer { ConnectionState: EnumClientState.Playing } player)
+                continue;
+            if (sequence.WavesStarted >= RustOutposts.Factions.Length)
+            {
+                sequences.Remove(uid);
+                Notify(player, history.ReportAll(uid));
+                continue;
+            }
+            if (player.Entity is not { Alive: true, Teleporting: false } entity) continue;
+            var faction = RustOutposts.Factions[sequence.WavesStarted];
+            string? wait = NearAnchor(entity, sequence.Anchor)
+                ? StartWave(uid, entity, sequence.Anchor, faction)
+                : "Return within 24 blocks of the original raid target.";
+            if (wait != null)
+            {
+                if (wait != sequence.LastWaitMessage) Notify(player, $"Waiting to start the {faction} wave. {wait}");
+                sequence.LastWaitMessage = wait;
+                continue;
+            }
+            sequence.LastWaitMessage = null;
+            sequence.WavesStarted++;
+            Notify(player, $"Wave {sequence.WavesStarted}/{RustOutposts.Factions.Length} started ({faction}).");
+        }
+    }
+
+    private void LoadSequences()
+    {
+        if (server.WorldManager.SaveGame.GetData(SequenceSaveKey) is not { } data) return;
+        try { sequences = JsonSerializer.Deserialize<Dictionary<string, Sequence>>(data) ?? new(); }
+        catch (JsonException error) { server.Logger.Warning("[rustremover] Could not load test raid sequences: {0}", error.Message); }
+    }
+
+    private static void Notify(IServerPlayer player, string message) =>
+        player.SendMessage(GlobalConstants.GeneralChatGroup, message, EnumChatType.Notification);
 }

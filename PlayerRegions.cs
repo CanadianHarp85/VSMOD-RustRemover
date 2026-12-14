@@ -95,15 +95,26 @@ public sealed class PlayerRegions : ModSystem
         }
     }
 
-    internal void Refresh(string uid)
+    internal void Refresh(string uid) =>
+        RefreshSurveys(uid, api.ModLoader.GetModSystem<RaidTestHistory>()?.ActiveAnchor(uid));
+
+    internal void RefreshForTest(string uid, Strongholds.Site anchor) => RefreshSurveys(uid, anchor);
+
+    private void RefreshSurveys(string uid, Strongholds.Site? testAnchor)
     {
         var previous = surveys.GetValueOrDefault(uid)?.ToDictionary(survey => survey.Origin);
         var next = new List<Survey>();
-        foreach (var site in strongholds.RegionSites(uid))
+        var origins = strongholds.RegionSites(uid);
+        if (testAnchor != null) origins = origins.Append(testAnchor).Distinct();
+        foreach (var site in origins)
         {
             var origin = site.Position();
             if (RustRaids.Loaded(api.World.BlockAccessor, origin))
-                next.Add(new Survey(site, Scan(origin).ToArray()));
+            {
+                var footprint = Scan(origin);
+                if (site == testAnchor) footprint.Add(new Column(origin));
+                next.Add(new Survey(site, footprint.ToArray()));
+            }
             else if (previous?.TryGetValue(site, out var unchanged) == true)
                 next.Add(unchanged);
         }
@@ -124,7 +135,17 @@ public sealed class PlayerRegions : ModSystem
         {
             var at = origin.AddCopy(x, y, z);
             if (!RustRaids.Loaded(blocks, at) || Strongholds.PointOfInterest(blocks.GetBlock(at)) is not
-                ("bed" or "anvil" or "bloomery" or "resonator" or "vessel" or "chest" or "trunk" or "beacon")) continue;
+                ("bed" or "anvil" or "bloomery" or "resonator" or "vessel" or "chest" or "trunk" or "beacon"
+                 or "quern" or "forge" or "oven" or "fruitpress" or "armorstand")) continue;
+            result.Add(new Column(at));
+            AddRoom(at);
+        }
+        foreach (var stand in api.World.GetEntitiesAround(RustRaids.Center(origin), 8, 3,
+            entity => entity.Pos.Dimension == origin.dimension && Strongholds.IsArmorStand(entity)))
+        {
+            var at = stand.Pos.AsBlockPos;
+            if (Math.Abs(at.X - origin.X) > 5 || Math.Abs(at.Z - origin.Z) > 5 ||
+                Math.Abs(at.Y - origin.Y) > 2 || !RustRaids.Loaded(blocks, at)) continue;
             result.Add(new Column(at));
             AddRoom(at);
         }

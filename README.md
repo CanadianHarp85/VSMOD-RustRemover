@@ -92,7 +92,9 @@ The starting tier acts as a floor for rolling threat scores. The multipliers adj
 
 ## Raids
 
-To test a Tier 5 raid immediately, place a Home Beacon with open ground nearby and stand within 24 blocks in the Overworld. With server admin privileges, run `/rrtestraid rust`, `machine`, `insect`, `fungal`, `haunting`, `temporal`, or `void` as the faction argument. The command refreshes your PlayerRegion and bypasses outpost progression and raid scheduling. Use `/rrtestraid clear` to despawn your loaded test raiders. Remove the optional standalone raid test helper to use the built-in command.
+To test a Tier 5 raid immediately, stand in the Overworld with open ground nearby. With server admin privileges, run `/rrtestraid rust`, `machine`, `insect`, `fungal`, `haunting`, `temporal`, or `void` as the faction argument. The command uses a nearby stronghold or your standing position as the test target. It refreshes your PlayerRegion and bypasses outpost progression and raid scheduling. Remove the optional standalone raid test helper to use the built-in command.
+
+Run `/rrtestraid all` to start seven waves in the order listed above. Each waits for the previous one to end. Stay near the original target between waves. The sequence resumes when you return and posts the combined report after the last wave. Use `/rrtestraid clear` to despawn your loaded test raiders and cancel any remaining waves.
 
 Use `/rrtestraid status` to list your loaded test raiders, their current objectives, and which ones have reached the PlayerRegion. The report distinguishes a rejected approach from a possible stall, which it flags after eight seconds without meaningful movement during a movement task.
 
@@ -118,7 +120,7 @@ Craft a Home Beacon from plain glass, a lit torch, and granite cobblestone. Slee
 
 Raid points of interest include watermills, waterwheels, light sources, beds, doors, anvils, storage vessels, chests, trunks, crates, livestock, Home Beacons, and bloomeries. The stronghold survey records nearby block types when it saves a beacon, bed, or activity site. A mob that destroys a bloomery catches fire if the bloomery was lit at the time it was destroyed.
 
-PlayerRegions combine detected room footprints with the nearby stronghold fixtures and extend their horizontal boundary by five blocks. The server schedules each known player for a refresh at in-game noon in player-ID order, with two in-game seconds between slots. Natural rifts cannot form in any saved region. Priests, rituals, and deliberately placed rifts can still open there.
+PlayerRegions combine detected room footprints with nearby stronghold fixtures and extend their horizontal boundary by five blocks. Fixtures include anvils, querns, storage vessels, chests, trunks, beds, armor stands, resonators, bloomeries, forges, ovens, stoves, and fruit presses. The server schedules each known player for a refresh at in-game noon in player-ID order, with two in-game seconds between slots. Natural rifts cannot form in any saved region. Priests, rituals, and deliberately placed rifts can still open there.
 
 Drifters target robots and chickens. After a kill, they spend time eating before acquiring another target.
 
