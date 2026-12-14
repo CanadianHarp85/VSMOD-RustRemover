@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using HarmonyLib;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
@@ -19,8 +20,16 @@ public sealed class RaidTestHistory : ModSystem
     private sealed class Ledger
     {
         public Dictionary<string, Wave> Active { get; init; } = new();
-        public Dictionary<string, Wave> Completed { get; init; } = new();
+        public Dictionary<string, CompletedReports> Reports { get; init; } = new();
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public Dictionary<string, Wave>? Completed { get; set; } // The 0.1.38 save format.
         public Dictionary<string, long> Cleared { get; init; } = new();
+    }
+
+    private sealed class CompletedReports
+    {
+        public RaidFaction Latest { get; set; }
+        public Dictionary<RaidFaction, Wave> ByFaction { get; init; } = new();
     }
 
     private sealed class Wave
@@ -76,28 +85,48 @@ public sealed class RaidTestHistory : ModSystem
     private void Load()
     {
         if (api.WorldManager.SaveGame.GetData(SaveKey) is not { } data) return;
-        try { ledger = JsonSerializer.Deserialize<Ledger>(data) ?? new(); }
+        try { ledger = ReadLedger(data); }
         catch (JsonException error) { api.Logger.Warning("[rustremover] Could not load test raid reports: {0}", error.Message); }
     }
 
-    private Raider? Track(Entity actor)
+    private static Ledger ReadLedger(byte[] data)
+    {
+        var saved = JsonSerializer.Deserialize<Ledger>(data) ?? new();
+        if (saved.Completed == null) return saved;
+        foreach (var (uid, wave) in saved.Completed)
+            if (!saved.Reports.ContainsKey(uid)) SaveCompleted(saved, uid, wave);
+        saved.Completed = null;
+        return saved;
+    }
+
+    private static void SaveCompleted(Ledger destination, string uid, Wave wave)
+    {
+        if (!destination.Reports.TryGetValue(uid, out var reports))
+            destination.Reports[uid] = reports = new CompletedReports();
+        reports.ByFaction[wave.Faction] = wave;
+        reports.Latest = wave.Faction;
+    }
+
+    private Raider? Track(Entity actor) => FindRaider(actor, allowNewWave: true);
+
+    private Raider? FindRaider(Entity actor, bool allowNewWave)
     {
         if (RustRaids.TestRaidOrder(actor) is not { } order) return null;
         string uid = order.GetString("target");
         string id = order.GetString("wave");
         if (string.IsNullOrEmpty(uid) || string.IsNullOrEmpty(id)) return null;
 
+        var faction = RustOutposts.ActorFaction(order);
         Wave wave;
-        if (ledger.Completed.TryGetValue(uid, out var completed) && completed.Id == id)
-        {
+        if (ledger.Reports.TryGetValue(uid, out var reports) &&
+            reports.ByFaction.TryGetValue(faction, out var completed) && completed.Id == id)
             return completed.Raiders.GetValueOrDefault(actor.EntityId);
-        }
         if (ledger.Cleared.ContainsKey(id)) return null;
         if (!ledger.Active.TryGetValue(uid, out var active))
         {
             long deadline = order.GetLong("until");
-            if (deadline <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return null;
-            wave = new Wave { Id = id, Deadline = deadline, Faction = RustOutposts.ActorFaction(order) };
+            if (!allowNewWave || !actor.Alive || deadline <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return null;
+            wave = new Wave { Id = id, Deadline = deadline, Faction = faction };
             ledger.Active.Add(uid, wave);
         }
         else
@@ -136,7 +165,7 @@ public sealed class RaidTestHistory : ModSystem
     {
         if (!ledger.Active.Remove(uid, out var wave)) return;
         ledger.Cleared[wave.Id] = wave.Deadline;
-        ledger.Completed[uid] = wave;
+        SaveCompleted(ledger, uid, wave);
     }
 
     internal bool WasCleared(string waveId) => ledger.Cleared.ContainsKey(waveId);
@@ -146,7 +175,7 @@ public sealed class RaidTestHistory : ModSystem
         if (!ledger.Active.TryGetValue(uid, out var wave) ||
             (now < wave.Deadline && wave.Raiders.Values.Any(raider => !raider.Ended))) return;
         ledger.Active.Remove(uid);
-        ledger.Completed[uid] = wave;
+        SaveCompleted(ledger, uid, wave);
     }
 
     internal static void PathProblemAt(Entity actor, string kind, BlockPos? approach = null)
@@ -178,16 +207,25 @@ public sealed class RaidTestHistory : ModSystem
     internal static void RecordBroken(Entity actor, IBlockAccessor blocks, BlockPos at, Block? original)
     {
         if (original is not { Id: > 0, Code: { } code } || blocks.GetBlock(at, BlockLayersAccess.Solid).Id == original.Id) return;
-        if (actor.World.Api.ModLoader.GetModSystem<RaidTestHistory>()?.Track(actor) is not { } raider) return;
+        if (actor.World.Api.ModLoader.GetModSystem<RaidTestHistory>()?.FindRaider(actor, allowNewWave: false) is not { } raider) return;
         string key = code.ToString();
         raider.Broken[key] = raider.Broken.GetValueOrDefault(key) + 1;
     }
 
-    internal string Report(string uid)
+    internal string Report(string uid, RaidFaction? faction = null)
     {
-        bool active = IsActive(uid);
-        if (!ledger.Completed.TryGetValue(uid, out var wave))
-            return active ? "Your test raid is still active. The report is available after it ends." : "You have no completed test raid to report.";
+        IsActive(uid);
+        var reports = ledger.Reports.GetValueOrDefault(uid);
+        var wave = reports?.ByFaction.GetValueOrDefault(faction ?? reports.Latest);
+        if (wave == null)
+        {
+            var current = ledger.Active.GetValueOrDefault(uid);
+            if (current != null && (!faction.HasValue || current.Faction == faction.Value))
+                return "Your test raid is still active. The report is available after it ends.";
+            return faction is { } requested
+                ? $"You have no completed {requested} test raid to report."
+                : "You have no completed test raid to report.";
+        }
         var lines = new List<string>
         {
             $"Last completed test raid ({wave.Faction}): {wave.Raiders.Values.Count(raider => raider.Reached)}/{wave.Raiders.Count} reached your PlayerRegion."
