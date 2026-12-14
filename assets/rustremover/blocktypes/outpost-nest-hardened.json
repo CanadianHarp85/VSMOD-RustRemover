@@ -9,9 +9,10 @@
   "sideopaque": {
     "all": true
   },
+  "fertility": 150,
   "textures": {
     "all": {
-      "base": "game:block/soil/flooring/packeddirt5"
+      "base": "game:block/soil/fertlow"
     }
   },
   "drops": []

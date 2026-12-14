@@ -146,11 +146,13 @@
   "entity-broodmother-envoy": "Envoy of the Broodmother",
   "item-creature-brood-overlord-guard": "Brood Overlord Guard",
   "entity-brood-overlord-guard": "Brood Overlord Guard",
-  "block-outpost-nest-earth": "Compacted Nest Earth",
-  "block-outpost-nest-hardened": "Hardened Nest Earth",
+  "block-outpost-nest-earth": "Barren Nest Soil",
+  "block-outpost-nest-hardened": "Low-Fertility Nest Soil",
   "notice-insect-raid": "The Kuleyda brood is moving on your stronghold.",
   "item-creature-logimar-beetle": "Logimar Beetle",
   "entity-logimar-beetle": "Logimar Beetle",
   "item-creature-infantrybug": "Infantrybug",
-  "entity-infantrybug": "Infantrybug"
+  "entity-infantrybug": "Infantrybug",
+  "block-outpost-nest-forestfloor": "Nest Forest Floor",
+  "block-outpost-nest-leaves": "Woven Nest Leaves"
 }

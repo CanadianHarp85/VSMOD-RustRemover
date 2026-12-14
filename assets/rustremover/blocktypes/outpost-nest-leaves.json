@@ -1,0 +1,22 @@
+{
+  "code": "outpost-nest-leaves",
+  "drawtype": "cube",
+  "blockmaterial": "Leaves",
+  "resistance": 0.5,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "fertility": 0,
+  "renderpass": "BlendNoCull",
+  "lightAbsorption": 1,
+  "climateColorMap": "climatePlantTint",
+  "textures": {
+    "all": {
+      "base": "game:block/plant/leaves/large/oak1"
+    }
+  },
+  "drops": []
+}
