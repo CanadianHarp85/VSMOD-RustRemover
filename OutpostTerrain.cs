@@ -76,6 +76,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         if (!IsUntouched(cx, cz)) return false;
         bool machine = faction == RaidFaction.Machine;
         bool rust = faction == RaidFaction.Rust;
+        bool insect = faction == RaidFaction.Insect;
         int light = Id(faction switch
         {
             RaidFaction.Machine => "outpost-iron-corroded",
@@ -89,11 +90,24 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
             _ => light
         };
         int floor = rust ? Id("packeddirt") : light;
-        if (floor == 0 || light == 0 || reinforced == 0) return false;
+        int forestFloor = insect ? Id("outpost-nest-forestfloor", "rustremover") : 0;
+        int leaves = insect ? Id("outpost-nest-leaves", "rustremover") : 0;
+        int supports = insect ? Id("outpost-timber", "rustremover") : 0;
+        if (floor == 0 || light == 0 || reinforced == 0 ||
+            insect && (forestFloor == 0 || leaves == 0 || supports == 0)) return false;
+        int roof = insect ? forestFloor : light;
+        int surface = insect ? reinforced : floor;
         if (stage == 1)
         {
-            Level(center, 5, floor);
-            Hut(center, 4, 3, light, light);
+            Level(center, 5, floor, surface);
+            Hut(center, 4, 3, light, roof);
+            if (insect)
+            {
+                DressNest(center, 4, 3, supports, leaves);
+                for (int x = -5; x <= 5; x++)
+                for (int z = -5; z <= 5; z++)
+                    if (Math.Abs(x) == 5 || Math.Abs(z) == 5) Set(center, x, 0, z, forestFloor);
+            }
             if (rust) PlaceEntranceDefenses(center, 4);
         }
         else
@@ -104,12 +118,24 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
             {
                 if (Math.Abs(x) != radius && Math.Abs(z) != radius) continue;
                 var at = center.AddCopy(x, 0, z);
-                Level(at, 0, floor);
+                Level(at, 0, floor, surface);
                 bool door = z == -radius && Math.Abs(x) <= 1;
                 string side = Math.Abs(z) == radius ? (z < 0 ? "north" : "south") : (x < 0 ? "west" : "east");
-                int lowerWall = rust ? Id("outpost-palisade-" + side, "rustremover") : stage == 2 ? light : reinforced;
-                for (int y = 1; y <= (stage == 2 ? 2 : 4); y++)
-                    Set(at, 0, y, 0, door && y <= 3 ? 0 : y == 1 ? lowerWall : stage == 2 ? light : reinforced);
+                int lowerWall = rust ? Id("outpost-palisade-" + side, "rustremover") : stage == 2 || insect ? light : reinforced;
+                int height = stage == 2 ? 2 : 4;
+                for (int y = 1; y <= height; y++)
+                {
+                    int material = y == 1 ? lowerWall : stage == 2 ? light : reinforced;
+                    if (insect)
+                    {
+                        bool post = Math.Abs(x) == radius && Math.Abs(z) == radius ||
+                            z == -radius && Math.Abs(x) == 2;
+                        material = post ? supports : y == height && (x + z) % 4 == 0 ? leaves
+                            : y >= 3 ? reinforced : light;
+                    }
+                    Set(at, 0, y, 0, door && y <= 3 ? 0 : material);
+                }
+                if (insect) Set(at, 0, height + 1, 0, forestFloor);
             }
             if (rust) PlaceEntranceDefenses(center, radius);
             if (stage == 3)
@@ -119,15 +145,31 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
                 foreach (int z in new[] { -6, 6 })
                 {
                     var shed = center.AddCopy(x, 0, z);
-                    Level(shed, 2, floor);
-                    Hut(shed, 2, 2, light, light);
+                    Level(shed, 2, floor, surface);
+                    Hut(shed, 2, 2, light, roof);
+                    if (insect) DressNest(shed, 2, 2, supports, leaves);
                 }
-                Hut(center, 4, 4, reinforced, light);
+                Hut(center, 4, 4, insect ? light : reinforced, roof);
                 if (machine) Level(center.AddCopy(0, 0, 6), 1, floor);
-                else if (faction == RaidFaction.Insect) Level(center.AddCopy(0, 0, 7), 2, floor);
+                else if (insect)
+                {
+                    DressNest(center, 4, 4, supports, leaves);
+                    Level(center.AddCopy(0, 0, 7), 2, floor, forestFloor);
+                }
             }
         }
         return true;
+    }
+
+    private void DressNest(BlockPos center, int radius, int height, int supports, int leaves)
+    {
+        foreach (int x in new[] { -radius, radius })
+        {
+            for (int z = -radius + 1; z < radius; z += 2) Set(center, x, height, z, leaves);
+            foreach (int z in new[] { -radius, radius })
+            for (int y = 1; y <= height; y++) Set(center, x, y, z, supports);
+        }
+        for (int x = -radius + 1; x < radius; x += 2) Set(center, x, height, radius, leaves);
     }
 
     private void PlaceEntranceDefenses(BlockPos center, int radius)
@@ -143,12 +185,13 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         }
     }
 
-    private void Level(BlockPos center, int radius, int floor)
+    private void Level(BlockPos center, int radius, int floor, int surface = 0)
     {
         for (int x = -radius; x <= radius; x++)
         for (int z = -radius; z <= radius; z++)
         {
-            for (int y = -2; y <= 0; y++) Set(center, x, y, z, floor);
+            for (int y = -2; y < 0; y++) Set(center, x, y, z, floor);
+            Set(center, x, 0, z, surface == 0 ? floor : surface);
             for (int y = 1; y <= 6; y++) Set(center, x, y, z, 0);
         }
     }

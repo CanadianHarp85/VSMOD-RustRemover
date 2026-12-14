@@ -98,6 +98,24 @@ public sealed class EntityInfantrybug : EntityLongInsect
     protected override float HalfWidth => .43f;
     protected override float HalfLength => 1;
 
+    internal static void SpawnAlongside(Entity parent, EntityProperties properties, Vec3d position)
+    {
+        var bug = parent.World.ClassRegistry.CreateEntity(properties);
+        bug.Pos.SetPosWithDimension(position);
+        bug.WatchedAttributes.SetInt(RustRaids.UnitTierKey, 1);
+        if (parent.Attributes.GetTreeAttribute(RustOutposts.OrderKey)?.Clone() is ITreeAttribute outpost)
+        {
+            outpost.SetString("role", "infantry");
+            bug.Attributes.SetAttribute(RustOutposts.OrderKey, outpost);
+        }
+        if (parent.Attributes.GetTreeAttribute(RustRaids.RaidKey)?.Clone() is ITreeAttribute raid)
+        {
+            raid.SetBool("breakWood", false);
+            bug.Attributes.SetAttribute(RustRaids.RaidKey, raid);
+        }
+        parent.World.SpawnEntity(bug);
+    }
+
     public override bool ReceiveDamage(DamageSource damageSource, float damage)
     {
         if (World.Side != EnumAppSide.Server || damageSource.Type != EnumDamageType.Fire || damage <= 0)
@@ -141,7 +159,6 @@ public sealed class EntityBroodmother : EntityAgent
 
         int remaining = Attributes.GetInt(BroodKey);
         if (remaining <= 0 || World.GetEntityType(EntityInfantrybug.CodeId) is not { } properties) return;
-        var outpost = Attributes.GetTreeAttribute(RustOutposts.OrderKey);
         var center = Pos.AsBlockPos;
         for (int radius = 2; radius <= 5 && remaining > 0; radius++)
         for (int x = -radius; x <= radius && remaining > 0; x++)
@@ -155,15 +172,7 @@ public sealed class EntityBroodmother : EntityAgent
                 World.GetNearestEntity(position, 1.55f, 1.2f, candidate => candidate.Alive &&
                     candidate.Pos.Dimension == Pos.Dimension && candidate.Pos.XYZ.SquareDistanceTo(position) < 1.55 * 1.55) != null)
                 continue;
-            var bug = World.ClassRegistry.CreateEntity(properties);
-            bug.Pos.SetPosWithDimension(position);
-            bug.WatchedAttributes.SetInt(RustRaids.UnitTierKey, 1);
-            if (outpost?.Clone() is ITreeAttribute order)
-            {
-                order.SetString("role", "infantry");
-                bug.Attributes.SetAttribute(RustOutposts.OrderKey, order);
-            }
-            World.SpawnEntity(bug);
+            EntityInfantrybug.SpawnAlongside(this, properties, position);
             Attributes.SetInt(BroodKey, --remaining);
         }
     }

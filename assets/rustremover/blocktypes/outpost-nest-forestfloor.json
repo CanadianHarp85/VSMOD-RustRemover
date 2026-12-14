@@ -1,0 +1,25 @@
+{
+  "code": "outpost-nest-forestfloor",
+  "drawtype": "cube",
+  "blockmaterial": "Soil",
+  "resistance": 1.8,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "fertility": 120,
+  "textures": {
+    "all": {
+      "base": "game:block/soil/forest/side"
+    },
+    "up": {
+      "base": "game:block/soil/forest/forestsoil11",
+      "overlays": [
+        "game:block/soil/forest/inventory/top2"
+      ]
+    }
+  },
+  "drops": []
+}
