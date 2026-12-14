@@ -56,9 +56,9 @@ At Tier 5, the Rust leader arrives at the completed outpost with Tier 4 escorts.
 
 The High Archvalkoyev of Light, Life, and Time each have 10% greater linear scale than a standard Archvalkoyev, including their hitboxes, 150 additional maximum HP, and 1 additional damage per hit on their inherited attacks.
 
-Every Archvalkoyev deals double damage to members of the Rust, Machine, and Fungal factions. RustRemover recognizes the entity code `archvalkoyev` and codes beginning with `archvalkoyev-` from any mod domain. It uses the attack's attributed source, including the owner of RetroTale's returning spear. For the three planned RustRemover leaders, the multiplier applies to inherited attacks and Smite.
+Every Archvalkoyev deals double damage to members of the Rust, Machine, and Fungal factions. RustRemover recognizes the entity code `archvalkoyev` and codes beginning with `archvalkoyev-` from any mod domain. It uses the attack's attributed source, including the owner of RetroTale's returning spear. For the three RustRemover outpost leaders, the multiplier applies to inherited attacks and Smite.
 
-**Smite** is exclusive to these RustRemover variants. For two seconds, a large beam of temporal-colored light descends from the sky while a handful of smaller beams move around it. The central beam and every smaller beam deal heavy damage. Beam count, damage, and hit frequency are open tuning values.
+**Smite** is exclusive to these RustRemover variants. For two seconds, a large beam of temporal-colored light descends from the sky while a handful of smaller beams move around it. The central beam and every smaller beam deal heavy damage. One central beam and five orbiting beams pulse for two seconds.
 
 ## Rituals
 
@@ -152,6 +152,8 @@ Insect outposts are built mostly from barren soil and low-fertility soil, with w
 Fungal outposts use soil and Rotpile mushroom beds. Glirts and Tiollic Sentries patrol the outpost, and Shroomlord arrives with three escorts at Tier 5. The Fungal campaign uses the shared recovery and succession rules through Tier 10. Sod remain in the discs and do not join waves, outposts, or Fungal Holes.
 
 Haunting outposts start as breakable Duskwood structures with packed-earth foundations and add heavier timber fortifications at Stage 3. Dark Seraphs patrol and guard them, with a Wish at the gate when available from RetroTale. Archfelkoy and three Tier 4 Dark Seraph escorts arrive at Tier 5. Archfelkoy keeps the red Smite and spectral fist through succession. Defeating the leader pauses Haunting raids until the next keeper is defeated. Tiers 7 and 9 rebuild elsewhere, while 6, 8, and 10 reuse the last outpost.
+
+Temporal outposts begin at Tier 2 and use breakable pale stone with inlay, with sparse salvage. Temporal Seraph Sentries, Valkoyev Troopers, Tungster Guards, and Resolute Vanguards staff the outpost. The High Archvalkoyev of Light arrives at Tier 5 with three Tier 4 Vanguards. Life succeeds at Tier 6 and Time at Tier 7. Light returns at Tier 8, four Envoys together serve as the Tier 9 encounter, and Time closes the campaign with six elite guards at Tier 10.
 
 At Tier 5, a completed Rust camp adds the Drifter King and three Tier 4 escorts. The King is a modest boss who stays in the keep. His first stronghold wave is eligible after half a game day, with successive waves at least three quarters of a day apart. Waves assemble near the target stronghold while its player is nearby. Killing a leader clears that player's Rust threat and stops organized attacks. After 15–40 game days, two Tier 3 specials and a Tier 4 keeper occupy the outpost. The targeted player can defeat the keeper to unlock the next tier. Tiers 7 and 9 build new outposts. Tiers 6, 8, and 10 reuse the old one. Tier 9's Envoy encounter ends when all four double-health units fall. Tier 10's Overlord brings six double-health escorts with 5% faster movement and ends the player's Rust campaign permanently when defeated.
 
