@@ -125,5 +125,7 @@
   "block-outpost-iron-corroded": "Corroded Outpost Iron",
   "block-outpost-iron-riveted": "Riveted Outpost Iron",
   "block-outpost-palisade-*": "Outpost Palisade",
-  "block-outpost-stakes-*": "Outpost Stakes"
+  "block-outpost-stakes-*": "Outpost Stakes",
+  "item-creature-radopo": "Radopo",
+  "entity-radopo": "Radopo"
 }

@@ -54,6 +54,7 @@ public sealed class RustOutposts : ModSystem
         public bool KeeperArrived { get; set; }
         public int EnvoysRemaining { get; set; }
         public int MusterGeneration { get; set; }
+        public int? RadopoGeneration { get; set; }
     }
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
@@ -160,7 +161,11 @@ public sealed class RustOutposts : ModSystem
     private static bool NeedsMuster(Camp camp, double day) =>
         camp.KingDefeated ? camp.ReturnDay > 0 && day >= camp.ReturnDay && !camp.KeeperArrived :
         camp.Due is double due && day >= due || camp.Stage >= 2 && (camp.Stage == 2 && camp.Rank >= 3 ||
-            camp.MusterRank < GarrisonRank(camp)) || camp.Stage == 3 && camp.Rank >= 5 && !camp.KingArrived;
+            camp.MusterRank < GarrisonRank(camp)) || camp.Stage == 3 && camp.Rank >= 5 && !camp.KingArrived ||
+        NeedsRadopo(camp);
+
+    private static bool NeedsRadopo(Camp camp) => camp.Faction == RaidFaction.Machine && camp.Stage == 3 &&
+        camp.Rank >= 4 && camp.RadopoGeneration != camp.MusterGeneration;
 
     private void UpdateCamp(string uid, Camp camp, double day)
     {
@@ -194,6 +199,7 @@ public sealed class RustOutposts : ModSystem
         }
         if (camp.Stage == 0) return;
         if (camp.Stage >= 2) Muster(uid, camp, day);
+        if (NeedsRadopo(camp)) MusterRadopo(uid, camp, day);
         int patrolVersion = camp.Stage == 3 && camp.Rank >= 4 ? 4 : camp.Stage;
         if (camp.PatrolVersion != patrolVersion)
         {
@@ -303,6 +309,17 @@ public sealed class RustOutposts : ModSystem
         camp.KingArrived = true;
         camp.EnvoysRemaining = tier == 9 ? 4 : 0;
         camp.NextWave = day + .5;
+    }
+
+    private void MusterRadopo(string uid, Camp camp, double day)
+    {
+        var center = camp.Site.Position();
+        var site = new[] { 0, -3, 3 }.SelectMany(x => Enumerable.Range(-2, 5)
+                .OrderBy(Math.Abs).Select(y => center.AddCopy(x, 1 + y, 6)))
+            .FirstOrDefault(at => EntityRadopo.Fits(api.World.BlockAccessor, at) &&
+                !Actors(uid, camp.Faction).Any(actor => actor.Pos.XYZ.SquareDistanceTo(RustRaids.Center(at)) < 4));
+        if (site != null && SpawnRoster(uid, camp, [(EntityRadopo.CodeId, site, "siege", 4)], day))
+            camp.RadopoGeneration = camp.MusterGeneration;
     }
 
     private static readonly AssetLocation[] MachineUnits =

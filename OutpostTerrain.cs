@@ -112,6 +112,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
                     Hut(shed, 2, 2, light, light);
                 }
                 Hut(center, 4, 4, reinforced, light);
+                if (machine) Level(center.AddCopy(0, 0, 6), 1, floor);
             }
         }
         return true;
