@@ -122,11 +122,11 @@ Drifters target robots and chickens. After a kill, they spend time eating before
 
 ## Radopo
 
-A slow, four-legged rusted machine shaped like a beetle. Its collision footprint is 2.5×2.5 blocks and its height is 2.75 blocks. A reddish glow comes from the internal furnace.
+A slow, four-legged rusted machine shaped like a beetle. Its collision footprint is 2.5×2.5 blocks and its height is 2.75 blocks. A reddish glow comes from the internal furnace. One Radopo guards the yard of a completed Tier 4 Machine outpost. Machine waves bring one when the terrain has enough room.
 
-- Retracts its legs to hunker down and heal. Its belly takes triple damage.
+- At 62% health or below, it hunkers down and heals 6 HP per second for up to eight seconds. Direct hits to its belly deal triple damage.
 - Flexes to emit fire from the joints in every direction and has a separate swipe attack.
-- Headbutts stone and can breach a 3×3 layer. A stone layer takes about 30 seconds, cobblestone adds 10 seconds, and brick adds 30 seconds.
+- Headbutts stone and can breach a 3×3 layer. Stone takes 30 seconds, cobblestone takes 40, and brick takes 60. Mixed layers take as long as their hardest material.
 - Lifts its front legs to help allied mobs climb up and over a barrier.
 
 ## Implementation status

@@ -1,0 +1,164 @@
+{
+  "code": "radopo",
+  "class": "RustRemoverRadopo",
+  "tags": [
+    "mechanical",
+    "habitat-land"
+  ],
+  "weight": 350,
+  "canClimb": false,
+  "hitboxSize": {
+    "x": 2.5,
+    "y": 2.75
+  },
+  "selectionBoxSize": {
+    "x": 2.5,
+    "y": 2.75
+  },
+  "eyeHeight": 1.45,
+  "attributes": {
+    "isMechanical": true,
+    "spawnDamageParticles": true
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "rustremover:entity/radopo"
+    },
+    "textures": {
+      "iron": {
+        "base": "game:block/metal/tarnished/rusty-iron"
+      },
+      "plate": {
+        "base": "game:block/metal/tarnished/rusty-iron3"
+      },
+      "heat": {
+        "base": "game:block/liquid/lava"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        },
+        "weight": 5
+      },
+      {
+        "code": "hunker",
+        "animation": "hunker",
+        "weight": 8
+      },
+      {
+        "code": "ramp",
+        "animation": "ramp",
+        "weight": 8
+      },
+      {
+        "code": "burst",
+        "animation": "burst",
+        "weight": 5
+      },
+      {
+        "code": "ram",
+        "animation": "ram",
+        "weight": 5
+      },
+      {
+        "code": "swipe",
+        "animation": "swipe",
+        "weight": 5
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        },
+        "weight": 5
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 120,
+        "currenthealth": 120
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 6
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "rustremover-radopo",
+            "priority": 6,
+            "priorityForCancel": 6,
+            "mincooldown": 400,
+            "maxcooldown": 650
+          },
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "damage": 8,
+            "damageTier": 3,
+            "mincooldown": 1500,
+            "maxcooldown": 2300,
+            "damagePlayerAtMs": 560,
+            "attackDurationMs": 950,
+            "animation": "swipe"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.55,
+            "seekingRange": 18,
+            "movespeed": 0.017,
+            "mincooldown": 800,
+            "maxcooldown": 1500,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}
