@@ -209,7 +209,7 @@ public sealed class Infiltration : ModSystem
                 for (int y = 0; y < 3; y++)
                 {
                     var at = cell.UpCopy(y);
-                    if (IsDiggable(blocks.GetBlock(at, BlockLayersAccess.Solid))) blocks.BreakBlock(at, null);
+                    if (IsDiggable(blocks.GetBlock(at, BlockLayersAccess.Solid))) RaidTestHistory.BreakBlock(drifter, blocks, at);
                 }
                 if (!Move(drifter, cell, direct: true)) return true;
                 if (++mission.Index < tunnel.Steps.Length) return true;
@@ -302,6 +302,7 @@ public sealed class Infiltration : ModSystem
             blocks.SetBlock(0, at);
             return false;
         }
+        RaidTestBombs.Track(fuse, drifter);
         var task = MoveTask(drifter);
         task?.Hold();
         api.Event.RegisterCallback(_ =>

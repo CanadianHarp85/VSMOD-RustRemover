@@ -204,6 +204,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
             rejectedAt = world.ElapsedMilliseconds;
             rejectedApproach = objective.Feet;
             failedApproaches[objective.Feet] = rejectedAt + 30_000;
+            RaidTestHistory.PathProblemAt(entity, "Path failed", objective.Feet);
         }
         failed = true;
     }

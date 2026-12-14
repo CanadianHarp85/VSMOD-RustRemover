@@ -19,6 +19,7 @@ internal sealed class RaidTestStatus
     private readonly PlayerRegions regions;
     private readonly RaidSabotage sabotage;
     private readonly Infiltration infiltration;
+    private readonly RaidTestHistory history;
     private readonly Dictionary<long, (Entity Actor, MotionSample Motion)> tracked = new();
 
     internal sealed class MotionSample
@@ -53,6 +54,7 @@ internal sealed class RaidTestStatus
         this.regions = regions;
         sabotage = api.ModLoader.GetModSystem<RaidSabotage>();
         infiltration = api.ModLoader.GetModSystem<Infiltration>();
+        history = api.ModLoader.GetModSystem<RaidTestHistory>();
         api.Event.OnEntitySpawn += Track;
         api.Event.OnEntityLoaded += Track;
         api.Event.OnEntityDespawn += (actor, _) => tracked.Remove(actor.EntityId);
@@ -72,12 +74,16 @@ internal sealed class RaidTestStatus
             if (!actor.Alive || RustRaids.TestRaidOrder(actor) is not { } order) continue;
             RecordArrival(actor, regions.Contains(order.GetString("target"), actor.Pos.AsBlockPos));
             motion.Observe(actor.Pos.XYZ, actor.Pos.Dimension, now, CurrentIntent(actor).Intent.Moving);
+            history.ObserveArrival(actor);
+            if (motion.IsStalled(now)) RaidTestHistory.PathProblemAt(actor, "Possibly stuck");
         }
     }
 
+    internal static bool HasReached(Entity actor) => actor.Attributes.GetBool(ReachedRegionKey);
+
     private static bool RecordArrival(Entity actor, bool inside)
     {
-        if (actor.Attributes.GetBool(ReachedRegionKey)) return true;
+        if (HasReached(actor)) return true;
         if (inside) actor.Attributes.SetBool(ReachedRegionKey, true);
         return inside;
     }

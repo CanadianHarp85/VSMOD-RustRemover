@@ -83,7 +83,9 @@ public sealed class AiTaskRustmooseRam(EntityAgent agent, JsonObject taskConfig,
         world.RayTraceForSelection(from, from + direction * (front + .35), ref hit, ref ignored,
             (at, block) => block.GetCollisionBoxes(world.BlockAccessor, at) is { Length: > 0 }, _ => false);
         if (hit?.Position is not { } at || !RustRaids.Loaded(world.BlockAccessor, at)) return true;
-        TryRam(world.BlockAccessor, at, tier, runup);
+        var original = RaidTestHistory.BeforeBreak(entity, world.BlockAccessor, at);
+        if (TryRam(world.BlockAccessor, at, tier, runup))
+            RaidTestHistory.RecordBroken(entity, world.BlockAccessor, at, original);
         return false;
     }
 

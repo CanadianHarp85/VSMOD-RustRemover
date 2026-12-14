@@ -22,6 +22,7 @@ public sealed class RaidTestCommands : ModSystem
     private Strongholds strongholds = null!;
     private PlayerRegions regions = null!;
     private RaidTestStatus status = null!;
+    private RaidTestHistory history = null!;
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -32,12 +33,13 @@ public sealed class RaidTestCommands : ModSystem
         raids = api.ModLoader.GetModSystem<RustRaids>();
         strongholds = api.ModLoader.GetModSystem<Strongholds>();
         regions = api.ModLoader.GetModSystem<PlayerRegions>();
+        history = api.ModLoader.GetModSystem<RaidTestHistory>();
         status = new RaidTestStatus(api, raids, regions);
         api.ChatCommands.Create("rrtestraid")
-            .WithDescription("Start a faction test raid, check its status, or clear your loaded test raiders")
+            .WithDescription("Start, inspect, report on, or clear a test raid")
             .RequiresPrivilege(Privilege.controlserver)
             .RequiresPlayer()
-            .WithArgs(api.ChatCommands.Parsers.Word("faction-status-or-clear"))
+            .WithArgs(api.ChatCommands.Parsers.Word("faction-status-report-or-clear"))
             .HandleWith(Execute);
     }
 
@@ -47,20 +49,23 @@ public sealed class RaidTestCommands : ModSystem
         string uid = args.Caller.Player.PlayerUID;
         if (argument.Equals("status", StringComparison.OrdinalIgnoreCase))
             return TextCommandResult.Success(status.Report(uid));
+        if (argument.Equals("report", StringComparison.OrdinalIgnoreCase))
+            return TextCommandResult.Success(history.Report(uid));
         if (argument.Equals("clear", StringComparison.OrdinalIgnoreCase))
         {
             var members = raids.TestRaiders(uid).ToArray();
             foreach (var entity in members) entity.Die(EnumDespawnReason.Expire);
+            history.Clear(uid);
             return TextCommandResult.Success($"Cleared {members.Length} loaded test raiders.");
         }
         if (!Factions.TryGetValue(argument, out var faction))
-            return TextCommandResult.Error("Use /rrtestraid rust, machine, insect, fungal, haunting, temporal, void, status, or clear.");
+            return TextCommandResult.Error("Use /rrtestraid rust, machine, insect, fungal, haunting, temporal, void, status, report, or clear.");
         if (args.Caller.Player.Entity is not { Alive: true, Teleporting: false } player || player.Pos.Dimension != 0)
             return TextCommandResult.Error("Run this while alive in the Overworld.");
         if (strongholds.GetRaidAnchor(uid, player) is not { Dimension: 0 } site ||
             player.Pos.XYZ.SquareDistanceTo(site.X + .5, site.Y, site.Z + .5) > 24 * 24)
             return TextCommandResult.Error("Place a Home Beacon and stand within 24 blocks of it.");
-        if (raids.TestRaiders(uid).Any())
+        if (raids.TestRaiders(uid).Any() || history.IsActive(uid))
             return TextCommandResult.Error("Finish the current test wave or run /rrtestraid clear.");
 
         var anchor = site.Position();
