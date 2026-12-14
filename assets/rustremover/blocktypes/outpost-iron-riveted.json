@@ -1,0 +1,30 @@
+{
+  "code": "outpost-iron-riveted",
+  "drawtype": "cube",
+  "blockmaterial": "Metal",
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "resistance": 4,
+  "textures": {
+    "all": {
+      "base": "game:block/metal/tarnished/rusty-iron",
+      "overlays": [
+        "game:block/metal/rivetslarge4x4rusty"
+      ]
+    }
+  },
+  "drops": [
+    {
+      "type": "block",
+      "code": "game:metal-scraps",
+      "quantity": {
+        "avg": 0.05,
+        "var": 0
+      }
+    }
+  ]
+}

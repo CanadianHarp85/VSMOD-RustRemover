@@ -80,8 +80,8 @@ public sealed class ThreatSystem : ModSystem
 
     public int GetTier(string playerUid, RaidFaction faction)
     {
-        if (faction == RaidFaction.Machine && api.ModLoader.GetModSystem<RustOutposts>()?.MachineDefeated(playerUid) == true) return 0;
-        if (faction == RaidFaction.Rust && api.ModLoader.GetModSystem<RustOutposts>()?.CampaignTier(playerUid) is int campaignTier)
+        if ((faction is RaidFaction.Rust or RaidFaction.Machine) &&
+            api.ModLoader.GetModSystem<RustOutposts>()?.CampaignTier(playerUid, faction) is int campaignTier)
             return campaignTier;
         if (!history.TryGetValue(playerUid, out var kills))
             return startingTier;
@@ -154,8 +154,7 @@ public sealed class ThreatSystem : ModSystem
             return;
 
         var outposts = api.ModLoader.GetModSystem<RustOutposts>();
-        if (faction == RaidFaction.Rust && outposts?.CampaignTier(uid) != null ||
-            faction == RaidFaction.Machine && outposts?.MachineDefeated(uid) == true) return;
+        if ((faction is RaidFaction.Rust or RaidFaction.Machine) && outposts?.CampaignTier(uid, faction) != null) return;
 
         var now = api.World.Calendar.TotalDays;
         int previous = GetTier(uid, faction);
@@ -214,7 +213,9 @@ public sealed class ThreatSystem : ModSystem
             {
                 "drifter-soldier" or "shiver-troop" or "bowtorn-soldier"
                     or "drifter-priest" or "shivering-tamer" => RaidFaction.Rust,
-                "locust-grunt" or "locust-sentry" or "locust-enforcer" or "locust-royal-guard" or "radopo" or "gearbound-hivequeen" => RaidFaction.Machine,
+                "locust-grunt" or "locust-sentry" or "locust-enforcer" or "locust-royal-guard" or "radopo" or "gearbound-hivequeen" or "gearbound-hivequeen-6" or "gearbound-hivequeen-7"
+                    or "gearbound-hivequeen-8" or "gearbound-hivequeen-10" or "machine-outpost-keeper"
+                    or "hivequeen-envoy" or "hivequeen-overlord-guard" => RaidFaction.Machine,
                 "archrursia" or "rustwolf" or "rustmoose" or "drifter-infiltrator" or "drifter-king" => RaidFaction.Rust,
                 "archfelkoy" => RaidFaction.Haunted,
                 "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation" => RaidFaction.Temporal,

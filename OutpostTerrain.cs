@@ -75,15 +75,15 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         int cx = center.X / Size, cz = center.Z / Size;
         if (!IsUntouched(cx, cz)) return false;
         bool machine = faction == RaidFaction.Machine;
-        int light = Id(machine ? "metalblock-corroded-plain-rusty-iron" : "planks-aged-ns");
-        if (!machine && light == 0) light = Id("planks-oak-ns");
-        int reinforced = machine ? Id("metalblock-corroded-riveted-rusty-iron") : light;
+        int light = Id(machine ? "outpost-iron-corroded" : "outpost-timber", "rustremover");
+        int reinforced = machine ? Id("outpost-iron-riveted", "rustremover") : light;
         int floor = machine ? light : Id("packeddirt");
         if (floor == 0 || light == 0 || reinforced == 0) return false;
         if (stage == 1)
         {
             Level(center, 5, floor);
             Hut(center, 4, 3, light, light);
+            if (!machine) PlaceEntranceDefenses(center, 4);
         }
         else
         {
@@ -95,9 +95,12 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
                 var at = center.AddCopy(x, 0, z);
                 Level(at, 0, floor);
                 bool door = z == -radius && Math.Abs(x) <= 1;
+                string side = Math.Abs(z) == radius ? (z < 0 ? "north" : "south") : (x < 0 ? "west" : "east");
+                int lowerWall = machine ? (stage == 2 ? light : reinforced) : Id("outpost-palisade-" + side, "rustremover");
                 for (int y = 1; y <= (stage == 2 ? 2 : 4); y++)
-                    Set(at, 0, y, 0, door && y <= 3 ? 0 : stage == 2 ? light : reinforced);
+                    Set(at, 0, y, 0, door && y <= 3 ? 0 : y == 1 ? lowerWall : stage == 2 ? light : reinforced);
             }
+            if (!machine) PlaceEntranceDefenses(center, radius);
             if (stage == 3)
             {
                 // Leave the old fence as the internal line around the keep.
@@ -112,6 +115,19 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
             }
         }
         return true;
+    }
+
+    private void PlaceEntranceDefenses(BlockPos center, int radius)
+    {
+        int stakes = Id("outpost-stakes-north", "rustremover");
+        int palisade = Id("outpost-palisade-north", "rustremover");
+        foreach (int x in new[] { -3, -2, 2, 3 })
+        {
+            Set(center, x, 1, -radius, palisade);
+            var outside = center.AddCopy(x, 0, -radius - 1);
+            Set(outside, 0, 0, 0, Id("packeddirt"));
+            Set(outside, 0, 1, 0, stakes);
+        }
     }
 
     private void Level(BlockPos center, int radius, int floor)
@@ -173,6 +189,6 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         }
     }
 
-    private int Id(string path) => api.World.GetBlock(new AssetLocation("game", path))?.Id ?? 0;
+    private int Id(string path, string domain = "game") => api.World.GetBlock(new AssetLocation(domain, path))?.Id ?? 0;
     private void Set(BlockPos pos, int x, int y, int z, int id) => Blocks.SetBlock(id, pos.AddCopy(x, y, z));
 }

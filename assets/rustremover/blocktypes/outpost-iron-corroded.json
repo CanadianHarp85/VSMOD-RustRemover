@@ -1,0 +1,27 @@
+{
+  "code": "outpost-iron-corroded",
+  "drawtype": "cube",
+  "blockmaterial": "Metal",
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "resistance": 3,
+  "textures": {
+    "all": {
+      "base": "game:block/metal/tarnished/rusty-iron"
+    }
+  },
+  "drops": [
+    {
+      "type": "block",
+      "code": "game:metal-scraps",
+      "quantity": {
+        "avg": 0.04,
+        "var": 0
+      }
+    }
+  ]
+}
