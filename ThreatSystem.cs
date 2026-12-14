@@ -193,7 +193,7 @@ public sealed class ThreatSystem : ModSystem
             return path switch
             {
                 "bulk" => RaidFaction.Rust,
-                "wish" or "zoyette" or "ponder" or "dark-seraph" => RaidFaction.Haunted,
+                "wish" or "zoyette" or "ponder" or "dark-seraph" or "darkseraph" => RaidFaction.Haunted,
                 "crumb" or "crumb-gloop" or "heist" or "tamper" or "thieflet" or "witness" => RaidFaction.Void,
                 "kuleyda" or "kuleyda-nihlium" or "red-scarab" or "felmite" or "lankbug" or "lankbug-baby" => RaidFaction.Insect,
                 "glirt" or "sod" or "tiollic" or "royal-razorback-male" or "shroomlord" or "pudcap" => RaidFaction.Fungal,
@@ -221,7 +221,9 @@ public sealed class ThreatSystem : ModSystem
                     or "broodmother-envoy" or "brood-overlord-guard" or "logimar-beetle" or "infantrybug" => RaidFaction.Insect,
                 "glirt-warden" or "tiollic-sentry" or "glirt-elite" or "fungal-outpost-keeper" or "shroomlord-6"
                     or "shroomlord-7" or "shroomlord-8" or "shroomlord-10" or "shroomlord-envoy" or "fungal-overlord-guard" => RaidFaction.Fungal,
-                "archfelkoy" => RaidFaction.Haunted,
+                "archfelkoy" or "dark-seraph" or "dark-seraph-stalker" or "dark-seraph-guard"
+                    or "dark-seraph-escort" or "haunting-outpost-keeper" or "archfelkoy-envoy"
+                    or "haunting-overlord-guard" => RaidFaction.Haunted,
                 "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation" => RaidFaction.Temporal,
                 _ => null
             };

@@ -10,7 +10,7 @@ Standalone Vintage Story 1.22.7 add-on with a hard dependency on RetroTale 0.10.
 | Machine | Gearbound Hivequeen | Locusts, Bells, Minibells, Eidolon, Locust Grunts, and Radopo |
 | Insect | Broodmother Kuleyda | Kuleyda, Nihlium Kuleyda, Felmites, Lankbugs, Red Scarabs, Logimar Beetles, and Infantrybugs |
 | Void | TBD | Crumb, Crumb Gloop, Heist, Tamper, Thieflet, Witness |
-| Haunted | TBD | Ponder, Dark Seraph, Archfelkoy, Wish, and Zoyette |
+| Haunting | Archfelkoy | Ponder, Dark Seraph, Archfelkoy, Wish, and Zoyette |
 | Fungal | Shroomlord | Glirt, Sod, Tiollic, Royal Razorback, and Pudcap (planned) |
 | Temporal | High Archvalkoyev of Light, High Archvalkoyev of Life, High Archvalkoyev of Time | High Archvalkoyev of Creation, Archvalkoyev, Valkoyev, Resolute Valkoyev, Tungster, Evergrowth Seraph, and Seraph Survivor |
 
@@ -150,6 +150,8 @@ Both campaigns reset to Tier 0 when the leader falls. After 15–40 game days, t
 Insect outposts are built mostly from barren soil and low-fertility soil, with wooden supports and woven leaf trim. The roofs and exposed nest caps use forest floor in every biome. These breakable nest blocks yield little salvage. Felmites, Kuleyda, Nihlium Kuleyda, and Broodguards fill the patrol and garrison ranks. Red Scarabs perch at the entrance when available. The Broodmother Kuleyda arrives at Tier 5 with three Broodguards and sends Insect waves. The same recovery, rebuild, and Tier 6–10 rules apply. Insect outposts activate when RetroTale provides the required creatures.
 
 Fungal outposts use soil and Rotpile mushroom beds. Glirts and Tiollic Sentries patrol the outpost, and Shroomlord arrives with three escorts at Tier 5. The Fungal campaign uses the shared recovery and succession rules through Tier 10. Sod remain in the discs and do not join waves, outposts, or Fungal Holes.
+
+Haunting outposts start as breakable Duskwood structures with packed-earth foundations and add heavier timber fortifications at Stage 3. Dark Seraphs patrol and guard them, with a Wish at the gate when available from RetroTale. Archfelkoy and three Tier 4 Dark Seraph escorts arrive at Tier 5. Archfelkoy keeps the red Smite and spectral fist through succession. Defeating the leader pauses Haunting raids until the next keeper is defeated. Tiers 7 and 9 rebuild elsewhere, while 6, 8, and 10 reuse the last outpost.
 
 At Tier 5, a completed Rust camp adds the Drifter King and three Tier 4 escorts. The King is a modest boss who stays in the keep. His first stronghold wave is eligible after half a game day, with successive waves at least three quarters of a day apart. Waves assemble near the target stronghold while its player is nearby. Killing a leader clears that player's Rust threat and stops organized attacks. After 15–40 game days, two Tier 3 specials and a Tier 4 keeper occupy the outpost. The targeted player can defeat the keeper to unlock the next tier. Tiers 7 and 9 build new outposts. Tiers 6, 8, and 10 reuse the old one. Tier 9's Envoy encounter ends when all four double-health units fall. Tier 10's Overlord brings six double-health escorts with 5% faster movement and ends the player's Rust campaign permanently when defeated.
 

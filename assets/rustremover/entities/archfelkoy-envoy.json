@@ -1,0 +1,130 @@
+{
+  "code": "archfelkoy-envoy",
+  "class": "EntityAgent",
+  "tags": [
+    "humanoid",
+    "habitat-land"
+  ],
+  "weight": 66,
+  "hitboxSize": {
+    "x": 0.7,
+    "y": 1.9
+  },
+  "deadHitboxSize": {
+    "x": 0.7,
+    "y": 0.45
+  },
+  "eyeHeight": 1.65,
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:entity/humanoid/seraph-hairless"
+    },
+    "textures": {
+      "seraph": {
+        "base": "rustremover:entity/dark-seraph"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "boss",
+        "bossHpBarRange": 28
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle1",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "attack",
+        "animation": "spearhit",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 80,
+        "currenthealth": 80
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 6
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "slot": 1,
+            "damage": 6,
+            "damageTier": 2,
+            "damageType": "SlashingAttack",
+            "minDist": 1.55,
+            "minVerDist": 1.2,
+            "mincooldown": 900,
+            "maxcooldown": 1350,
+            "damagePlayerAtMs": 500,
+            "attackDurationMs": 800,
+            "animation": "attack"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.031,
+            "seekingRange": 15,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}

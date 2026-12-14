@@ -1,0 +1,27 @@
+{
+  "code": "outpost-duskwood-planks",
+  "drawtype": "cube",
+  "blockmaterial": "Wood",
+  "resistance": 1.7,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/wood/planks/duskwood1"
+    }
+  },
+  "drops": [
+    {
+      "type": "item",
+      "code": "game:firewood",
+      "quantity": {
+        "avg": 0.07,
+        "var": 0
+      }
+    }
+  ]
+}
