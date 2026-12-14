@@ -38,6 +38,7 @@ public sealed class RaidTestHistory : ModSystem
         public required string Id { get; init; }
         public RaidFaction Faction { get; init; }
         public long Deadline { get; init; }
+        public Strongholds.Site? Anchor { get; init; }
         public Dictionary<long, Raider> Raiders { get; init; } = new();
     }
 
@@ -128,7 +129,11 @@ public sealed class RaidTestHistory : ModSystem
         {
             long deadline = order.GetLong("until");
             if (!allowNewWave || !actor.Alive || deadline <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return null;
-            wave = new Wave { Id = id, Deadline = deadline, Faction = faction };
+            wave = new Wave
+            {
+                Id = id, Deadline = deadline, Faction = faction,
+                Anchor = new Strongholds.Site(order.GetInt("x"), order.GetInt("y"), order.GetInt("z"), order.GetInt("dimension"))
+            };
             ledger.Active.Add(uid, wave);
         }
         else
@@ -162,6 +167,9 @@ public sealed class RaidTestHistory : ModSystem
         FinishIfEnded(uid, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         return ledger.Active.ContainsKey(uid);
     }
+
+    internal Strongholds.Site? ActiveAnchor(string uid) =>
+        IsActive(uid) ? ledger.Active[uid].Anchor : null;
 
     internal void Clear(string uid)
     {

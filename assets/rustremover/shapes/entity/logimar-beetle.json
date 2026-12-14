@@ -1004,7 +1004,9 @@
           "frame": 0,
           "elements": {
             "Carapace": {
-              "offsetY": 0
+              "offsetY": 0,
+              "offsetX": 0,
+              "offsetZ": 0
             }
           }
         },
@@ -1012,7 +1014,9 @@
           "frame": 13,
           "elements": {
             "Carapace": {
-              "offsetY": 0.3
+              "offsetY": 0.3,
+              "offsetX": 0,
+              "offsetZ": 0
             }
           }
         },
@@ -1020,7 +1024,9 @@
           "frame": 25,
           "elements": {
             "Carapace": {
-              "offsetY": 0
+              "offsetY": 0,
+              "offsetX": 0,
+              "offsetZ": 0
             }
           }
         }
@@ -1037,22 +1043,34 @@
           "frame": 0,
           "elements": {
             "Rear left": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Rear right": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle left": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle right": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front left": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front right": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -1060,22 +1078,34 @@
           "frame": 12,
           "elements": {
             "Rear left": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Rear right": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle left": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle right": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front left": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front right": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -1083,22 +1113,34 @@
           "frame": 23,
           "elements": {
             "Rear left": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Rear right": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle left": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle right": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front left": {
-              "rotationX": -13
+              "rotationX": -13,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front right": {
-              "rotationX": 13
+              "rotationX": 13,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         }
@@ -1117,42 +1159,66 @@
             "Head": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Carapace": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Rear left": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Rear right": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Middle left": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Middle right": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Front left": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Front right": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             }
           }
         },
@@ -1161,11 +1227,19 @@
           "elements": {
             "Carapace": {
               "offsetY": -6,
-              "rotationZ": 10
+              "rotationZ": 10,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationX": 0,
+              "rotationY": 0
             },
             "Head": {
               "offsetY": -3,
-              "rotationX": 12
+              "rotationX": 12,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         }
@@ -1182,27 +1256,42 @@
           "frame": 0,
           "elements": {
             "Rear left": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Rear right": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle left": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle right": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front left": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front right": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Head": {
               "offsetY": -2,
               "offsetZ": 1,
-              "rotationX": 13
+              "rotationX": 13,
+              "offsetX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -1210,27 +1299,42 @@
           "frame": 8,
           "elements": {
             "Rear left": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Rear right": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle left": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle right": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front left": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front right": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Head": {
               "offsetY": -2,
               "offsetZ": 1,
-              "rotationX": 13
+              "rotationX": 13,
+              "offsetX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -1238,27 +1342,42 @@
           "frame": 15,
           "elements": {
             "Rear left": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Rear right": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle left": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Middle right": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front left": {
-              "rotationX": -20
+              "rotationX": -20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Front right": {
-              "rotationX": 20
+              "rotationX": 20,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Head": {
               "offsetY": -2,
               "offsetZ": 1,
-              "rotationX": 13
+              "rotationX": 13,
+              "offsetX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         }
@@ -1277,42 +1396,66 @@
             "Head": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Carapace": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Rear left": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Rear right": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Middle left": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Middle right": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Front left": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             },
             "Front right": {
               "offsetY": 0,
               "rotationX": 0,
-              "rotationZ": 0
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0
             }
           }
         },
@@ -1322,11 +1465,18 @@
             "Head": {
               "offsetY": -4,
               "offsetZ": -2,
-              "rotationX": 16
+              "rotationX": 16,
+              "offsetX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Carapace": {
               "offsetY": -2,
-              "rotationX": 5
+              "rotationX": 5,
+              "offsetX": 0,
+              "offsetZ": 0,
+              "rotationY": 0,
+              "rotationZ": 0
             }
           }
         },
@@ -1336,10 +1486,15 @@
             "Head": {
               "offsetY": -3,
               "offsetZ": -1,
-              "rotationX": 12
+              "rotationX": 12,
+              "offsetX": 0,
+              "rotationY": 0,
+              "rotationZ": 0
             },
             "Carapace": {
-              "offsetY": -2
+              "offsetY": -2,
+              "offsetX": 0,
+              "offsetZ": 0
             }
           }
         }

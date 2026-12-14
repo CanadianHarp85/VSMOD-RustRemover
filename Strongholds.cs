@@ -181,6 +181,11 @@ public sealed class Strongholds : ModSystem
         return family switch
         {
             "resonator" => "resonator",
+            "quern" => "quern",
+            "forge" => "forge",
+            "clayoven" or "oven" or "stove" => "oven",
+            "fruitpress" or "fruitpresstop" => "fruitpress",
+            "armorstand" or "armourstand" => "armorstand",
             "bed" => "bed",
             "door" or "irondoor" or "metaldoor" => "door",
             "trunk" => "trunk",
@@ -195,4 +200,6 @@ public sealed class Strongholds : ModSystem
     internal static bool IsLivestock(Entity entity) =>
         entity.Alive && entity.Code is { Domain: "game" } code &&
         code.Path.Split('-', 2)[0] is "chicken" or "sheep" or "bighorn" or "pig" or "goat" or "cattle" or "cow";
+
+    internal static bool IsArmorStand(Entity entity) => entity is EntityArmorStand;
 }
