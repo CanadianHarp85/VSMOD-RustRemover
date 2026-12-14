@@ -209,9 +209,10 @@ public sealed class RustRaids : ModSystem
         SpawnRaid(sites, anchor, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + 600_000, 5, targetUid, faction, testRaid: true);
 
     internal IEnumerable<Entity> TestRaiders(string uid) =>
-        api.World.LoadedEntities.Values.Where(entity => entity.Alive &&
-            entity.Attributes.GetTreeAttribute(RaidKey) is { } order &&
-            order.GetBool(TestRaidKey) && order.GetString("target") == uid);
+        api.World.LoadedEntities.Values.Where(entity => entity.Alive && TestRaidOrder(entity)?.GetString("target") == uid);
+
+    internal static ITreeAttribute? TestRaidOrder(Entity entity) =>
+        entity.Attributes.GetTreeAttribute(RaidKey) is { } order && order.GetBool(TestRaidKey) ? order : null;
 
     private bool SpawnRaid(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid, RaidFaction faction,
         bool testRaid)

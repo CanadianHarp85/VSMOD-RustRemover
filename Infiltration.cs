@@ -36,6 +36,19 @@ public sealed class Infiltration : ModSystem
         public List<EntityAgent> Followers { get; } = [];
     }
 
+    internal RaidIntent? TestIntent(long id, RaidIntent? movement)
+    {
+        if (!missions.TryGetValue(id, out var mission)) return null;
+        return mission.Phase switch
+        {
+            Stage.Dig when mission.Index < mission.Tunnel.Steps.Length =>
+                new("digging tunnel", movement?.Moving == true, Block: mission.Tunnel.Steps[mission.Index]),
+            Stage.Recruit => new("recruiting an ally", movement?.Moving == true, Target: mission.Recruit),
+            Stage.Fuse => new("waiting for bomb fuse", Block: mission.Tunnel.Outside),
+            _ => null
+        };
+    }
+
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
     public override void Start(ICoreAPI core)
@@ -334,6 +347,8 @@ internal sealed class AiTaskInfiltrationMove : AiTaskBase
     internal const string Code = "rustremover-infiltration-move";
     private BlockPos? goal, active;
     private bool direct, hold, stopped;
+
+    internal RaidIntent Intent => new(hold ? "holding position" : "infiltrating", !hold && !stopped, Waypoint: goal);
 
     internal AiTaskInfiltrationMove(EntityAgent actor) : base(actor, JsonObject.FromJson("{}"), JsonObject.FromJson("{}"))
     {

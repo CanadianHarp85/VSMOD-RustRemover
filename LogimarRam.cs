@@ -28,6 +28,13 @@ public sealed class AiTaskLogimar(EntityAgent actor, JsonObject taskConfig, Json
     private double retreatDistance;
     private bool finished;
 
+    internal RaidIntent Intent => phase switch
+    {
+        Phase.Reposition => new("backing up for a charge", !finished, Destination: fallback),
+        Phase.Charge => new("charging", !finished, Destination: goal),
+        _ => new("recovering from a charge")
+    };
+
     public override bool ShouldExecute()
     {
         if (IsOnCooldown() || !entity.Alive || !entity.OnGround || entity.Swimming) return false;

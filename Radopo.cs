@@ -68,6 +68,16 @@ public sealed class AiTaskRadopo(EntityAgent agent, JsonObject taskConfig, JsonO
     private bool finished;
     private EntityAgent? climber;
 
+    internal RaidIntent Intent => mode switch
+    {
+        ActionMode.Approach => new("approaching wall", !finished, Block: wall),
+        ActionMode.Breach => new("breaching wall", Block: wall),
+        ActionMode.Ramp => new("helping an ally climb", Block: wall, Target: climber),
+        ActionMode.Heal => new("hunkered down to heal"),
+        ActionMode.Burst => new("bursting fire"),
+        _ => new("idle")
+    };
+
     public override bool ShouldExecute()
     {
         if (IsOnCooldown() || !entity.Alive || !entity.OnGround || entity.Swimming) return false;

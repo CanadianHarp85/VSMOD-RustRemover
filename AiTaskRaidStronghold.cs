@@ -23,8 +23,18 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
     private long nextBite;
     private long resumeAfterKill;
     private long waitUntil;
+    private long rejectedAt;
+    private BlockPos? rejectedApproach;
 
     private sealed record Objective(BlockPos Feet, BlockPos? Target = null, int BlockId = 0, Entity? Livestock = null);
+
+    internal RaidIntent Intent => new(arrived ? "at objective" : "approaching", !arrived && !failed,
+        Block: objective?.Target, Target: objective?.Livestock, Waypoint: objective?.Feet);
+
+    internal BlockPos? RecentPathFailure =>
+        world.ElapsedMilliseconds - rejectedAt < 10_000 ? rejectedApproach : null;
+
+    internal bool HoldingAfterKill => world.ElapsedMilliseconds < resumeAfterKill;
 
     internal AiTaskRaidStronghold(EntityAgent agent, BlockPos anchor, ITreeAttribute order)
         : base(agent, JsonObject.FromJson("{}"), JsonObject.FromJson("{}"))
@@ -182,13 +192,19 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
 
     private void Arrive()
     {
+        rejectedApproach = null;
         arrived = true;
         waitUntil = world.ElapsedMilliseconds + 5500;
     }
 
     private void RejectApproach()
     {
-        if (objective != null) failedApproaches[objective.Feet] = world.ElapsedMilliseconds + 30_000;
+        if (objective != null)
+        {
+            rejectedAt = world.ElapsedMilliseconds;
+            rejectedApproach = objective.Feet;
+            failedApproaches[objective.Feet] = rejectedAt + 30_000;
+        }
         failed = true;
     }
 

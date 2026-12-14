@@ -21,6 +21,7 @@ public sealed class RaidTestCommands : ModSystem
     private RustRaids raids = null!;
     private Strongholds strongholds = null!;
     private PlayerRegions regions = null!;
+    private RaidTestStatus status = null!;
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -31,11 +32,12 @@ public sealed class RaidTestCommands : ModSystem
         raids = api.ModLoader.GetModSystem<RustRaids>();
         strongholds = api.ModLoader.GetModSystem<Strongholds>();
         regions = api.ModLoader.GetModSystem<PlayerRegions>();
+        status = new RaidTestStatus(api, raids, regions);
         api.ChatCommands.Create("rrtestraid")
-            .WithDescription("Start a faction test raid or clear your loaded test raiders")
+            .WithDescription("Start a faction test raid, check its status, or clear your loaded test raiders")
             .RequiresPrivilege(Privilege.controlserver)
             .RequiresPlayer()
-            .WithArgs(api.ChatCommands.Parsers.Word("faction-or-clear"))
+            .WithArgs(api.ChatCommands.Parsers.Word("faction-status-or-clear"))
             .HandleWith(Execute);
     }
 
@@ -43,6 +45,8 @@ public sealed class RaidTestCommands : ModSystem
     {
         string argument = (string)args[0];
         string uid = args.Caller.Player.PlayerUID;
+        if (argument.Equals("status", StringComparison.OrdinalIgnoreCase))
+            return TextCommandResult.Success(status.Report(uid));
         if (argument.Equals("clear", StringComparison.OrdinalIgnoreCase))
         {
             var members = raids.TestRaiders(uid).ToArray();
@@ -50,7 +54,7 @@ public sealed class RaidTestCommands : ModSystem
             return TextCommandResult.Success($"Cleared {members.Length} loaded test raiders.");
         }
         if (!Factions.TryGetValue(argument, out var faction))
-            return TextCommandResult.Error("Use /rrtestraid rust, machine, insect, fungal, haunting, temporal, void, or clear.");
+            return TextCommandResult.Error("Use /rrtestraid rust, machine, insect, fungal, haunting, temporal, void, status, or clear.");
         if (args.Caller.Player.Entity is not { Alive: true, Teleporting: false } player || player.Pos.Dimension != 0)
             return TextCommandResult.Error("Run this while alive in the Overworld.");
         if (strongholds.GetRaidAnchor(uid, player) is not { Dimension: 0 } site ||

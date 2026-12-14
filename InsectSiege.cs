@@ -190,6 +190,8 @@ public sealed class AiTaskInfantryBite(EntityAgent actor, JsonObject taskConfig,
     private long fleeUntil;
     private bool finished;
 
+    internal RaidIntent Intent => new("retreating after a bite", !finished, Target: victim);
+
     public override bool ShouldExecute()
     {
         if (IsOnCooldown() || !entity.Alive) return false;
