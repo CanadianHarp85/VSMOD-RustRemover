@@ -96,7 +96,7 @@ To test a Tier 5 raid immediately, place a Home Beacon with open ground nearby a
 
 Use `/rrtestraid status` to list your loaded test raiders, their current objectives, and which ones have reached the PlayerRegion. The report distinguishes a rejected approach from a possible stall, which it flags after eight seconds without meaningful movement during a movement task.
 
-Use `/rrtestraid report` after a test wave ends or after clearing it. The report lists each raider's PlayerRegion entry, blocks broken by type, and recorded path failures or possible stalls with world coordinates. Each admin's latest completed report is retained in the world save.
+Use `/rrtestraid report <faction>` after a test wave ends or after clearing it. The report lists each raider's PlayerRegion entry, blocks broken by type, and recorded path failures or possible stalls with world coordinates. The world save keeps each admin's latest completed report for each faction. Run `/rrtestraid report` without a faction to see your most recently completed wave.
 
 Starting at Rust Tier 3, an Overworld player near their stronghold can trigger a group of three to five Drifters, Shivers, and Bowtorns. They arrive together on nearby surface ground. Raiders use the nearest stronghold site and look for points of interest in its PlayerRegion. They try a different approach when a path fails and need an unobstructed line to strike. Each player has a one-game-day cooldown, and surviving raiders expire after ten real minutes. The spawn validator checks for a walkable path to the surface within 20 steps and treats doors as traversable.
 

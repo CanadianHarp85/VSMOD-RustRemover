@@ -6,6 +6,7 @@ namespace RustRemover;
 
 public sealed class RaidTestCommands : ModSystem
 {
+    private const string FactionNames = "rust, machine, insect, fungal, haunting, temporal, or void";
     private static readonly Dictionary<string, RaidFaction> Factions = new(StringComparer.OrdinalIgnoreCase)
     {
         ["rust"] = RaidFaction.Rust,
@@ -39,18 +40,27 @@ public sealed class RaidTestCommands : ModSystem
             .WithDescription("Start, inspect, report on, or clear a test raid")
             .RequiresPrivilege(Privilege.controlserver)
             .RequiresPlayer()
-            .WithArgs(api.ChatCommands.Parsers.Word("faction-status-report-or-clear"))
+            .WithArgs(api.ChatCommands.Parsers.Word("faction-status-report-or-clear"),
+                api.ChatCommands.Parsers.OptionalWord("report-faction"))
             .HandleWith(Execute);
     }
 
     private TextCommandResult Execute(TextCommandCallingArgs args)
     {
         string argument = (string)args[0];
+        string? reportFaction = args.ArgCount > 1 ? args[1] as string : null;
         string uid = args.Caller.Player.PlayerUID;
+        if (argument.Equals("report", StringComparison.OrdinalIgnoreCase))
+        {
+            if (string.IsNullOrEmpty(reportFaction)) return TextCommandResult.Success(history.Report(uid));
+            return Factions.TryGetValue(reportFaction, out var requested)
+                ? TextCommandResult.Success(history.Report(uid, requested))
+                : TextCommandResult.Error($"Choose a faction for /rrtestraid report: {FactionNames}.");
+        }
+        if (!string.IsNullOrEmpty(reportFaction))
+            return TextCommandResult.Error("The optional faction argument is for /rrtestraid report <faction>.");
         if (argument.Equals("status", StringComparison.OrdinalIgnoreCase))
             return TextCommandResult.Success(status.Report(uid));
-        if (argument.Equals("report", StringComparison.OrdinalIgnoreCase))
-            return TextCommandResult.Success(history.Report(uid));
         if (argument.Equals("clear", StringComparison.OrdinalIgnoreCase))
         {
             var members = raids.TestRaiders(uid).ToArray();
