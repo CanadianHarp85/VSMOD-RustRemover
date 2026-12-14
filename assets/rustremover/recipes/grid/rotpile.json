@@ -1,0 +1,17 @@
+{
+  "ingredientPattern": "RRR,RRR,RRR",
+  "ingredients": {
+    "R": {
+      "type": "item",
+      "code": "game:rot",
+      "quantity": 2
+    }
+  },
+  "width": 3,
+  "height": 3,
+  "output": {
+    "type": "block",
+    "code": "rustremover:rotpile",
+    "quantity": 1
+  }
+}

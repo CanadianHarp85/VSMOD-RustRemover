@@ -122,6 +122,7 @@ public sealed class RustRaids : ModSystem
                 {
                     RaidFaction.Machine => "rustremover:notice-machine-raid",
                     RaidFaction.Insect => "rustremover:notice-insect-raid",
+                    RaidFaction.Fungal => "rustremover:notice-fungal-raid",
                     _ => "rustremover:notice-rust-raid"
                 }), EnumChatType.Notification);
             // Only one new raiding party per tick, even if several players share a stronghold.

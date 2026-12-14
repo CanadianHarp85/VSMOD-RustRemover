@@ -77,25 +77,26 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         bool machine = faction == RaidFaction.Machine;
         bool rust = faction == RaidFaction.Rust;
         bool insect = faction == RaidFaction.Insect;
+        bool fungal = faction == RaidFaction.Fungal;
         int light = Id(faction switch
         {
             RaidFaction.Machine => "outpost-iron-corroded",
-            RaidFaction.Insect => "outpost-nest-earth",
+            RaidFaction.Insect or RaidFaction.Fungal => "outpost-nest-earth",
             _ => "outpost-timber"
         }, "rustremover");
         int reinforced = faction switch
         {
             RaidFaction.Machine => Id("outpost-iron-riveted", "rustremover"),
-            RaidFaction.Insect => Id("outpost-nest-hardened", "rustremover"),
+            RaidFaction.Insect or RaidFaction.Fungal => Id("outpost-nest-hardened", "rustremover"),
             _ => light
         };
         int floor = rust ? Id("packeddirt") : light;
-        int forestFloor = insect ? Id("outpost-nest-forestfloor", "rustremover") : 0;
+        int forestFloor = insect || fungal ? Id("outpost-nest-forestfloor", "rustremover") : 0;
         int leaves = insect ? Id("outpost-nest-leaves", "rustremover") : 0;
         int supports = insect ? Id("outpost-timber", "rustremover") : 0;
         if (floor == 0 || light == 0 || reinforced == 0 ||
-            insect && (forestFloor == 0 || leaves == 0 || supports == 0)) return false;
-        int roof = insect ? forestFloor : light;
+            (insect || fungal) && forestFloor == 0 || insect && (leaves == 0 || supports == 0)) return false;
+        int roof = insect || fungal ? forestFloor : light;
         int surface = insect ? reinforced : floor;
         if (stage == 1)
         {
@@ -158,7 +159,25 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
                 }
             }
         }
+        if (fungal) PlantFungalBeds(center, stage);
         return true;
+    }
+
+    private void PlantFungalBeds(BlockPos center, int stage)
+    {
+        int rotpile = Id("rotpile", "rustremover");
+        if (rotpile == 0) return;
+        int mushroom = Id("mushroom-blacktrumpet-normal");
+        foreach (int x in new[] { -5, 5 })
+        foreach (int z in stage switch { 1 => new[] { -2, 0, 2 }, 2 => new[] { 5, 7 }, _ => new[] { -3, 3 } })
+        {
+            var bed = center.AddCopy(x, 0, z);
+            var above = bed.UpCopy();
+            if (Blocks.GetBlockEntity(bed) != null || Blocks.GetBlock(above, BlockLayersAccess.Solid).Id != 0 ||
+                Blocks.GetBlock(above, BlockLayersAccess.Fluid).Id != 0) continue;
+            BlockEntityRotpile.Place(Blocks, bed, rotpile);
+            if (mushroom > 0 && (z & 1) == (x > 0 ? 1 : 0)) Set(bed, 0, 1, 0, mushroom);
+        }
     }
 
     private void DressNest(BlockPos center, int radius, int height, int supports, int leaves)
