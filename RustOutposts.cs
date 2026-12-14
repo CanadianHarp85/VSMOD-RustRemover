@@ -57,6 +57,7 @@ public sealed class RustOutposts : ModSystem
         public int EnvoysRemaining { get; set; }
         public int MusterGeneration { get; set; }
         public int? RadopoGeneration { get; set; }
+        public int? LogimarGeneration { get; set; }
     }
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
@@ -173,10 +174,14 @@ public sealed class RustOutposts : ModSystem
         camp.KingDefeated ? camp.ReturnDay > 0 && day >= camp.ReturnDay && !camp.KeeperArrived :
         camp.Due is double due && day >= due || camp.Stage >= 2 && (camp.Stage == 2 && camp.Rank >= 3 ||
             camp.MusterRank < GarrisonRank(camp)) || camp.Stage == 3 && camp.Rank >= 5 && !camp.KingArrived ||
-        NeedsRadopo(camp);
+        NeedsSiegeUnit(camp);
 
-    private static bool NeedsRadopo(Camp camp) => camp.Faction == RaidFaction.Machine && camp.Stage == 3 &&
-        camp.Rank >= 4 && camp.RadopoGeneration != camp.MusterGeneration;
+    private static bool NeedsSiegeUnit(Camp camp) => camp.Stage == 3 && camp.Rank >= 4 && (camp.Faction switch
+    {
+        RaidFaction.Machine => camp.RadopoGeneration != camp.MusterGeneration,
+        RaidFaction.Insect => camp.LogimarGeneration != camp.MusterGeneration,
+        _ => false
+    });
 
     private void UpdateCamp(string uid, Camp camp, double day)
     {
@@ -214,7 +219,7 @@ public sealed class RustOutposts : ModSystem
         }
         if (camp.Stage == 0) return;
         if (camp.Stage >= 2) Muster(uid, camp, day);
-        if (NeedsRadopo(camp)) MusterRadopo(uid, camp, day);
+        if (NeedsSiegeUnit(camp)) MusterSiegeUnit(uid, camp, day);
         int patrolVersion = camp.Stage == 3 && camp.Rank >= 4 ? 4 : camp.Stage;
         if (camp.PatrolVersion != patrolVersion)
         {
@@ -341,15 +346,19 @@ public sealed class RustOutposts : ModSystem
         camp.NextWave = day + .5;
     }
 
-    private void MusterRadopo(string uid, Camp camp, double day)
+    private void MusterSiegeUnit(string uid, Camp camp, double day)
     {
         var center = camp.Site.Position();
-        var site = new[] { 0, -3, 3 }.SelectMany(x => Enumerable.Range(-2, 5)
-                .OrderBy(Math.Abs).Select(y => center.AddCopy(x, 1 + y, 6)))
-            .FirstOrDefault(at => EntityRadopo.Fits(api.World.BlockAccessor, at) &&
-                !Actors(uid, camp.Faction).Any(actor => actor.Pos.XYZ.SquareDistanceTo(RustRaids.Center(at)) < 4));
-        if (site != null && SpawnRoster(uid, camp, [(EntityRadopo.CodeId, site, "siege", 4)], day))
-            camp.RadopoGeneration = camp.MusterGeneration;
+        bool insect = camp.Faction == RaidFaction.Insect;
+        int[] rows = insect ? [7, -13, 13] : [6];
+        var code = insect ? EntityLogimar.CodeId : EntityRadopo.CodeId;
+        var site = rows.SelectMany(z => new[] { 0, -3, 3 }.SelectMany(x => Enumerable.Range(-2, 5)
+                .OrderBy(Math.Abs).Select(y => center.AddCopy(x, 1 + y, z))))
+            .FirstOrDefault(at => (insect ? EntityLogimar.Fits(api.World.BlockAccessor, at) : EntityRadopo.Fits(api.World.BlockAccessor, at)) &&
+                !Actors(uid, camp.Faction).Any(actor => actor.Pos.XYZ.SquareDistanceTo(RustRaids.Center(at)) < (insect ? 9 : 4)));
+        if (site == null || !SpawnRoster(uid, camp, [(code, site, "siege", 4)], day)) return;
+        if (insect) camp.LogimarGeneration = camp.MusterGeneration;
+        else camp.RadopoGeneration = camp.MusterGeneration;
     }
 
     private static readonly AssetLocation[] MachineUnits =
@@ -454,7 +463,7 @@ public sealed class RustOutposts : ModSystem
         }
         if (entity is not EntityAgent agent ||
             agent.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager is not { } manager ||
-            manager.GetTask<AiTaskOutpostDuty>() != null || order.GetString("role") == "king") return;
+            manager.GetTask<AiTaskOutpostDuty>() != null || order.GetString("role") is "king" or "infantry") return;
         var task = new AiTaskOutpostDuty(agent, this, order);
         manager.AddTask(task);
         task.AfterInitialize();
@@ -657,7 +666,7 @@ internal sealed class AiTaskOutpostDuty : AiTaskBase
         base.StartExecute();
         bool eliteGuard = entity.Code.Path.StartsWith("overlord-", StringComparison.Ordinal) ||
             entity.Code.Path is "hivequeen-overlord-guard" or "brood-overlord-guard";
-        float speed = eliteGuard ? .0336f : .032f;
+        float speed = entity.Code == EntityLogimar.CodeId ? .023f : eliteGuard ? .0336f : .032f;
         finished = order.GetString("role") == "escort"
             ? !pathTraverser.NavigateTo_Async(goal, speed, .6f, Stop, Stop, Stop, 1800,
                 creatureType: EnumAICreatureType.Humanoid)

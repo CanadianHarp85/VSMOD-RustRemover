@@ -1,6 +1,6 @@
 {
   "code": "broodmother-kuleyda-8",
-  "class": "EntityAgent",
+  "class": "RustRemoverBroodmother",
   "tags": [
     "habitat-land"
   ],

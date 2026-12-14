@@ -1,0 +1,128 @@
+{
+  "code": "infantrybug",
+  "class": "RustRemoverInfantrybug",
+  "tags": [
+    "habitat-land"
+  ],
+  "weight": 15,
+  "canClimb": false,
+  "hitboxSize": {
+    "x": 0.86,
+    "y": 0.5
+  },
+  "selectionBoxSize": {
+    "x": 0.86,
+    "y": 0.5
+  },
+  "deadHitboxSize": {
+    "x": 0.86,
+    "y": 0.25
+  },
+  "eyeHeight": 0.22,
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "rustremover:entity/infantrybug"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "textures": {
+      "shell": {
+        "base": "game:block/wood/bark/redwood"
+      },
+      "chitin": {
+        "base": "game:block/wood/bark/oak"
+      },
+      "dark": {
+        "base": "game:block/cloth/wool/gray3"
+      },
+      "eye": {
+        "base": "game:block/cloth/wool/red3"
+      }
+    },
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "bite",
+        "animation": "bite",
+        "weight": 9
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "currenthealth": 5,
+        "maxhealth": 5
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 2
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "rustremover-infantry-bite",
+            "priority": 4,
+            "priorityForCancel": 4,
+            "mincooldown": 1700,
+            "maxcooldown": 2450
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "seekingRange": 16,
+            "movespeed": 0.039,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}

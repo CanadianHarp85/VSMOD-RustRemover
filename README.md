@@ -8,7 +8,7 @@ Standalone Vintage Story 1.22.7 add-on with a hard dependency on RetroTale 0.10.
 | --- | --- | --- |
 | Rust | Drifter King | Drifters, Shivers, Bowtorns, their organized units, and Bulk |
 | Machine | Gearbound Hivequeen | Locusts, Bells, Minibells, Eidolon, Locust Grunts, and Radopo |
-| Insect | Broodmother Kuleyda | Kuleyda, Nihlium Kuleyda, Felmites, Lankbugs, and Red Scarabs |
+| Insect | Broodmother Kuleyda | Kuleyda, Nihlium Kuleyda, Felmites, Lankbugs, Red Scarabs, Logimar Beetles, and Infantrybugs |
 | Void | TBD | Crumb, Crumb Gloop, Heist, Tamper, Thieflet, Witness |
 | Haunted | TBD | Ponder, Dark Seraph, Archfelkoy, Wish, and Zoyette |
 | Fungal | Shroomlord | Glirt, Sod, Tiollic, Royal Razorback, and Pudcap (planned) |
@@ -119,6 +119,10 @@ Drifters target robots and chickens. After a kill, they spend time eating before
 **Felmite.** A small, black insect with features of both a spider and a caterpillar. It has 1 HP, deals 2 damage per hit, and attacks in groups of 3–4. Felmites spawn wherever Kuleyda spawn, including habitats with Nihlium Kuleyda.
 
 **Lankbug.** A thin insect with ten long, stick-like legs and large, drooping eyes. An adult is 1.5 blocks wide, 3 blocks long, and 1 block tall. Lankbugs attack in self-defense and have a smaller baby variant. They spawn alongside Felmites and Kuleyda. When no immediate threat such as a player is nearby, Felmites and Kuleyda may turn on Lankbugs.
+
+**Logimar Beetle.** A siege beetle three blocks wide, two high, and four long. It accelerates to three times normal sprint speed by eight blocks and needs a twelve-block run-up to ram. It fells trees, shatters cracked rock, and breaks one to four intact rock or stone-brick blocks in a five-by-five impact plane while cracking the rest. It recovers for ten seconds after impact and may back up two to four blocks. One can guard a completed Tier 4 Insect nest or join a raid wave when the terrain has room.
+
+**Infantrybug.** A two-block-long, half-block-tall cockroach that bites for two damage and retreats. It takes double fire damage and ignites when hit by fire. Each Broodmother releases one brood of ten when threatened, with any delayed spawns waiting for room nearby.
 
 ## Radopo
 
