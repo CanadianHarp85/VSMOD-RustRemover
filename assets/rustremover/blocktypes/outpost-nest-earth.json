@@ -1,0 +1,18 @@
+{
+  "code": "outpost-nest-earth",
+  "drawtype": "cube",
+  "blockmaterial": "Soil",
+  "resistance": 1.25,
+  "sidesolid": {
+    "all": true
+  },
+  "sideopaque": {
+    "all": true
+  },
+  "textures": {
+    "all": {
+      "base": "game:block/soil/flooring/packeddirt2"
+    }
+  },
+  "drops": []
+}
