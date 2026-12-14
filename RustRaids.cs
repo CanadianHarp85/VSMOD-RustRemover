@@ -13,6 +13,7 @@ public sealed class RustRaids : ModSystem
     private const string SaveKey = "rustremover.raid-cooldowns";
     internal const string RaidKey = "rustremover.raid";
     internal const string UnitTierKey = "rustremover.unitTier";
+    private const string TestRaidKey = "rustremoverraidtest";
     internal static readonly AssetLocation TamerCode = new("rustremover:shivering-tamer");
     private static readonly AssetLocation WolfCode = new("rustremover:rustwolf");
     private const int SurfaceSearchSteps = 20;
@@ -80,7 +81,8 @@ public sealed class RustRaids : ModSystem
         foreach (var entity in active)
         {
             var order = entity.Attributes.GetTreeAttribute(RaidKey);
-            if (order.GetLong("until") <= unix || outposts.CampaignTier(order.GetString("target"), RustOutposts.ActorFaction(order)) == 0)
+            if (order.GetLong("until") <= unix || !order.GetBool(TestRaidKey) &&
+                outposts.CampaignTier(order.GetString("target"), RustOutposts.ActorFaction(order)) == 0)
                 entity.Die(EnumDespawnReason.Expire);
             else if (entity.Code == TamerCode)
                 TryReleaseWolves(entity);
@@ -173,7 +175,7 @@ public sealed class RustRaids : ModSystem
         return true;
     }
 
-    private List<BlockPos> FindGroup(BlockPos anchor, Vec3d player, int count, bool dark = false)
+    internal List<BlockPos> FindGroup(BlockPos anchor, Vec3d player, int count, bool dark = false)
     {
         var world = api.World;
         var blocks = world.BlockAccessor;
@@ -200,7 +202,19 @@ public sealed class RustRaids : ModSystem
         return group;
     }
 
-    internal bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid, RaidFaction faction = RaidFaction.Rust)
+    internal bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid, RaidFaction faction = RaidFaction.Rust) =>
+        SpawnRaid(sites, anchor, until, tier, targetUid, faction, testRaid: false);
+
+    internal bool SpawnTestRaid(List<BlockPos> sites, BlockPos anchor, string targetUid, RaidFaction faction) =>
+        SpawnRaid(sites, anchor, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + 600_000, 5, targetUid, faction, testRaid: true);
+
+    internal IEnumerable<Entity> TestRaiders(string uid) =>
+        api.World.LoadedEntities.Values.Where(entity => entity.Alive &&
+            entity.Attributes.GetTreeAttribute(RaidKey) is { } order &&
+            order.GetBool(TestRaidKey) && order.GetString("target") == uid);
+
+    private bool SpawnRaid(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid, RaidFaction faction,
+        bool testRaid)
     {
         if (sites.Count < 3) return false;
         var group = new List<Entity>();
@@ -238,6 +252,7 @@ public sealed class RustRaids : ModSystem
             order.SetString("target", targetUid);
             order.SetInt("threatTier", tier);
             order.SetInt("faction", (int)faction);
+            if (testRaid) order.SetBool(TestRaidKey, true);
             if (faction != RaidFaction.Rust) entity.WatchedAttributes.SetInt(UnitTierKey, alliedTier);
             else if (i == 0)
             {

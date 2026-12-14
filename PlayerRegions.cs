@@ -95,7 +95,7 @@ public sealed class PlayerRegions : ModSystem
         }
     }
 
-    private void Refresh(string uid)
+    internal void Refresh(string uid)
     {
         var previous = surveys.GetValueOrDefault(uid)?.ToDictionary(survey => survey.Origin);
         var next = new List<Survey>();

@@ -1,0 +1,71 @@
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Server;
+
+namespace RustRemover;
+
+public sealed class RaidTestCommands : ModSystem
+{
+    private static readonly Dictionary<string, RaidFaction> Factions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["rust"] = RaidFaction.Rust,
+        ["machine"] = RaidFaction.Machine,
+        ["insect"] = RaidFaction.Insect,
+        ["fungal"] = RaidFaction.Fungal,
+        ["haunting"] = RaidFaction.Haunted,
+        ["haunted"] = RaidFaction.Haunted,
+        ["temporal"] = RaidFaction.Temporal,
+        ["void"] = RaidFaction.Void
+    };
+
+    private RustRaids raids = null!;
+    private Strongholds strongholds = null!;
+    private PlayerRegions regions = null!;
+
+    public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
+
+    public override void StartServerSide(ICoreServerAPI api)
+    {
+        // Let the standalone helper register the command in profiles that still have it enabled.
+        if (api.ModLoader.IsModEnabled("rustremoverraidtest")) return;
+        raids = api.ModLoader.GetModSystem<RustRaids>();
+        strongholds = api.ModLoader.GetModSystem<Strongholds>();
+        regions = api.ModLoader.GetModSystem<PlayerRegions>();
+        api.ChatCommands.Create("rrtestraid")
+            .WithDescription("Start a faction test raid or clear your loaded test raiders")
+            .RequiresPrivilege(Privilege.controlserver)
+            .RequiresPlayer()
+            .WithArgs(api.ChatCommands.Parsers.Word("faction-or-clear"))
+            .HandleWith(Execute);
+    }
+
+    private TextCommandResult Execute(TextCommandCallingArgs args)
+    {
+        string argument = (string)args[0];
+        string uid = args.Caller.Player.PlayerUID;
+        if (argument.Equals("clear", StringComparison.OrdinalIgnoreCase))
+        {
+            var members = raids.TestRaiders(uid).ToArray();
+            foreach (var entity in members) entity.Die(EnumDespawnReason.Expire);
+            return TextCommandResult.Success($"Cleared {members.Length} loaded test raiders.");
+        }
+        if (!Factions.TryGetValue(argument, out var faction))
+            return TextCommandResult.Error("Use /rrtestraid rust, machine, insect, fungal, haunting, temporal, void, or clear.");
+        if (args.Caller.Player.Entity is not { Alive: true, Teleporting: false } player || player.Pos.Dimension != 0)
+            return TextCommandResult.Error("Run this while alive in the Overworld.");
+        if (strongholds.GetRaidAnchor(uid, player) is not { Dimension: 0 } site ||
+            player.Pos.XYZ.SquareDistanceTo(site.X + .5, site.Y, site.Z + .5) > 24 * 24)
+            return TextCommandResult.Error("Place a Home Beacon and stand within 24 blocks of it.");
+        if (raids.TestRaiders(uid).Any())
+            return TextCommandResult.Error("Finish the current test wave or run /rrtestraid clear.");
+
+        var anchor = site.Position();
+        var sites = raids.FindGroup(anchor, player.Pos.XYZ, 5);
+        if (sites.Count < 5)
+            return TextCommandResult.Error("No suitable spawn site. Use a stronghold with flat open ground around it.");
+        regions.Refresh(uid);
+        return raids.SpawnTestRaid(sites, anchor, uid, faction)
+            ? TextCommandResult.Success($"{faction} test raid started.")
+            : TextCommandResult.Error("The raid roster could not spawn. Check that the required mods are loaded.");
+    }
+}
