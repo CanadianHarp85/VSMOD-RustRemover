@@ -60,6 +60,12 @@ public sealed class PlayerRegions : ModSystem
     internal bool Contains(string uid, BlockPos pos) =>
         regions.TryGetValue(uid, out var region) && region.Contains(new Column(pos));
 
+    internal bool IsRaidTarget(string uid, BlockPos anchor, BlockPos pos) =>
+        pos.dimension == anchor.dimension && (regions.TryGetValue(uid, out var region)
+            ? region.Contains(new Column(pos))
+            : Math.Abs(pos.X - anchor.X) <= 7 && Math.Abs(pos.Z - anchor.Z) <= 7 &&
+              Math.Abs(pos.Y - anchor.Y) <= 2);
+
     private void PreventNaturalRift(BlockPos pos, ref EnumHandling handling)
     {
         if (BlocksNaturalRift(pos)) handling = EnumHandling.PreventSubsequent;

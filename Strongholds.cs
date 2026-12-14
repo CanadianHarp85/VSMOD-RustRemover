@@ -91,6 +91,10 @@ public sealed class Strongholds : ModSystem
         return home.Beacons.LastOrDefault() ?? home.Sleep ?? home.Activity;
     }
 
+    internal Site? GetRaidAnchor(string uid, Entity player) =>
+        RegionSites(uid).Where(site => site.Dimension == player.Pos.Dimension)
+            .MinBy(site => player.Pos.XYZ.SquareDistanceTo(site.X + .5, site.Y, site.Z + .5));
+
     private void Tick(float dt)
     {
         long now = api.World.ElapsedMilliseconds;
@@ -171,17 +175,21 @@ public sealed class Strongholds : ModSystem
         if (path.StartsWith("watermill", StringComparison.Ordinal)) return "mill";
         if (path.StartsWith("waterwheel", StringComparison.Ordinal)) return "waterwheel";
         if (path.StartsWith("bloomery", StringComparison.Ordinal)) return "bloomery";
-        if (path == "resonator" || path.StartsWith("resonator-", StringComparison.Ordinal)) return "resonator";
-        if (path.StartsWith("bed-", StringComparison.Ordinal)) return "bed";
-        if (path.StartsWith("door-", StringComparison.Ordinal)) return "door";
-        if (path.StartsWith("trunk-", StringComparison.Ordinal) || path.StartsWith("chest-trunk", StringComparison.Ordinal))
-            return "trunk";
-        if (path.StartsWith("anvil-", StringComparison.Ordinal)) return "anvil";
-        if (path.StartsWith("storagevessel-", StringComparison.Ordinal)) return "vessel";
-        if (path.StartsWith("chest-", StringComparison.Ordinal) || path.StartsWith("reedchest-", StringComparison.Ordinal))
-            return "chest";
-        if (path.StartsWith("crate-", StringComparison.Ordinal)) return "crate";
-        return block.LightHsv[2] > 0 ? "light" : null;
+        if (path.StartsWith("chest-trunk", StringComparison.Ordinal)) return "trunk";
+        int separator = path.IndexOf('-');
+        var family = separator < 0 ? path.AsSpan() : path.AsSpan(0, separator);
+        return family switch
+        {
+            "resonator" => "resonator",
+            "bed" => "bed",
+            "door" or "irondoor" or "metaldoor" => "door",
+            "trunk" => "trunk",
+            "anvil" => "anvil",
+            "storagevessel" => "vessel",
+            "chest" or "labeledchest" or "reedchest" or "stationarybasket" => "chest",
+            "crate" or "woodencrate" => "crate",
+            _ => block.LightHsv[2] > 0 ? "light" : null
+        };
     }
 
     internal static bool IsLivestock(Entity entity) =>

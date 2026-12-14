@@ -50,6 +50,7 @@ public sealed class RustRaids : ModSystem
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += () =>
             api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(lastRaid));
+        api.Event.OnEntitySpawn += AttachRaidTask;
         api.Event.OnEntityLoaded += AttachRaidTask;
         api.Event.RegisterGameTickListener(Tick, 5000);
         api.Event.PlayerDisconnect += player =>
@@ -101,7 +102,7 @@ public sealed class RustRaids : ModSystem
             var ready = RustOutposts.Factions.Where(faction => faction == RaidFaction.Rust ? rustReady : outposts.CanSendWave(uid, day, faction))
                 .OrderBy(faction => lastFactionRaid.GetValueOrDefault((uid, faction), double.NegativeInfinity)).ToArray();
             if (ready.Length == 0) continue;
-            if (strongholds.GetAnchor(uid)?.Site is not { Dimension: 0 } home || entity.Pos.Dimension != home.Dimension)
+            if (strongholds.GetRaidAnchor(uid, entity) is not { Dimension: 0 } home)
                 continue;
             var anchor = home.Position();
             var center = Center(anchor);
@@ -110,10 +111,17 @@ public sealed class RustRaids : ModSystem
                     raider.Pos.XYZ.SquareDistanceTo(center) < 36 * 36)) continue;
             retryAfter[uid] = now + 60_000;
             var group = FindGroup(anchor, entity.Pos.XYZ, world.Rand.Next(3, 6));
-            var faction = ready[0];
-            bool spawned = faction != RaidFaction.Rust || tier >= 5
-                ? outposts.TrySendWave(uid, day, group, anchor, unix + 600_000, faction)
-                : SpawnGroup(group, anchor, unix + 600_000, tier, uid);
+            if (group.Count < 3) continue;
+            RaidFaction faction = default;
+            bool spawned = false;
+            foreach (var candidate in ready)
+            {
+                faction = candidate;
+                spawned = faction != RaidFaction.Rust || tier >= 5
+                    ? outposts.TrySendWave(uid, day, group, anchor, unix + 600_000, faction)
+                    : SpawnGroup(group, anchor, unix + 600_000, tier, uid);
+                if (spawned) break;
+            }
             if (!spawned) continue;
             lastFactionRaid[(uid, faction)] = day;
             if (faction == RaidFaction.Rust) lastRaid[uid] = day;
@@ -358,7 +366,7 @@ public sealed class RustRaids : ModSystem
         var manager = agent.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager;
         if (manager == null || manager.AllTasks.Any(task => task is AiTaskRaidStronghold)) return;
         var anchor = new BlockPos(order.GetInt("x"), order.GetInt("y"), order.GetInt("z"), order.GetInt("dimension"));
-        var task = new AiTaskRaidStronghold(agent, anchor);
+        var task = new AiTaskRaidStronghold(agent, anchor, order);
         manager.AddTask(task);
         task.AfterInitialize();
     }
@@ -453,99 +461,6 @@ internal sealed class AiTaskRaidWolf : AiTaskBase
         if (destination!.SquareDistanceTo(Target.Pos.XYZ) > 4) Navigate();
         return !finished;
     }
-
-    public override void FinishExecute(bool cancelled)
-    {
-        base.FinishExecute(cancelled);
-        pathTraverser.Stop();
-    }
-}
-
-internal sealed class AiTaskRaidStronghold : AiTaskBase
-{
-    internal const string TaskCode = "rustremover-raid-stronghold";
-    private readonly BlockPos anchor;
-    private Vec3d? goal;
-    private bool finished;
-
-    internal AiTaskRaidStronghold(EntityAgent agent, BlockPos anchor)
-        : base(agent, JsonObject.FromJson("{}"), JsonObject.FromJson("{}"))
-    {
-        this.anchor = anchor;
-        Id = TaskCode;
-        Priority = 1.4f;
-        Slot = 0;
-        MinCooldownMs = 5000;
-        MaxCooldownMs = 8000;
-        timeout = TimeSpan.FromSeconds(35);
-    }
-
-    public override bool ShouldExecute()
-    {
-        if (IsOnCooldown() || !entity.Alive || entity.Pos.Dimension != anchor.dimension) return false;
-        goal = FindGoal();
-        if (goal != null && entity.Pos.XYZ.SquareDistanceTo(goal) > 2.25) return true;
-        ResetCooldown();
-        return false;
-    }
-
-    private Vec3d? FindGoal()
-    {
-        var blocks = world.BlockAccessor;
-        if (entity.Code == RustRaids.TamerCode || entity.Code == PriestRifts.PriestCode) return FindEntrance(blocks);
-        Vec3d? best = null;
-        double bestDistance = double.MaxValue;
-        for (int x = -7; x <= 7; x++)
-        for (int z = -7; z <= 7; z++)
-        for (int y = -2; y <= 2; y++)
-        {
-            var site = anchor.AddCopy(x, y, z);
-            if (!RustRaids.Loaded(blocks, site) || Strongholds.PointOfInterest(blocks.GetBlock(site)) == null) continue;
-            foreach (var face in BlockFacing.HORIZONTALS)
-            {
-                var feet = site.AddCopy(face);
-                if (!RustRaids.Walkable(blocks, feet, false)) continue;
-                var position = RustRaids.Center(feet);
-                double distance = entity.Pos.XYZ.SquareDistanceTo(position);
-                if (distance >= bestDistance) continue;
-                bestDistance = distance;
-                best = position;
-            }
-        }
-        foreach (var animal in world.GetEntitiesAround(RustRaids.Center(anchor), 7, 3,
-            candidate => candidate.Pos.Dimension == anchor.dimension && Strongholds.IsLivestock(candidate)))
-        {
-            double distance = entity.Pos.XYZ.SquareDistanceTo(animal.Pos.XYZ);
-            if (distance >= bestDistance) continue;
-            bestDistance = distance;
-            best = animal.Pos.XYZ;
-        }
-        if (best != null) return best;
-        return FindEntrance(blocks);
-    }
-
-    private Vec3d? FindEntrance(IBlockAccessor blocks)
-    {
-        var entrance = anchor.Copy();
-        for (int y = 1; y >= -2; y--)
-        {
-            entrance.Y = anchor.Y + y;
-            if (RustRaids.Walkable(blocks, entrance, false)) return RustRaids.Center(entrance);
-        }
-        return null;
-    }
-
-    public override void StartExecute()
-    {
-        base.StartExecute();
-        float speed = entity.Code == EntityRadopo.CodeId ? .016f : entity.Code == EntityLogimar.CodeId ? .023f : .031f;
-        finished = !pathTraverser.NavigateTo_Async(goal, speed, 1.2f, Stop, Stop, Stop);
-    }
-
-    private void Stop() => finished = true;
-
-    public override bool ContinueExecute(float dt) =>
-        base.ContinueExecute(dt) && !finished && entity.Pos.Dimension == anchor.dimension && !timeoutExceeded();
 
     public override void FinishExecute(bool cancelled)
     {
