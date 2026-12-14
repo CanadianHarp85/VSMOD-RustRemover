@@ -12,6 +12,7 @@ public sealed class RaidTestHistory : ModSystem
 {
     private const string SaveKey = "rustremover.test-raid-reports";
     private const int MaxProblems = 8;
+    internal const string StallProblem = "Possibly stuck";
     private ICoreServerAPI api = null!;
     private PlayerRegions regions = null!;
     private Harmony? bombPatch;
@@ -45,6 +46,7 @@ public sealed class RaidTestHistory : ModSystem
         public required string Name { get; init; }
         public bool Reached { get; set; }
         public bool Ended { get; set; }
+        public bool? Stalled { get; set; }
         public Dictionary<string, int> Broken { get; init; } = new();
         public List<PathProblem> Problems { get; init; } = [];
         public bool ProblemsTruncated { get; set; }
@@ -137,7 +139,7 @@ public sealed class RaidTestHistory : ModSystem
 
         if (!wave.Raiders.TryGetValue(actor.EntityId, out var raider))
         {
-            raider = new Raider { Name = actor.Code?.Path ?? "raider", Reached = RaidTestStatus.HasReached(actor) };
+            raider = new Raider { Name = actor.Code?.Path ?? "raider", Reached = RaidTestStatus.HasReached(actor), Stalled = false };
             wave.Raiders.Add(actor.EntityId, raider);
         }
         return raider;
@@ -187,6 +189,7 @@ public sealed class RaidTestHistory : ModSystem
     private void RecordProblem(Entity actor, string kind, BlockPos? approach)
     {
         if (Track(actor) is not { } raider) return;
+        if (kind == StallProblem) raider.Stalled = true;
         var problem = new PathProblem(kind, new Strongholds.Site(actor.Pos.AsBlockPos),
             approach == null ? null : new Strongholds.Site(approach));
         if (raider.Problems.Contains(problem)) return;
@@ -243,6 +246,40 @@ public sealed class RaidTestHistory : ModSystem
             }
             if (raider.ProblemsTruncated) lines.Add("  Additional pathing problems omitted.");
         }
+        return string.Join("\n", lines);
+    }
+
+    internal string ReportAll(string uid)
+    {
+        IsActive(uid);
+        var reports = ledger.Reports.GetValueOrDefault(uid);
+        var lines = new List<string>
+        {
+            "Latest completed test raids by faction",
+            "Faction | Reached PlayerRegion | Blocks broken | Raiders stalled"
+        };
+        bool hasLowerBound = false;
+        foreach (var faction in RustOutposts.Factions)
+        {
+            if (reports?.ByFaction.GetValueOrDefault(faction) is not { } wave)
+            {
+                lines.Add($"{faction} | No completed report");
+                continue;
+            }
+            int reached = 0, stalled = 0;
+            long broken = 0;
+            bool incompleteStalls = false;
+            foreach (var raider in wave.Raiders.Values)
+            {
+                if (raider.Reached) reached++;
+                broken += raider.Broken.Values.Sum(count => (long)count);
+                if (raider.Stalled ?? raider.Problems.Any(problem => problem.Kind == StallProblem)) stalled++;
+                else if (raider.Stalled == null && raider.ProblemsTruncated) incompleteStalls = true;
+            }
+            hasLowerBound |= incompleteStalls;
+            lines.Add($"{faction} | {reached}/{wave.Raiders.Count} | {broken} | {stalled}{(incompleteStalls ? "+" : "")}");
+        }
+        if (hasLowerBound) lines.Add("+ indicates a minimum for an older report with truncated pathing details.");
         return string.Join("\n", lines);
     }
 

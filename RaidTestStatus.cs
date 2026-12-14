@@ -75,7 +75,7 @@ internal sealed class RaidTestStatus
             RecordArrival(actor, regions.Contains(order.GetString("target"), actor.Pos.AsBlockPos));
             motion.Observe(actor.Pos.XYZ, actor.Pos.Dimension, now, CurrentIntent(actor).Intent.Moving);
             history.ObserveArrival(actor);
-            if (motion.IsStalled(now)) RaidTestHistory.PathProblemAt(actor, "Possibly stuck");
+            if (motion.IsStalled(now)) RaidTestHistory.PathProblemAt(actor, RaidTestHistory.StallProblem);
         }
     }
 

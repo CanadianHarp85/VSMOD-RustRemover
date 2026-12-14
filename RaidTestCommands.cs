@@ -41,7 +41,7 @@ public sealed class RaidTestCommands : ModSystem
             .RequiresPrivilege(Privilege.controlserver)
             .RequiresPlayer()
             .WithArgs(api.ChatCommands.Parsers.Word("faction-status-report-or-clear"),
-                api.ChatCommands.Parsers.OptionalWord("report-faction"))
+                api.ChatCommands.Parsers.OptionalWord("report-faction-or-all"))
             .HandleWith(Execute);
     }
 
@@ -53,12 +53,14 @@ public sealed class RaidTestCommands : ModSystem
         if (argument.Equals("report", StringComparison.OrdinalIgnoreCase))
         {
             if (string.IsNullOrEmpty(reportFaction)) return TextCommandResult.Success(history.Report(uid));
+            if (reportFaction.Equals("all", StringComparison.OrdinalIgnoreCase))
+                return TextCommandResult.Success(history.ReportAll(uid));
             return Factions.TryGetValue(reportFaction, out var requested)
                 ? TextCommandResult.Success(history.Report(uid, requested))
-                : TextCommandResult.Error($"Choose a faction for /rrtestraid report: {FactionNames}.");
+                : TextCommandResult.Error($"Choose a faction ({FactionNames}) or use /rrtestraid report all.");
         }
         if (!string.IsNullOrEmpty(reportFaction))
-            return TextCommandResult.Error("The optional faction argument is for /rrtestraid report <faction>.");
+            return TextCommandResult.Error("Use the optional faction or all argument with /rrtestraid report.");
         if (argument.Equals("status", StringComparison.OrdinalIgnoreCase))
             return TextCommandResult.Success(status.Report(uid));
         if (argument.Equals("clear", StringComparison.OrdinalIgnoreCase))
