@@ -92,6 +92,8 @@ The starting tier acts as a floor for rolling threat scores. The multipliers adj
 
 ## Raids
 
+To test a Tier 5 raid immediately, place a Home Beacon with open ground nearby and stand within 24 blocks in the Overworld. With server admin privileges, run `/rrtestraid rust`, `machine`, `insect`, `fungal`, `haunting`, `temporal`, or `void` as the faction argument. The command refreshes your PlayerRegion and bypasses outpost progression and raid scheduling. Use `/rrtestraid clear` to despawn your loaded test raiders. Remove the optional standalone raid test helper to use the built-in command.
+
 Starting at Rust Tier 3, an Overworld player near their stronghold can trigger a group of three to five Drifters, Shivers, and Bowtorns. They arrive together on nearby surface ground. Raiders use the nearest stronghold site and look for points of interest in its PlayerRegion. They try a different approach when a path fails and need an unobstructed line to strike. Each player has a one-game-day cooldown, and surviving raiders expire after ten real minutes. The spawn validator checks for a walkable path to the surface within 20 steps and treats doors as traversable.
 
 Each Rust wave has one named Tier 1 soldier or troop with a 1-in-20 chance to break wood. Tier 0 raiders can break a light after more than four continuous seconds within three blocks of both the light and a Tier 1 raider from the same wave. Organized Rust units can attack equipment such as bloomeries, beacons, and storage vessels. Organized raiders from the other factions can also attack wooden points of interest. A raider that breaks a lit bloomery catches fire.
