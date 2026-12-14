@@ -1,0 +1,212 @@
+using System.Text.Json;
+using HarmonyLib;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+
+namespace RustRemover;
+
+public sealed class RaidTestHistory : ModSystem
+{
+    private const string SaveKey = "rustremover.test-raid-reports";
+    private const int MaxProblems = 8;
+    private ICoreServerAPI api = null!;
+    private PlayerRegions regions = null!;
+    private Harmony? bombPatch;
+    private Ledger ledger = new();
+
+    private sealed class Ledger
+    {
+        public Dictionary<string, Wave> Active { get; init; } = new();
+        public Dictionary<string, Wave> Completed { get; init; } = new();
+        public Dictionary<string, long> Cleared { get; init; } = new();
+    }
+
+    private sealed class Wave
+    {
+        public required string Id { get; init; }
+        public RaidFaction Faction { get; init; }
+        public long Deadline { get; init; }
+        public Dictionary<long, Raider> Raiders { get; init; } = new();
+    }
+
+    private sealed class Raider
+    {
+        public required string Name { get; init; }
+        public bool Reached { get; set; }
+        public bool Ended { get; set; }
+        public Dictionary<string, int> Broken { get; init; } = new();
+        public List<PathProblem> Problems { get; init; } = [];
+        public bool ProblemsTruncated { get; set; }
+    }
+
+    private sealed record PathProblem(string Kind, Strongholds.Site Position, Strongholds.Site? Approach);
+
+    public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
+
+    public override void StartServerSide(ICoreServerAPI server)
+    {
+        api = server;
+        regions = api.ModLoader.GetModSystem<PlayerRegions>();
+        bombPatch = RaidTestBombs.Patch(api.Logger);
+        api.Event.SaveGameLoaded += Load;
+        api.Event.GameWorldSave += () =>
+            api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(ledger));
+        api.Event.OnEntitySpawn += actor => Track(actor);
+        api.Event.OnEntityLoaded += actor => Track(actor);
+        api.Event.OnEntityDeath += (actor, _) => End(actor);
+        api.Event.OnEntityDespawn += (actor, data) =>
+        {
+            ObserveArrival(actor);
+            if (data.Reason != EnumDespawnReason.Unload) End(actor);
+        };
+        api.Event.RegisterGameTickListener(_ =>
+        {
+            if (ledger.Active.Count == 0 && ledger.Cleared.Count == 0) return;
+            long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            foreach (string uid in ledger.Active.Keys.ToArray()) FinishIfEnded(uid, now);
+            foreach (var (id, until) in ledger.Cleared.Where(entry => entry.Value <= now).ToArray())
+                ledger.Cleared.Remove(id);
+        }, 1000);
+    }
+
+    public override void Dispose() => bombPatch?.UnpatchAll(bombPatch.Id);
+
+    private void Load()
+    {
+        if (api.WorldManager.SaveGame.GetData(SaveKey) is not { } data) return;
+        try { ledger = JsonSerializer.Deserialize<Ledger>(data) ?? new(); }
+        catch (JsonException error) { api.Logger.Warning("[rustremover] Could not load test raid reports: {0}", error.Message); }
+    }
+
+    private Raider? Track(Entity actor)
+    {
+        if (RustRaids.TestRaidOrder(actor) is not { } order) return null;
+        string uid = order.GetString("target");
+        string id = order.GetString("wave");
+        if (string.IsNullOrEmpty(uid) || string.IsNullOrEmpty(id)) return null;
+
+        Wave wave;
+        if (ledger.Completed.TryGetValue(uid, out var completed) && completed.Id == id)
+        {
+            return completed.Raiders.GetValueOrDefault(actor.EntityId);
+        }
+        if (ledger.Cleared.ContainsKey(id)) return null;
+        if (!ledger.Active.TryGetValue(uid, out var active))
+        {
+            long deadline = order.GetLong("until");
+            if (deadline <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return null;
+            wave = new Wave { Id = id, Deadline = deadline, Faction = RustOutposts.ActorFaction(order) };
+            ledger.Active.Add(uid, wave);
+        }
+        else
+        {
+            if (active.Id != id) return null;
+            wave = active;
+        }
+
+        if (!wave.Raiders.TryGetValue(actor.EntityId, out var raider))
+        {
+            raider = new Raider { Name = actor.Code?.Path ?? "raider", Reached = RaidTestStatus.HasReached(actor) };
+            wave.Raiders.Add(actor.EntityId, raider);
+        }
+        return raider;
+    }
+
+    internal void ObserveArrival(Entity actor)
+    {
+        if (Track(actor) is { Reached: false } raider && RustRaids.TestRaidOrder(actor) is { } order)
+            raider.Reached = RaidTestStatus.HasReached(actor) || regions.Contains(order.GetString("target"), actor.Pos.AsBlockPos);
+    }
+
+    private void End(Entity actor)
+    {
+        ObserveArrival(actor);
+        if (Track(actor) is { } raider) raider.Ended = true;
+    }
+
+    internal bool IsActive(string uid)
+    {
+        FinishIfEnded(uid, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        return ledger.Active.ContainsKey(uid);
+    }
+
+    internal void Clear(string uid)
+    {
+        if (!ledger.Active.Remove(uid, out var wave)) return;
+        ledger.Cleared[wave.Id] = wave.Deadline;
+        ledger.Completed[uid] = wave;
+    }
+
+    internal bool WasCleared(string waveId) => ledger.Cleared.ContainsKey(waveId);
+
+    private void FinishIfEnded(string uid, long now)
+    {
+        if (!ledger.Active.TryGetValue(uid, out var wave) ||
+            (now < wave.Deadline && wave.Raiders.Values.Any(raider => !raider.Ended))) return;
+        ledger.Active.Remove(uid);
+        ledger.Completed[uid] = wave;
+    }
+
+    internal static void PathProblemAt(Entity actor, string kind, BlockPos? approach = null)
+    {
+        if (RustRaids.TestRaidOrder(actor) == null) return;
+        actor.World.Api.ModLoader.GetModSystem<RaidTestHistory>()?.RecordProblem(actor, kind, approach);
+    }
+
+    private void RecordProblem(Entity actor, string kind, BlockPos? approach)
+    {
+        if (Track(actor) is not { } raider) return;
+        var problem = new PathProblem(kind, new Strongholds.Site(actor.Pos.AsBlockPos),
+            approach == null ? null : new Strongholds.Site(approach));
+        if (raider.Problems.Contains(problem)) return;
+        if (raider.Problems.Count < MaxProblems) raider.Problems.Add(problem);
+        else raider.ProblemsTruncated = true;
+    }
+
+    internal static Block? BeforeBreak(Entity actor, IBlockAccessor blocks, BlockPos at) =>
+        RustRaids.TestRaidOrder(actor) != null ? blocks.GetBlock(at, BlockLayersAccess.Solid) : null;
+
+    internal static void BreakBlock(Entity actor, IBlockAccessor blocks, BlockPos at, float dropMultiplier = 1)
+    {
+        var original = BeforeBreak(actor, blocks, at);
+        blocks.BreakBlock(at, null, dropMultiplier);
+        RecordBroken(actor, blocks, at, original);
+    }
+
+    internal static void RecordBroken(Entity actor, IBlockAccessor blocks, BlockPos at, Block? original)
+    {
+        if (original is not { Id: > 0, Code: { } code } || blocks.GetBlock(at, BlockLayersAccess.Solid).Id == original.Id) return;
+        if (actor.World.Api.ModLoader.GetModSystem<RaidTestHistory>()?.Track(actor) is not { } raider) return;
+        string key = code.ToString();
+        raider.Broken[key] = raider.Broken.GetValueOrDefault(key) + 1;
+    }
+
+    internal string Report(string uid)
+    {
+        bool active = IsActive(uid);
+        if (!ledger.Completed.TryGetValue(uid, out var wave))
+            return active ? "Your test raid is still active. The report is available after it ends." : "You have no completed test raid to report.";
+        var lines = new List<string>
+        {
+            $"Last completed test raid ({wave.Faction}): {wave.Raiders.Values.Count(raider => raider.Reached)}/{wave.Raiders.Count} reached your PlayerRegion."
+        };
+        foreach (var (id, raider) in wave.Raiders.OrderBy(pair => pair.Key))
+        {
+            lines.Add($"{raider.Name} #{id} | {(raider.Reached ? "reached" : "entry not observed")}");
+            string broken = string.Join(", ", raider.Broken.OrderByDescending(pair => pair.Value).ThenBy(pair => pair.Key)
+                .Select(pair => $"{pair.Key} ×{pair.Value}"));
+            lines.Add(broken.Length > 0 ? $"  Broke {broken}" : "  Broke 0 blocks");
+            foreach (var problem in raider.Problems)
+            {
+                string approach = problem.Approach is { } site ? $" (approach {Coordinates(site)})" : "";
+                lines.Add($"  {problem.Kind} at {Coordinates(problem.Position)}{approach}");
+            }
+            if (raider.ProblemsTruncated) lines.Add("  Additional pathing problems omitted.");
+        }
+        return string.Join("\n", lines);
+    }
+
+    private static string Coordinates(Strongholds.Site site) => $"{site.X}, {site.Y}, {site.Z}";
+}

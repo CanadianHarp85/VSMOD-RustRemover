@@ -152,7 +152,7 @@ public sealed class RaidSabotage : ModSystem
         bool litBloomery = blocks.GetBlockEntity(target) is BlockEntityBloomery { IsBurning: true } ||
             (block.Code?.Path.StartsWith("bloomerychimney-", StringComparison.Ordinal) == true &&
                 blocks.GetBlockEntity(target.DownCopy()) is BlockEntityBloomery { IsBurning: true });
-        blocks.BreakBlock(target, null);
+        RaidTestHistory.BreakBlock(attacker, blocks, target);
         if (litBloomery && blocks.GetBlock(target, BlockLayersAccess.Solid).Id != blockId)
             attacker.Ignite();
     }

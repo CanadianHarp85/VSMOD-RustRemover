@@ -205,7 +205,7 @@ public sealed class AiTaskRadopo(EntityAgent agent, JsonObject taskConfig, JsonO
                     RustRaids.Center(layer.Impact).SquareDistanceTo(entity.Pos.XYZ.AddCopy(0, 1, 0)) > 4 * 4) return false;
                 if (now >= end)
                 {
-                    foreach (var cell in layer.Blocks) world.BlockAccessor.BreakBlock(cell.At, null);
+                    foreach (var cell in layer.Blocks) RaidTestHistory.BreakBlock(entity, world.BlockAccessor, cell.At);
                     return false;
                 }
                 if (now >= nextPulse)

@@ -242,14 +242,14 @@ public sealed class AiTaskLogimar(EntityAgent actor, JsonObject taskConfig, Json
                 stone.Add((at, block, replacement));
         }
 
-        foreach (var site in cracked) blocks.BreakBlock(site, null, .2f);
+        foreach (var site in cracked) RaidTestHistory.BreakBlock(entity, blocks, site, .2f);
         int breaks = world.Rand.Next(1, 5);
         foreach (var cell in stone.OrderBy(cell => cell.At.Equals(impact) ? -1 : world.Rand.NextDouble()))
         {
             if (blocks.GetBlock(cell.At, BlockLayersAccess.Solid).Id != cell.Original.Id) continue;
             if (breaks > 0)
             {
-                blocks.BreakBlock(cell.At, null, .2f);
+                RaidTestHistory.BreakBlock(entity, blocks, cell.At, .2f);
                 breaks--;
             }
             else blocks.SetBlock(cell.Replacement.Id, cell.At);
@@ -263,12 +263,12 @@ public sealed class AiTaskLogimar(EntityAgent actor, JsonObject taskConfig, Json
             var tree = axe?.FindTree(world, trunk, out _, out _);
             if (tree is not { Count: > 0 })
             {
-                blocks.BreakBlock(trunk, null, .2f);
+                RaidTestHistory.BreakBlock(entity, blocks, trunk, .2f);
                 continue;
             }
             foreach (var at in tree.Where(at => RustRaids.Loaded(blocks, at) && blocks.GetBlockEntity(at) == null)
                 .OrderBy(at => blocks.GetBlock(at).BlockMaterial == EnumBlockMaterial.Leaves).ThenByDescending(at => at.Y).Take(768))
-                blocks.BreakBlock(at, null, .2f);
+                RaidTestHistory.BreakBlock(entity, blocks, at, .2f);
         }
     }
 

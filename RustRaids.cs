@@ -29,6 +29,7 @@ public sealed class RustRaids : ModSystem
     private Strongholds strongholds = null!;
     private PriestRifts priests = null!;
     private RustOutposts outposts = null!;
+    private RaidTestHistory testHistory = null!;
     private readonly Dictionary<(string Uid, RaidFaction Faction), double> lastFactionRaid = new();
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
@@ -48,6 +49,7 @@ public sealed class RustRaids : ModSystem
         strongholds = api.ModLoader.GetModSystem<Strongholds>();
         priests = api.ModLoader.GetModSystem<PriestRifts>();
         outposts = api.ModLoader.GetModSystem<RustOutposts>();
+        testHistory = api.ModLoader.GetModSystem<RaidTestHistory>();
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += () =>
             api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(lastRaid));
@@ -368,7 +370,8 @@ public sealed class RustRaids : ModSystem
     {
         if (entity is not EntityAgent { Alive: true } agent ||
             agent.Attributes.GetTreeAttribute(RaidKey) is not { } order) return;
-        if (order.GetLong("until") <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
+        if (order.GetLong("until") <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() ||
+            order.GetBool(TestRaidKey) && testHistory.WasCleared(order.GetString("wave")))
         {
             api.Event.EnqueueMainThreadTask(() => { if (agent.Alive) agent.Die(EnumDespawnReason.Expire); }, "rustremover-expire-raid");
             return;
