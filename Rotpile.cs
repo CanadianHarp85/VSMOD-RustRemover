@@ -60,9 +60,24 @@ public sealed class BlockEntityRotpile : BlockEntity
             return;
         }
         SetCompost(0, 0);
+        ConvertFirewood(world);
         if (now < nextSpreadCheck) return;
         nextSpreadCheck = now + 1;
         SpreadMushroom(world, now);
+    }
+
+    private void ConvertFirewood(IWorldAccessor world)
+    {
+        var blocks = world.BlockAccessor;
+        foreach (var face in BlockFacing.HORIZONTALS)
+        {
+            var adjacent = Pos.AddCopy(face);
+            if (!RustRaids.Loaded(blocks, adjacent) || !BlockFirepit.IsFirewoodPile(world, adjacent)) return;
+        }
+
+        if (world.GetBlock(BlockRotwood.CodeLocation) is not { Id: > 0 } rotwood) return;
+        foreach (var face in BlockFacing.HORIZONTALS)
+            blocks.SetBlock(rotwood.Id, Pos.AddCopy(face));
     }
 
     private bool TryReadPit(IBlockAccessor blocks, out List<BlockPos> members, out BlockPos? cap, out bool sealedPit)

@@ -168,3 +168,5 @@ Juxtiel has 12,000 HP. His Sanzu Rift releases one wild animal or, 10% of the ti
 Craft one Rotpile by putting two rot in each slot of a 3×3 crafting grid. Bury a connected batch with solid blocks closing its exposed faces, except for a full water source directly above one pile. Leave it sealed and watered for 18 game hours. Opening a side or removing the water restarts the timer. The pit shrinks to 25–50% of its original size, with integer rounding for very small batches. Each resulting soil block has a 5% chance of being Terra Preta. Otherwise it becomes High Fertility Soil.
 
 Nearby mushrooms spread to exposed Rotpiles within one game day when they have room to grow. New Mycodom terrain and Fungal outposts include Rotpiles.
+
+Place firewood piles next to all four horizontal sides of a Rotpile. Each pile becomes a full block of blackened Rotwood and the center Rotpile stays in place. Breaking a Rotwood block drops one grub (75%), termite (20%), or earthworm (5%).

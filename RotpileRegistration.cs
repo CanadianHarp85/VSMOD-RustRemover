@@ -15,8 +15,11 @@ public sealed class RotpileRegistration : ModSystem
     private static ICoreServerAPI? server;
     private Harmony? harmony;
 
-    public override void Start(ICoreAPI api) =>
+    public override void Start(ICoreAPI api)
+    {
         api.RegisterBlockEntityClass(BlockEntityRotpile.ClassCode, typeof(BlockEntityRotpile));
+        api.RegisterBlockClass("RustRemoverRotwood", typeof(BlockRotwood));
+    }
 
     public override void StartServerSide(ICoreServerAPI api)
     {
