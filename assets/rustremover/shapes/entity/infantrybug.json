@@ -1,0 +1,963 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "shell": "game:block/wood/bark/redwood",
+    "chitin": "game:block/wood/bark/oak",
+    "dark": "game:block/cloth/wool/gray3",
+    "eye": "game:block/cloth/wool/red3"
+  },
+  "elements": [
+    {
+      "name": "Carapace",
+      "from": [2, 2, -6],
+      "to": [14, 7, 18],
+      "rotationOrigin": [8, 3, 8],
+      "faces": {
+        "north": {
+          "texture": "#shell",
+          "uv": [0, 0, 12, 5]
+        },
+        "east": {
+          "texture": "#shell",
+          "uv": [0, 0, 16, 5]
+        },
+        "south": {
+          "texture": "#shell",
+          "uv": [0, 0, 12, 5]
+        },
+        "west": {
+          "texture": "#shell",
+          "uv": [0, 0, 16, 5]
+        },
+        "up": {
+          "texture": "#shell",
+          "uv": [0, 0, 12, 16]
+        },
+        "down": {
+          "texture": "#shell",
+          "uv": [0, 0, 12, 16]
+        }
+      },
+      "children": [
+        {
+          "name": "Left wing case",
+          "from": [0, 2, 0],
+          "to": [5, 6, 20],
+          "faces": {
+            "north": {
+              "texture": "#shell",
+              "uv": [0, 0, 5, 4]
+            },
+            "east": {
+              "texture": "#shell",
+              "uv": [0, 0, 16, 4]
+            },
+            "south": {
+              "texture": "#shell",
+              "uv": [0, 0, 5, 4]
+            },
+            "west": {
+              "texture": "#shell",
+              "uv": [0, 0, 16, 4]
+            },
+            "up": {
+              "texture": "#shell",
+              "uv": [0, 0, 5, 16]
+            },
+            "down": {
+              "texture": "#shell",
+              "uv": [0, 0, 5, 16]
+            }
+          }
+        },
+        {
+          "name": "Right wing case",
+          "from": [7, 2, 0],
+          "to": [12, 6, 20],
+          "faces": {
+            "north": {
+              "texture": "#shell",
+              "uv": [0, 0, 5, 4]
+            },
+            "east": {
+              "texture": "#shell",
+              "uv": [0, 0, 16, 4]
+            },
+            "south": {
+              "texture": "#shell",
+              "uv": [0, 0, 5, 4]
+            },
+            "west": {
+              "texture": "#shell",
+              "uv": [0, 0, 16, 4]
+            },
+            "up": {
+              "texture": "#shell",
+              "uv": [0, 0, 5, 16]
+            },
+            "down": {
+              "texture": "#shell",
+              "uv": [0, 0, 5, 16]
+            }
+          }
+        },
+        {
+          "name": "Wing seam",
+          "from": [5, 3, 0],
+          "to": [7, 5, 20],
+          "faces": {
+            "north": {
+              "texture": "#dark",
+              "uv": [0, 0, 2, 2]
+            },
+            "east": {
+              "texture": "#dark",
+              "uv": [0, 0, 16, 2]
+            },
+            "south": {
+              "texture": "#dark",
+              "uv": [0, 0, 2, 2]
+            },
+            "west": {
+              "texture": "#dark",
+              "uv": [0, 0, 16, 2]
+            },
+            "up": {
+              "texture": "#dark",
+              "uv": [0, 0, 2, 16]
+            },
+            "down": {
+              "texture": "#dark",
+              "uv": [0, 0, 2, 16]
+            }
+          }
+        },
+        {
+          "name": "Shell strake 0",
+          "from": [1, 4, 2],
+          "to": [11, 5, 3],
+          "faces": {
+            "north": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "east": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "south": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "west": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "up": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "down": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            }
+          }
+        },
+        {
+          "name": "Shell strake 1",
+          "from": [1, 4, 6],
+          "to": [11, 5, 7],
+          "faces": {
+            "north": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "east": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "south": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "west": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "up": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "down": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            }
+          }
+        },
+        {
+          "name": "Shell strake 2",
+          "from": [1, 4, 10],
+          "to": [11, 5, 11],
+          "faces": {
+            "north": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "east": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "south": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "west": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "up": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "down": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            }
+          }
+        },
+        {
+          "name": "Shell strake 3",
+          "from": [1, 4, 14],
+          "to": [11, 5, 15],
+          "faces": {
+            "north": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "east": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "south": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "west": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "up": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "down": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            }
+          }
+        },
+        {
+          "name": "Shell strake 4",
+          "from": [1, 4, 18],
+          "to": [11, 5, 19],
+          "faces": {
+            "north": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "east": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "south": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "west": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "up": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            },
+            "down": {
+              "texture": "#chitin",
+              "uv": [0, 0, 10, 1]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Head",
+      "from": [4, 1, 17],
+      "to": [12, 6, 22],
+      "rotationOrigin": [8, 3, 18],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [0, 0, 8, 5]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [0, 0, 5, 5]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [0, 0, 8, 5]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [0, 0, 5, 5]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [0, 0, 8, 5]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [0, 0, 8, 5]
+        }
+      },
+      "children": [
+        {
+          "name": "Left antenna",
+          "from": [-1, 3, 3],
+          "to": [0, 4, 7],
+          "faces": {
+            "north": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "east": {
+              "texture": "#chitin",
+              "uv": [0, 0, 4, 1]
+            },
+            "south": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "west": {
+              "texture": "#chitin",
+              "uv": [0, 0, 4, 1]
+            },
+            "up": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 4]
+            },
+            "down": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 4]
+            }
+          }
+        },
+        {
+          "name": "Right antenna",
+          "from": [8, 3, 3],
+          "to": [9, 4, 7],
+          "faces": {
+            "north": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "east": {
+              "texture": "#chitin",
+              "uv": [0, 0, 4, 1]
+            },
+            "south": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 1]
+            },
+            "west": {
+              "texture": "#chitin",
+              "uv": [0, 0, 4, 1]
+            },
+            "up": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 4]
+            },
+            "down": {
+              "texture": "#chitin",
+              "uv": [0, 0, 1, 4]
+            }
+          }
+        },
+        {
+          "name": "Left eye",
+          "from": [0, 3, 3],
+          "to": [2, 4, 4],
+          "faces": {
+            "north": {
+              "texture": "#eye",
+              "uv": [0, 0, 2, 1]
+            },
+            "east": {
+              "texture": "#eye",
+              "uv": [0, 0, 1, 1]
+            },
+            "south": {
+              "texture": "#eye",
+              "uv": [0, 0, 2, 1]
+            },
+            "west": {
+              "texture": "#eye",
+              "uv": [0, 0, 1, 1]
+            },
+            "up": {
+              "texture": "#eye",
+              "uv": [0, 0, 2, 1]
+            },
+            "down": {
+              "texture": "#eye",
+              "uv": [0, 0, 2, 1]
+            }
+          }
+        },
+        {
+          "name": "Right eye",
+          "from": [6, 3, 3],
+          "to": [8, 4, 4],
+          "faces": {
+            "north": {
+              "texture": "#eye",
+              "uv": [0, 0, 2, 1]
+            },
+            "east": {
+              "texture": "#eye",
+              "uv": [0, 0, 1, 1]
+            },
+            "south": {
+              "texture": "#eye",
+              "uv": [0, 0, 2, 1]
+            },
+            "west": {
+              "texture": "#eye",
+              "uv": [0, 0, 1, 1]
+            },
+            "up": {
+              "texture": "#eye",
+              "uv": [0, 0, 2, 1]
+            },
+            "down": {
+              "texture": "#eye",
+              "uv": [0, 0, 2, 1]
+            }
+          }
+        },
+        {
+          "name": "Mandibles",
+          "from": [2, 0, 4],
+          "to": [6, 2, 6],
+          "faces": {
+            "north": {
+              "texture": "#chitin",
+              "uv": [0, 0, 4, 2]
+            },
+            "east": {
+              "texture": "#chitin",
+              "uv": [0, 0, 2, 2]
+            },
+            "south": {
+              "texture": "#chitin",
+              "uv": [0, 0, 4, 2]
+            },
+            "west": {
+              "texture": "#chitin",
+              "uv": [0, 0, 2, 2]
+            },
+            "up": {
+              "texture": "#chitin",
+              "uv": [0, 0, 4, 2]
+            },
+            "down": {
+              "texture": "#chitin",
+              "uv": [0, 0, 4, 2]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rear left",
+      "from": [1, 0, -3],
+      "to": [4, 3, 0],
+      "rotationOrigin": [2, 2, -2],
+      "faces": {
+        "north": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "east": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "south": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "west": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "up": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "down": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        }
+      }
+    },
+    {
+      "name": "Rear right",
+      "from": [12, 0, -3],
+      "to": [15, 3, 0],
+      "rotationOrigin": [13, 2, -2],
+      "faces": {
+        "north": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "east": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "south": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "west": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "up": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "down": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        }
+      }
+    },
+    {
+      "name": "Middle left",
+      "from": [1, 0, 5],
+      "to": [4, 3, 8],
+      "rotationOrigin": [2, 2, 6],
+      "faces": {
+        "north": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "east": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "south": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "west": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "up": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "down": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        }
+      }
+    },
+    {
+      "name": "Middle right",
+      "from": [12, 0, 5],
+      "to": [15, 3, 8],
+      "rotationOrigin": [13, 2, 6],
+      "faces": {
+        "north": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "east": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "south": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "west": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "up": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "down": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        }
+      }
+    },
+    {
+      "name": "Front left",
+      "from": [1, 0, 13],
+      "to": [4, 3, 16],
+      "rotationOrigin": [2, 2, 14],
+      "faces": {
+        "north": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "east": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "south": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "west": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "up": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "down": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        }
+      }
+    },
+    {
+      "name": "Front right",
+      "from": [12, 0, 13],
+      "to": [15, 3, 16],
+      "rotationOrigin": [13, 2, 14],
+      "faces": {
+        "north": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "east": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "south": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "west": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "up": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        },
+        "down": {
+          "texture": "#chitin",
+          "uv": [0, 0, 3, 3]
+        }
+      }
+    }
+  ],
+  "animations": [
+    {
+      "code": "idle",
+      "name": "idle",
+      "quantityframes": 26,
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Carapace": {
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "frame": 13,
+          "elements": {
+            "Carapace": {
+              "offsetY": 0.3
+            }
+          }
+        },
+        {
+          "frame": 25,
+          "elements": {
+            "Carapace": {
+              "offsetY": 0
+            }
+          }
+        }
+      ],
+      "onAnimationEnd": "Repeat",
+      "onActivityStopped": "EaseOut"
+    },
+    {
+      "code": "walk",
+      "name": "walk",
+      "quantityframes": 24,
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Rear left": {
+              "rotationX": -13
+            },
+            "Rear right": {
+              "rotationX": 13
+            },
+            "Middle left": {
+              "rotationX": 13
+            },
+            "Middle right": {
+              "rotationX": -13
+            },
+            "Front left": {
+              "rotationX": -13
+            },
+            "Front right": {
+              "rotationX": 13
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "Rear left": {
+              "rotationX": 13
+            },
+            "Rear right": {
+              "rotationX": -13
+            },
+            "Middle left": {
+              "rotationX": -13
+            },
+            "Middle right": {
+              "rotationX": 13
+            },
+            "Front left": {
+              "rotationX": 13
+            },
+            "Front right": {
+              "rotationX": -13
+            }
+          }
+        },
+        {
+          "frame": 23,
+          "elements": {
+            "Rear left": {
+              "rotationX": -13
+            },
+            "Rear right": {
+              "rotationX": 13
+            },
+            "Middle left": {
+              "rotationX": 13
+            },
+            "Middle right": {
+              "rotationX": -13
+            },
+            "Front left": {
+              "rotationX": -13
+            },
+            "Front right": {
+              "rotationX": 13
+            }
+          }
+        }
+      ],
+      "onAnimationEnd": "Repeat",
+      "onActivityStopped": "EaseOut"
+    },
+    {
+      "code": "die",
+      "name": "die",
+      "quantityframes": 26,
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Head": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Carapace": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Rear left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Rear right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Middle left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Middle right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Front left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Front right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 25,
+          "elements": {
+            "Carapace": {
+              "offsetY": -1,
+              "rotationZ": 18
+            },
+            "Head": {
+              "offsetY": -1,
+              "rotationX": 12
+            }
+          }
+        }
+      ],
+      "onAnimationEnd": "Hold",
+      "onActivityStopped": "EaseOut"
+    },
+    {
+      "code": "bite",
+      "name": "bite",
+      "quantityframes": 14,
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "Head": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Carapace": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Rear left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Rear right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Middle left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Middle right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Front left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Front right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            }
+          }
+        },
+        {
+          "frame": 5,
+          "elements": {
+            "Head": {
+              "offsetZ": 1,
+              "rotationX": -16
+            }
+          }
+        },
+        {
+          "frame": 13,
+          "elements": {
+            "Head": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Carapace": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Rear left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Rear right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Middle left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Middle right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Front left": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            },
+            "Front right": {
+              "offsetY": 0,
+              "rotationX": 0,
+              "rotationZ": 0
+            }
+          }
+        }
+      ],
+      "onAnimationEnd": "Stop",
+      "onActivityStopped": "EaseOut"
+    }
+  ]
+}

@@ -124,6 +124,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
                 }
                 Hut(center, 4, 4, reinforced, light);
                 if (machine) Level(center.AddCopy(0, 0, 6), 1, floor);
+                else if (faction == RaidFaction.Insect) Level(center.AddCopy(0, 0, 7), 2, floor);
             }
         }
         return true;

@@ -218,7 +218,7 @@ public sealed class ThreatSystem : ModSystem
                 "archrursia" or "rustwolf" or "rustmoose" or "drifter-infiltrator" or "drifter-king" => RaidFaction.Rust,
                 "kuleyda-broodguard" or "insect-outpost-keeper" or "broodmother-kuleyda" or "broodmother-kuleyda-6"
                     or "broodmother-kuleyda-7" or "broodmother-kuleyda-8" or "broodmother-kuleyda-10"
-                    or "broodmother-envoy" or "brood-overlord-guard" => RaidFaction.Insect,
+                    or "broodmother-envoy" or "brood-overlord-guard" or "logimar-beetle" or "infantrybug" => RaidFaction.Insect,
                 "archfelkoy" => RaidFaction.Haunted,
                 "archvalkoyev-light" or "archvalkoyev-life" or "archvalkoyev-time" or "archvalkoyev-creation" => RaidFaction.Temporal,
                 _ => null

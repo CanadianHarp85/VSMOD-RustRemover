@@ -1,0 +1,133 @@
+{
+  "code": "logimar-beetle",
+  "class": "RustRemoverLogimar",
+  "tags": [
+    "habitat-land"
+  ],
+  "weight": 420,
+  "canClimb": false,
+  "hitboxSize": {
+    "x": 3,
+    "y": 2
+  },
+  "selectionBoxSize": {
+    "x": 3,
+    "y": 2
+  },
+  "deadHitboxSize": {
+    "x": 3,
+    "y": 1.25
+  },
+  "eyeHeight": 1.15,
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "rustremover:entity/logimar-beetle"
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0.65
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "textures": {
+      "shell": {
+        "base": "game:block/wood/bark/redwood"
+      },
+      "chitin": {
+        "base": "game:block/wood/bark/oak"
+      },
+      "dark": {
+        "base": "game:block/cloth/wool/gray3"
+      },
+      "eye": {
+        "base": "game:block/cloth/wool/red3"
+      }
+    },
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "charge",
+        "animation": "charge",
+        "weight": 9
+      },
+      {
+        "code": "stunned",
+        "animation": "stunned",
+        "weight": 9
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0.65
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "currenthealth": 110,
+        "maxhealth": 110
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 8
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "rustremover-logimar",
+            "priority": 6,
+            "priorityForCancel": 6,
+            "mincooldown": 1200,
+            "maxcooldown": 1800
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "seekingRange": 20,
+            "movespeed": 0.023,
+            "animation": "walk"
+          }
+        ]
+      }
+    ]
+  }
+}

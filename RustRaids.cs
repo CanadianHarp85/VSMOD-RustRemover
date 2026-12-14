@@ -192,7 +192,13 @@ public sealed class RustRaids : ModSystem
     {
         if (sites.Count < 3) return false;
         var group = new List<Entity>();
-        BlockPos? radopoSite = faction == RaidFaction.Machine && tier >= 4 ? FindRadopoSite(sites, anchor, targetUid) : null;
+        var siegeCode = faction switch
+        {
+            RaidFaction.Machine => EntityRadopo.CodeId,
+            RaidFaction.Insect => EntityLogimar.CodeId,
+            _ => null
+        };
+        var siegeSite = siegeCode != null && tier >= 4 ? FindSiegeSite(sites, anchor, targetUid, siegeCode) : null;
         string wave = Guid.NewGuid().ToString("N");
         bool includeMoose = faction == RaidFaction.Rust && sites.Count >= 4 && tier >= 3 && api.World.Rand.Next(8) == 0;
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -200,14 +206,14 @@ public sealed class RustRaids : ModSystem
         for (int i = 0; i < sites.Count; i++)
         {
             int alliedTier = i < 2 ? 4 : i == 2 ? 3 : faction == RaidFaction.Insect && i == sites.Count - 1 ? 1 : 2;
-            var code = i == 0 && radopoSite != null ? EntityRadopo.CodeId :
+            var code = i == 0 && siegeSite != null ? siegeCode! :
                 faction != RaidFaction.Rust ? RustOutposts.CodeFor(faction, alliedTier, i) :
                 i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :
                 i == 1 && tier >= 4 ? TamerCode :
                 i == 2 && includePriest ? PriestRifts.PriestCode :
                 i == 3 && tier >= 3 && (!includeMoose || sites.Count >= 5 || tier >= 5) ? Infiltration.Code :
                 includeMoose && i == sites.Count - 1 ? EntityRustmoose.CodeId : Roster[i % Roster.Length];
-            var entity = CreateUnit(code, i == 0 && radopoSite != null ? radopoSite : sites[i]);
+            var entity = CreateUnit(code, i == 0 && siegeSite != null ? siegeSite : sites[i]);
             if (entity == null) return false;
             entity.Attributes.SetAttribute(RaidKey, new TreeAttribute());
             var order = entity.Attributes.GetTreeAttribute(RaidKey);
@@ -238,12 +244,14 @@ public sealed class RustRaids : ModSystem
         return true;
     }
 
-    private BlockPos? FindRadopoSite(List<BlockPos> sites, BlockPos anchor, string targetUid)
+    private BlockPos? FindSiegeSite(List<BlockPos> sites, BlockPos anchor, string targetUid, AssetLocation code)
     {
         var blocks = api.World.BlockAccessor;
         var seed = sites[0];
         var player = api.World.PlayerByUid(targetUid)?.Entity;
-        for (int radius = 0; radius <= 4; radius++)
+        bool logimar = code == EntityLogimar.CodeId;
+        double separation = logimar ? 3.25 : 2.5;
+        for (int radius = 0; radius <= (logimar ? 6 : 4); radius++)
         for (int x = -radius; x <= radius; x++)
         for (int z = -radius; z <= radius; z++)
         {
@@ -251,11 +259,12 @@ public sealed class RustRaids : ModSystem
             var candidate = seed.AddCopy(x, 0, z);
             if (!Loaded(blocks, candidate)) continue;
             candidate.Y = blocks.GetRainMapHeightAt(candidate) + 1;
-            if (Math.Abs(candidate.Y - seed.Y) > 2 || !EntityRadopo.Fits(blocks, candidate)) continue;
+            if (Math.Abs(candidate.Y - seed.Y) > 2 ||
+                !(logimar ? EntityLogimar.Fits(blocks, candidate) : EntityRadopo.Fits(blocks, candidate))) continue;
             var position = Center(candidate);
             if (position.SquareDistanceTo(Center(anchor)) < 12 * 12 ||
                 player != null && position.SquareDistanceTo(player.Pos.XYZ) < 12 * 12 ||
-                sites.Skip(1).Any(site => position.HorizontalSquareDistanceTo(site.X + .5, site.Z + .5) < 2.5 * 2.5)) continue;
+                sites.Skip(1).Any(site => position.HorizontalSquareDistanceTo(site.X + .5, site.Z + .5) < separation * separation)) continue;
             return candidate;
         }
         return null;
@@ -525,7 +534,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
     public override void StartExecute()
     {
         base.StartExecute();
-        float speed = entity.Code == EntityRadopo.CodeId ? .016f : .031f;
+        float speed = entity.Code == EntityRadopo.CodeId ? .016f : entity.Code == EntityLogimar.CodeId ? .023f : .031f;
         finished = !pathTraverser.NavigateTo_Async(goal, speed, 1.2f, Stop, Stop, Stop);
     }
 
