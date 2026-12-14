@@ -1,0 +1,129 @@
+{
+  "code": "void-monarch",
+  "class": "EntityAgent",
+  "tags": [
+    "habitat-land",
+    "boss"
+  ],
+  "weight": 130,
+  "hitboxSize": {
+    "x": 1.22,
+    "y": 2.48
+  },
+  "deadHitboxSize": {
+    "x": 1.22,
+    "y": 0.868
+  },
+  "eyeHeight": 1.6368,
+  "client": {
+    "renderer": "Shape",
+    "size": 1.42,
+    "shape": {
+      "base": "game:entity/lore/shiver/surface",
+      "overlays": [
+        {
+          "base": "rustremover:entity/void-monarch-regalia"
+        }
+      ]
+    },
+    "textures": {
+      "skin": {
+        "base": "retrotale:entity/void/heist"
+      },
+      "crown": {
+        "base": "game:block/cloth/wool/purple3"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "boss",
+        "bossHpBarRange": 30
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "attack",
+        "animation": "headbutt",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 190,
+        "currenthealth": 190
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 6
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "slot": 1,
+            "damage": 10,
+            "damageTier": 3,
+            "damageType": "BluntAttack",
+            "minDist": 2,
+            "minVerDist": 1.6,
+            "mincooldown": 1200,
+            "maxcooldown": 1750,
+            "damagePlayerAtMs": 550,
+            "attackDurationMs": 1050,
+            "animation": "attack"
+          }
+        ]
+      }
+    ]
+  }
+}

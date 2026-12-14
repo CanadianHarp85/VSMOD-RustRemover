@@ -1,0 +1,126 @@
+{
+  "code": "thieflet-scout",
+  "class": "EntityAgent",
+  "tags": [
+    "habitat-land"
+  ],
+  "weight": 15,
+  "hitboxSize": {
+    "x": 0.46,
+    "y": 0.53
+  },
+  "deadHitboxSize": {
+    "x": 0.46,
+    "y": 0.1855
+  },
+  "eyeHeight": 0.34980000000000006,
+  "client": {
+    "renderer": "Shape",
+    "size": 0.33,
+    "shape": {
+      "base": "game:entity/lore/shiver/surface"
+    },
+    "textures": {
+      "skin": {
+        "base": "game:entity/lore/shiver/surface1"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "triggeredBy": {
+          "onControls": [
+            "Move"
+          ]
+        }
+      },
+      {
+        "code": "attack",
+        "animation": "bite",
+        "weight": 8
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.05
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "health",
+        "maxhealth": 5,
+        "currenthealth": 5
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 6
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "slot": 1,
+            "damage": 1,
+            "damageTier": 1,
+            "damageType": "PiercingAttack",
+            "minDist": 1.1,
+            "minVerDist": 1.2,
+            "mincooldown": 800,
+            "maxcooldown": 1350,
+            "damagePlayerAtMs": 340,
+            "attackDurationMs": 650,
+            "animation": "attack"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.034,
+            "seekingRange": 12,
+            "animation": "run"
+          }
+        ]
+      }
+    ]
+  }
+}

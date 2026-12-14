@@ -15,7 +15,8 @@ public sealed class RustOutposts : ModSystem
     internal const string OrderKey = "rustremover.outpost";
     private static readonly AssetLocation KeeperCode = new("rustremover:outpost-keeper");
     internal static readonly AssetLocation HivequeenCode = new("rustremover:gearbound-hivequeen");
-    internal static readonly RaidFaction[] Factions = [RaidFaction.Rust, RaidFaction.Machine, RaidFaction.Insect, RaidFaction.Fungal, RaidFaction.Haunted, RaidFaction.Temporal];
+    internal static readonly RaidFaction[] Factions = [RaidFaction.Rust, RaidFaction.Machine, RaidFaction.Insect, RaidFaction.Fungal, RaidFaction.Haunted, RaidFaction.Temporal, RaidFaction.Void];
+    private static readonly AssetLocation VoidMonarchCode = new("rustremover:void-monarch");
     private static readonly AssetLocation ArchfelkoyCode = new("rustremover:archfelkoy");
     private static readonly AssetLocation ShroomlordCode = new("retrotale:shroomlord");
     internal static readonly AssetLocation KingCode = new("rustremover:drifter-king");
@@ -27,12 +28,14 @@ public sealed class RustOutposts : ModSystem
     private Dictionary<string, Camp> fungalCamps = new();
     private Dictionary<string, Camp> hauntingCamps = new();
     private Dictionary<string, Camp> temporalCamps = new();
+    private Dictionary<string, Camp> voidCamps = new();
     private Dictionary<string, int> progress = new();
     private Dictionary<string, int> machineProgress = new();
     private Dictionary<string, int> insectProgress = new();
     private Dictionary<string, int> fungalProgress = new();
     private Dictionary<string, int> hauntingProgress = new();
     private Dictionary<string, int> temporalProgress = new();
+    private Dictionary<string, int> voidProgress = new();
     private Dictionary<string, List<Strongholds.Site>> abandoned = new();
     private readonly Dictionary<(string Uid, RaidFaction Faction), long> scoutAfter = new();
     private ICoreServerAPI api = null!;
@@ -135,6 +138,7 @@ public sealed class RustOutposts : ModSystem
         RaidFaction.Fungal => fungalCamps,
         RaidFaction.Haunted => hauntingCamps,
         RaidFaction.Temporal => temporalCamps,
+        RaidFaction.Void => voidCamps,
         _ => camps
     };
 
@@ -153,7 +157,7 @@ public sealed class RustOutposts : ModSystem
             new BlockPos(x * OutpostTerrain.Size, 1, z * OutpostTerrain.Size, 0))) return;
         WhenLoaded(x, z, () =>
         {
-            if (Camps(faction).ContainsKey(uid) || !EligibleDistance(uid, x, z) || IsAbandoned(uid, x, z) || terrain.FindFoundation(x, z) is not { } foundation ||
+            if (Camps(faction).ContainsKey(uid) || !EligibleDistance(uid, x, z) || IsAbandoned(uid, x, z) || terrain.FindFoundation(x, z, faction) is not { } foundation ||
                 threat.GetTier(uid, faction) < 2) return;
             StartCamp(uid, foundation, api.World.Calendar.TotalDays, faction);
         });
@@ -180,6 +184,7 @@ public sealed class RustOutposts : ModSystem
         RaidFaction.Fungal => fungalProgress,
         RaidFaction.Haunted => hauntingProgress,
         RaidFaction.Temporal => temporalProgress,
+        RaidFaction.Void => voidProgress,
         _ => progress
     };
 
@@ -214,6 +219,7 @@ public sealed class RustOutposts : ModSystem
                     RaidFaction.Fungal => new AssetLocation("rustremover:fungal-outpost-keeper"),
                     RaidFaction.Haunted => new AssetLocation("rustremover:haunting-outpost-keeper"),
                     RaidFaction.Temporal => new AssetLocation("rustremover:temporal-outpost-keeper"),
+                    RaidFaction.Void => new AssetLocation("rustremover:void-outpost-keeper"),
                     _ => KeeperCode
                 };
                 camp.KeeperArrived = SpawnRoster(uid, camp, new[]
@@ -339,6 +345,7 @@ public sealed class RustOutposts : ModSystem
             {
                 RaidFaction.Haunted => ArchfelkoyCode,
                 RaidFaction.Temporal => TemporalLeader(tier),
+                RaidFaction.Void => VoidMonarchCode,
                 RaidFaction.Fungal when tier == 5 => ShroomlordCode,
                 _ => new AssetLocation("rustremover", tier == 5 ? leader : $"{leader}-{tier}")
             };
@@ -356,6 +363,7 @@ public sealed class RustOutposts : ModSystem
                     RaidFaction.Fungal => new AssetLocation("rustremover:shroomlord-envoy"),
                     RaidFaction.Haunted => new AssetLocation("rustremover:archfelkoy-envoy"),
                     RaidFaction.Temporal => new AssetLocation("rustremover:archvalkoyev-envoy"),
+                    RaidFaction.Void => new AssetLocation("rustremover:void-monarch-envoy"),
                     _ => new AssetLocation($"rustremover:envoy-{i % 2}")
                 },
                 10 => camp.Faction switch
@@ -365,6 +373,7 @@ public sealed class RustOutposts : ModSystem
                     RaidFaction.Fungal => new AssetLocation("rustremover:fungal-overlord-guard"),
                     RaidFaction.Haunted => new AssetLocation("rustremover:haunting-overlord-guard"),
                     RaidFaction.Temporal => new AssetLocation("rustremover:temporal-overlord-guard"),
+                    RaidFaction.Void => new AssetLocation("rustremover:void-overlord-guard"),
                     _ => new AssetLocation($"rustremover:overlord-{i % 2}")
                 },
                 _ => CodeFor(camp.Faction, 4, i)
@@ -431,6 +440,12 @@ public sealed class RustOutposts : ModSystem
         new("rustremover:tungster-guard"), new("rustremover:resolute-vanguard")
     ];
 
+    private static readonly AssetLocation[] VoidUnits =
+    [
+        new("rustremover:thieflet-scout"), new("rustremover:void-skirmisher"),
+        new("rustremover:void-sentinel"), new("rustremover:void-monarch-guard")
+    ];
+
     private AssetLocation GarrisonCode(RaidFaction faction, int rank, int index, string role)
     {
         var sentry = faction switch
@@ -450,6 +465,7 @@ public sealed class RustOutposts : ModSystem
         RaidFaction.Fungal => FungalUnits[Math.Clamp(tier, 1, 4) - 1],
         RaidFaction.Haunted => HauntingUnits[Math.Clamp(tier, 1, 4) - 1],
         RaidFaction.Temporal => TemporalUnits[Math.Clamp(tier, 1, 4) - 1],
+        RaidFaction.Void => VoidUnits[Math.Clamp(tier, 1, 4) - 1],
         _ when tier >= 4 && i % 3 == 1 => RustRaids.TamerCode,
         _ when tier >= 4 && i % 3 == 2 => PriestRifts.PriestCode,
         _ => Soldiers[i % Soldiers.Length]
@@ -505,7 +521,7 @@ public sealed class RustOutposts : ModSystem
         {
             api.World.SpawnEntity(entity);
             int rank = entity.WatchedAttributes.GetInt(RustRaids.UnitTierKey);
-            if ((entity.Code == ArchfelkoyCode || entity is EntityHighArchvalkoyev) && rank > 5 &&
+            if ((entity.Code == ArchfelkoyCode || entity.Code == VoidMonarchCode || entity is EntityHighArchvalkoyev) && rank > 5 &&
                 entity.GetBehavior<EntityBehaviorHealth>() is { } health)
             {
                 float maximum = health.BaseMaxHealth * (float)Math.Pow(1.25, rank == 10 ? 4 : rank - 5);
@@ -652,6 +668,8 @@ public sealed class RustOutposts : ModSystem
         hauntingProgress = LoadFactionState<int>(".haunting-campaign");
         temporalCamps = LoadFactionState<Camp>(".temporal");
         temporalProgress = LoadFactionState<int>(".temporal-campaign");
+        voidCamps = LoadFactionState<Camp>(".void");
+        voidProgress = LoadFactionState<int>(".void-campaign");
         // Version 0.1.24 saved a defeated Hivequeen without a recovery date or campaign tier.
         foreach (var (uid, camp) in machineCamps)
             if (camp.KingDefeated) machineProgress.TryAdd(uid, -Math.Max(5, camp.Rank));
@@ -673,6 +691,8 @@ public sealed class RustOutposts : ModSystem
 
     private void Save()
     {
+        api.WorldManager.SaveGame.StoreData(SaveKey + ".void", JsonSerializer.SerializeToUtf8Bytes(voidCamps));
+        api.WorldManager.SaveGame.StoreData(SaveKey + ".void-campaign", JsonSerializer.SerializeToUtf8Bytes(voidProgress));
         api.WorldManager.SaveGame.StoreData(SaveKey + ".temporal", JsonSerializer.SerializeToUtf8Bytes(temporalCamps));
         api.WorldManager.SaveGame.StoreData(SaveKey + ".temporal-campaign", JsonSerializer.SerializeToUtf8Bytes(temporalProgress));
         api.WorldManager.SaveGame.StoreData(SaveKey + ".haunting", JsonSerializer.SerializeToUtf8Bytes(hauntingCamps));
@@ -765,7 +785,7 @@ internal sealed class AiTaskOutpostDuty : AiTaskBase
     {
         base.StartExecute();
         bool eliteGuard = entity.Code.Path.StartsWith("overlord-", StringComparison.Ordinal) ||
-            entity.Code.Path is "hivequeen-overlord-guard" or "brood-overlord-guard" or "fungal-overlord-guard" or "haunting-overlord-guard" or "temporal-overlord-guard";
+            entity.Code.Path is "hivequeen-overlord-guard" or "brood-overlord-guard" or "fungal-overlord-guard" or "haunting-overlord-guard" or "temporal-overlord-guard" or "void-overlord-guard";
         float speed = entity.Code == EntityLogimar.CodeId ? .023f : eliteGuard ? .0336f : .032f;
         finished = order.GetString("role") == "escort"
             ? !pathTraverser.NavigateTo_Async(goal, speed, .6f, Stop, Stop, Stop, 1800,

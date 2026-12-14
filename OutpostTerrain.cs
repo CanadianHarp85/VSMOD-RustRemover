@@ -53,18 +53,20 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
         return false;
     }
 
-    internal BlockPos? FindFoundation(int cx, int cz)
+    internal BlockPos? FindFoundation(int cx, int cz, RaidFaction faction)
     {
         if (!IsUntouched(cx, cz)) return null;
         var center = new BlockPos(cx * Size + Size / 2, 0, cz * Size + Size / 2, 0);
         center.Y = Blocks.GetTerrainMapheightAt(center);
         if (center.Y + 8 >= Blocks.MapSizeY || center.Y < 4) return null;
-        for (int x = -12; x <= 12; x++)
-        for (int z = -12; z <= 12; z++)
+        int extent = faction == RaidFaction.Void ? 14 : 12;
+        for (int x = -extent; x <= extent; x++)
+        for (int z = -extent; z <= extent; z++)
         {
             var at = center.AddCopy(x, 0, z);
             at.Y = Blocks.GetTerrainMapheightAt(at);
-            if (Math.Abs(at.Y - center.Y) > 3 || Blocks.GetBlock(at.UpCopy(), BlockLayersAccess.Fluid).Id != 0)
+            if (Math.Abs(at.Y - center.Y) > 3 || Blocks.GetBlock(at.UpCopy(), BlockLayersAccess.Fluid).Id != 0 ||
+                faction == RaidFaction.Void && at.Y < VoidOutpostShafts.MinimumSurface)
                 return null;
         }
         return center;
@@ -85,6 +87,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
             RaidFaction.Insect or RaidFaction.Fungal => "outpost-nest-earth",
             RaidFaction.Haunted => "outpost-duskwood-planks",
             RaidFaction.Temporal => "outpost-temporal-stone",
+            RaidFaction.Void => "outpost-void-shale",
             _ => "outpost-timber"
         }, "rustremover");
         int reinforced = faction switch
@@ -93,6 +96,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
             RaidFaction.Insect or RaidFaction.Fungal => Id("outpost-nest-hardened", "rustremover"),
             RaidFaction.Haunted => Id("outpost-duskwood-timber", "rustremover"),
             RaidFaction.Temporal => Id("outpost-temporal-inlay", "rustremover"),
+            RaidFaction.Void => Id("outpost-void-brick", "rustremover"),
             _ => light
         };
         int floor = rust || haunting ? Id("packeddirt") : light;
@@ -165,6 +169,7 @@ internal sealed class OutpostTerrain(ICoreServerAPI api)
             }
         }
         if (fungal) PlantFungalBeds(center, stage);
+        if (faction == RaidFaction.Void && stage >= 2) VoidOutpostShafts.Excavate(api, center, stage, reinforced);
         return true;
     }
 
