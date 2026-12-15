@@ -37,6 +37,7 @@ public sealed class RaidTestCommands : ModSystem
     {
         public int WavesStarted { get; set; }
         public int BreakSeconds { get; init; } = DefaultBreakSeconds;
+        public int? BreakOverrideSeconds { get; set; }
         public long? RemainingBreakMs { get; set; }
         public bool ManuallyPaused { get; set; }
         [JsonIgnore]
@@ -65,7 +66,7 @@ public sealed class RaidTestCommands : ModSystem
             .WithDescription("Start, inspect, report on, or clear a test raid")
             .RequiresPrivilege(Privilege.controlserver)
             .RequiresPlayer()
-            .WithArgs(api.ChatCommands.Parsers.Word("faction-all-next-pause-resume-status-report-or-clear"),
+            .WithArgs(api.ChatCommands.Parsers.Word("faction-all-break-next-pause-resume-status-report-or-clear"),
                 api.ChatCommands.Parsers.OptionalWord("break-seconds-or-report-selector"))
             .HandleWith(Execute);
     }
@@ -85,14 +86,17 @@ public sealed class RaidTestCommands : ModSystem
                 : TextCommandResult.Error($"Choose a faction ({FactionNames}) or use /rrtestraid report all.");
         }
         bool runAll = argument.Equals("all", StringComparison.OrdinalIgnoreCase);
+        bool setBreak = argument.Equals("break", StringComparison.OrdinalIgnoreCase);
         int breakSeconds = DefaultBreakSeconds;
-        if (!string.IsNullOrEmpty(option))
+        if (setBreak || !string.IsNullOrEmpty(option))
         {
-            if (!runAll)
-                return TextCommandResult.Error("Use the optional faction or all argument with /rrtestraid report, or set the break with /rrtestraid all <seconds>.");
+            if (!runAll && !setBreak)
+                return TextCommandResult.Error("Use the optional faction or all argument with /rrtestraid report. Set break seconds with /rrtestraid all or /rrtestraid break.");
             if (!int.TryParse(option, NumberStyles.None, CultureInfo.InvariantCulture, out breakSeconds))
-                return TextCommandResult.Error("Use /rrtestraid all <seconds> with a whole number between 0 and 2147483647.");
+                return TextCommandResult.Error($"Use /rrtestraid {(setBreak ? "break" : "all")} <seconds> with a whole number between 0 and 2147483647.");
         }
+        if (setBreak)
+            return SetBreakTime(uid, args.Caller.Player.Entity, breakSeconds);
         if (argument.Equals("next", StringComparison.OrdinalIgnoreCase))
             return SkipCountdown(uid, args.Caller.Player.Entity);
         if (argument.Equals("pause", StringComparison.OrdinalIgnoreCase))
@@ -111,7 +115,7 @@ public sealed class RaidTestCommands : ModSystem
                 (cancelled ? " Cancelled the remaining waves." : ""));
         }
         if (!Factions.TryGetValue(argument, out var faction) && !runAll)
-            return TextCommandResult.Error("Use /rrtestraid all [seconds], a faction name, next, pause, resume, status, report, or clear.");
+            return TextCommandResult.Error("Use /rrtestraid all [seconds], break <seconds>, a faction name, next, pause, resume, status, report, or clear.");
         if (args.Caller.Player.Entity is not { Alive: true, Teleporting: false } player || player.Pos.Dimension != 0)
             return TextCommandResult.Error("Run this while alive in the Overworld.");
         if (sequences.ContainsKey(uid) || IsWaveActive(uid))
@@ -142,7 +146,7 @@ public sealed class RaidTestCommands : ModSystem
         if (PendingSequence(uid) is not { RemainingBreakMs: long remaining } sequence) return null;
         return (RustOutposts.Factions[sequence.WavesStarted], sequence.WavesStarted + 1,
             (int)Math.Ceiling(remaining / 1000d), sequence.ManuallyPaused || !ReadyForWave(player, sequence.Anchor),
-            sequence.ManuallyPaused, sequence.BreakSeconds);
+            sequence.ManuallyPaused, sequence.BreakOverrideSeconds ?? sequence.BreakSeconds);
     }
 
     private static bool NearAnchor(Entity player, Strongholds.Site site) =>
@@ -186,6 +190,20 @@ public sealed class RaidTestCommands : ModSystem
         return TextCommandResult.Success(ready ? "Countdown resumed." : "Countdown will resume when you return to the raid area.");
     }
 
+    private TextCommandResult SetBreakTime(string uid, Entity? player, int seconds)
+    {
+        if (PendingSequence(uid) is not { } sequence)
+            return TextCommandResult.Error("There is no next wave queued by /rrtestraid all.");
+        if (IsWaveActive(uid))
+            return TextCommandResult.Error("The break time can only be changed between waves.");
+
+        bool paused = sequence.ManuallyPaused || !ReadyForWave(player, sequence.Anchor);
+        sequence.BreakOverrideSeconds = seconds;
+        sequence.RemainingBreakMs = seconds * 1000L;
+        sequence.BreakTickAt = paused ? null : server.World.ElapsedMilliseconds;
+        return TextCommandResult.Success($"Set the current break to {seconds}s." + (paused ? " The countdown is still paused." : ""));
+    }
+
     private static void UpdateCountdown(Sequence sequence, long now)
     {
         if (sequence.BreakTickAt is long previousTick && sequence.RemainingBreakMs is long remaining)
@@ -198,6 +216,7 @@ public sealed class RaidTestCommands : ModSystem
         faction = RustOutposts.Factions[sequence.WavesStarted];
         if (StartWave(uid, player, sequence.Anchor, faction, sequence.WavesStarted + 1) is { } error) return error;
         sequence.LastWaitMessage = null;
+        sequence.BreakOverrideSeconds = null;
         sequence.RemainingBreakMs = null;
         sequence.ManuallyPaused = false;
         sequence.BreakTickAt = null;
