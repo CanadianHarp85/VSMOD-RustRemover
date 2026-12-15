@@ -98,7 +98,7 @@ The targeted player's raid bar shows the faction, shared objective, and number o
 
 To test a Tier 5 raid immediately, stand in the Overworld with open ground nearby. With server admin privileges, run `/rrtestraid rust`, `machine`, `insect`, `fungal`, `haunting`, `temporal`, or `void` as the faction argument. The command uses a nearby stronghold or your standing position as the test target. It refreshes your PlayerRegion and bypasses outpost progression and raid scheduling. Remove the optional standalone raid test helper to use the built-in command.
 
-Run `/rrtestraid all` to start seven waves in the order listed above. Each waits for the previous one to end. Stay near the original target between waves. The sequence resumes when you return and posts the combined report after the last wave. Use `/rrtestraid clear` to despawn your loaded test raiders and cancel any remaining waves.
+Run `/rrtestraid all` to start seven waves in the order listed above. Each waits for the previous one to end. The raid bar shows the current wave number alongside the faction and raiders left. Stay near the original target between waves. The sequence resumes when you return and posts the combined report after the last wave. Use `/rrtestraid clear` to despawn your loaded test raiders and cancel any remaining waves.
 
 Use `/rrtestraid status` to list your loaded test raiders, their current objectives, and which ones have reached the PlayerRegion. The report distinguishes a rejected approach from a possible stall, which it flags after eight seconds without meaningful movement during a movement task.
 

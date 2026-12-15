@@ -101,7 +101,7 @@ public sealed class RaidTestCommands : ModSystem
         var site = strongholds.GetRaidAnchor(uid, player);
         if (site == null || !NearAnchor(player, site)) site = new Strongholds.Site(player.Pos.AsBlockPos);
         if (runAll) faction = RustOutposts.Factions[0];
-        if (StartWave(uid, player, site, faction) is { } error) return TextCommandResult.Error(error);
+        if (StartWave(uid, player, site, faction, runAll ? 1 : 0) is { } error) return TextCommandResult.Error(error);
         if (!runAll) return TextCommandResult.Success($"{faction} test raid started.");
         sequences.Add(uid, new Sequence(site) { WavesStarted = 1 });
         return TextCommandResult.Success($"Wave 1/{RustOutposts.Factions.Length} started ({faction}). The next wave starts when this one ends.");
@@ -109,17 +109,22 @@ public sealed class RaidTestCommands : ModSystem
 
     private bool IsWaveActive(string uid) => history.IsActive(uid) || raids.TestRaiders(uid).Any();
 
+    internal int SequenceWaveFor(string uid, RaidFaction faction) =>
+        sequences.TryGetValue(uid, out var sequence) && sequence.WavesStarted > 0 &&
+        sequence.WavesStarted <= RustOutposts.Factions.Length && RustOutposts.Factions[sequence.WavesStarted - 1] == faction
+            ? sequence.WavesStarted : 0;
+
     private static bool NearAnchor(Entity player, Strongholds.Site site) =>
         player.Pos.Dimension == site.Dimension &&
         player.Pos.XYZ.SquareDistanceTo(site.X + .5, site.Y, site.Z + .5) <= 24 * 24;
 
-    private string? StartWave(string uid, Entity player, Strongholds.Site site, RaidFaction faction)
+    private string? StartWave(string uid, Entity player, Strongholds.Site site, RaidFaction faction, int sequenceWave)
     {
         var anchor = site.Position();
         var sites = raids.FindGroup(anchor, player.Pos.XYZ, 5);
         if (sites.Count < 5) return "No suitable spawn site. Use an area with flat open ground around the target.";
         regions.RefreshForTest(uid, site);
-        return raids.SpawnTestRaid(sites, anchor, uid, faction) ? null :
+        return raids.SpawnTestRaid(sites, anchor, uid, faction, sequenceWave) ? null :
             "The raid roster could not spawn. Check that the required mods are loaded.";
     }
 
@@ -139,7 +144,7 @@ public sealed class RaidTestCommands : ModSystem
             if (player.Entity is not { Alive: true, Teleporting: false } entity) continue;
             var faction = RustOutposts.Factions[sequence.WavesStarted];
             string? wait = NearAnchor(entity, sequence.Anchor)
-                ? StartWave(uid, entity, sequence.Anchor, faction)
+                ? StartWave(uid, entity, sequence.Anchor, faction, sequence.WavesStarted + 1)
                 : "Return within 24 blocks of the original raid target.";
             if (wait != null)
             {
