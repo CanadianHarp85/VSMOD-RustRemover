@@ -127,6 +127,7 @@ public sealed class RaidWaves : ModSystem
                 if (previous?.HasAttribute("countdown") == true &&
                     previous.GetInt(RustRaids.SequenceWaveKey) == next.Wave &&
                     previous.GetInt("faction") == (int)next.Faction && previous.GetInt("countdown") == next.Seconds &&
+                    previous.GetInt("countdownLength") == next.BreakSeconds &&
                     previous.GetBool("countdownPaused") == next.Paused &&
                     previous.GetBool("countdownManuallyPaused") == next.ManuallyPaused) continue;
                 var countdown = new TreeAttribute();
@@ -134,6 +135,7 @@ public sealed class RaidWaves : ModSystem
                 countdown.SetInt(RustRaids.SequenceWaveKey, next.Wave);
                 countdown.SetInt("sequenceLength", RustOutposts.Factions.Length);
                 countdown.SetInt("countdown", next.Seconds);
+                countdown.SetInt("countdownLength", next.BreakSeconds);
                 countdown.SetBool("countdownPaused", next.Paused);
                 countdown.SetBool("countdownManuallyPaused", next.ManuallyPaused);
                 attributes.SetAttribute(HudKey, countdown);

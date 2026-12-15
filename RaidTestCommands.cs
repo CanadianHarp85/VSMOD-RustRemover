@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Vintagestory.API.Common;
@@ -11,7 +12,7 @@ public sealed class RaidTestCommands : ModSystem
 {
     private const string FactionNames = "rust, machine, insect, fungal, haunting, temporal, or void";
     private const string SequenceSaveKey = "rustremover.test-raid-sequences";
-    internal const int BreakSeconds = 15;
+    internal const int DefaultBreakSeconds = 15;
     private static readonly Dictionary<string, RaidFaction> Factions = new(StringComparer.OrdinalIgnoreCase)
     {
         ["rust"] = RaidFaction.Rust,
@@ -35,6 +36,7 @@ public sealed class RaidTestCommands : ModSystem
     private sealed record Sequence(Strongholds.Site Anchor)
     {
         public int WavesStarted { get; set; }
+        public int BreakSeconds { get; init; } = DefaultBreakSeconds;
         public long? RemainingBreakMs { get; set; }
         public bool ManuallyPaused { get; set; }
         [JsonIgnore]
@@ -64,26 +66,33 @@ public sealed class RaidTestCommands : ModSystem
             .RequiresPrivilege(Privilege.controlserver)
             .RequiresPlayer()
             .WithArgs(api.ChatCommands.Parsers.Word("faction-all-next-pause-resume-status-report-or-clear"),
-                api.ChatCommands.Parsers.OptionalWord("report-faction-or-all"))
+                api.ChatCommands.Parsers.OptionalWord("break-seconds-or-report-selector"))
             .HandleWith(Execute);
     }
 
     private TextCommandResult Execute(TextCommandCallingArgs args)
     {
         string argument = (string)args[0];
-        string? reportFaction = args.ArgCount > 1 ? args[1] as string : null;
+        string? option = args.ArgCount > 1 ? args[1] as string : null;
         string uid = args.Caller.Player.PlayerUID;
         if (argument.Equals("report", StringComparison.OrdinalIgnoreCase))
         {
-            if (string.IsNullOrEmpty(reportFaction)) return TextCommandResult.Success(history.Report(uid));
-            if (reportFaction.Equals("all", StringComparison.OrdinalIgnoreCase))
+            if (string.IsNullOrEmpty(option)) return TextCommandResult.Success(history.Report(uid));
+            if (option.Equals("all", StringComparison.OrdinalIgnoreCase))
                 return TextCommandResult.Success(history.ReportAll(uid));
-            return Factions.TryGetValue(reportFaction, out var requested)
+            return Factions.TryGetValue(option, out var requested)
                 ? TextCommandResult.Success(history.Report(uid, requested))
                 : TextCommandResult.Error($"Choose a faction ({FactionNames}) or use /rrtestraid report all.");
         }
-        if (!string.IsNullOrEmpty(reportFaction))
-            return TextCommandResult.Error("Use the optional faction or all argument with /rrtestraid report.");
+        bool runAll = argument.Equals("all", StringComparison.OrdinalIgnoreCase);
+        int breakSeconds = DefaultBreakSeconds;
+        if (!string.IsNullOrEmpty(option))
+        {
+            if (!runAll)
+                return TextCommandResult.Error("Use the optional faction or all argument with /rrtestraid report, or set the break with /rrtestraid all <seconds>.");
+            if (!int.TryParse(option, NumberStyles.None, CultureInfo.InvariantCulture, out breakSeconds))
+                return TextCommandResult.Error("Use /rrtestraid all <seconds> with a whole number between 0 and 2147483647.");
+        }
         if (argument.Equals("next", StringComparison.OrdinalIgnoreCase))
             return SkipCountdown(uid, args.Caller.Player.Entity);
         if (argument.Equals("pause", StringComparison.OrdinalIgnoreCase))
@@ -101,9 +110,8 @@ public sealed class RaidTestCommands : ModSystem
             return TextCommandResult.Success($"Cleared {members.Length} loaded test raiders." +
                 (cancelled ? " Cancelled the remaining waves." : ""));
         }
-        bool runAll = argument.Equals("all", StringComparison.OrdinalIgnoreCase);
         if (!Factions.TryGetValue(argument, out var faction) && !runAll)
-            return TextCommandResult.Error("Use /rrtestraid all, a faction name, next, pause, resume, status, report, or clear.");
+            return TextCommandResult.Error("Use /rrtestraid all [seconds], a faction name, next, pause, resume, status, report, or clear.");
         if (args.Caller.Player.Entity is not { Alive: true, Teleporting: false } player || player.Pos.Dimension != 0)
             return TextCommandResult.Error("Run this while alive in the Overworld.");
         if (sequences.ContainsKey(uid) || IsWaveActive(uid))
@@ -114,8 +122,8 @@ public sealed class RaidTestCommands : ModSystem
         if (runAll) faction = RustOutposts.Factions[0];
         if (StartWave(uid, player, site, faction, runAll ? 1 : 0) is { } error) return TextCommandResult.Error(error);
         if (!runAll) return TextCommandResult.Success($"{faction} test raid started.");
-        sequences.Add(uid, new Sequence(site) { WavesStarted = 1 });
-        return TextCommandResult.Success($"Wave 1/{RustOutposts.Factions.Length} started ({faction}). There is a {BreakSeconds}-second break between waves.");
+        sequences.Add(uid, new Sequence(site) { WavesStarted = 1, BreakSeconds = breakSeconds });
+        return TextCommandResult.Success($"Wave 1/{RustOutposts.Factions.Length} started ({faction}). There is a {breakSeconds}-second break between waves.");
     }
 
     private bool IsWaveActive(string uid) => history.IsActive(uid) || raids.TestRaiders(uid).Any();
@@ -129,12 +137,12 @@ public sealed class RaidTestCommands : ModSystem
         sequences.TryGetValue(uid, out var sequence) && sequence.WavesStarted > 0 &&
         sequence.WavesStarted < RustOutposts.Factions.Length ? sequence : null;
 
-    internal (RaidFaction Faction, int Wave, int Seconds, bool Paused, bool ManuallyPaused)? UpcomingWave(string uid, Entity player)
+    internal (RaidFaction Faction, int Wave, int Seconds, bool Paused, bool ManuallyPaused, int BreakSeconds)? UpcomingWave(string uid, Entity player)
     {
         if (PendingSequence(uid) is not { RemainingBreakMs: long remaining } sequence) return null;
         return (RustOutposts.Factions[sequence.WavesStarted], sequence.WavesStarted + 1,
             (int)Math.Ceiling(remaining / 1000d), sequence.ManuallyPaused || !ReadyForWave(player, sequence.Anchor),
-            sequence.ManuallyPaused);
+            sequence.ManuallyPaused, sequence.BreakSeconds);
     }
 
     private static bool NearAnchor(Entity player, Strongholds.Site site) =>
@@ -169,7 +177,7 @@ public sealed class RaidTestCommands : ModSystem
 
         bool ready = ReadyForWave(player, sequence.Anchor);
         long now = server.World.ElapsedMilliseconds;
-        sequence.RemainingBreakMs ??= BreakSeconds * 1000;
+        sequence.RemainingBreakMs ??= sequence.BreakSeconds * 1000L;
         if (paused && ready) UpdateCountdown(sequence, now);
         sequence.ManuallyPaused = paused;
         sequence.BreakTickAt = !paused && ready ? now : null;
@@ -226,7 +234,7 @@ public sealed class RaidTestCommands : ModSystem
                 Notify(player, history.ReportAll(uid));
                 continue;
             }
-            sequence.RemainingBreakMs ??= BreakSeconds * 1000;
+            sequence.RemainingBreakMs ??= sequence.BreakSeconds * 1000L;
             if (sequence.ManuallyPaused) continue;
             if (!ReadyForWave(player.Entity, sequence.Anchor))
             {
