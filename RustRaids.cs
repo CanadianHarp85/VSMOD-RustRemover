@@ -13,6 +13,7 @@ public sealed class RustRaids : ModSystem
     private const string SaveKey = "rustremover.raid-cooldowns";
     internal const string RaidKey = "rustremover.raid";
     internal const string UnitTierKey = "rustremover.unitTier";
+    internal const string SequenceWaveKey = "sequenceWave";
     private const string TestRaidKey = "rustremoverraidtest";
     internal static readonly AssetLocation TamerCode = new("rustremover:shivering-tamer");
     private static readonly AssetLocation WolfCode = new("rustremover:rustwolf");
@@ -207,8 +208,9 @@ public sealed class RustRaids : ModSystem
     internal bool SpawnGroup(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid, RaidFaction faction = RaidFaction.Rust) =>
         SpawnRaid(sites, anchor, until, tier, targetUid, faction, testRaid: false);
 
-    internal bool SpawnTestRaid(List<BlockPos> sites, BlockPos anchor, string targetUid, RaidFaction faction) =>
-        SpawnRaid(sites, anchor, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + 600_000, 5, targetUid, faction, testRaid: true);
+    internal bool SpawnTestRaid(List<BlockPos> sites, BlockPos anchor, string targetUid, RaidFaction faction, int sequenceWave) =>
+        SpawnRaid(sites, anchor, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + 600_000, 5, targetUid, faction,
+            testRaid: true, sequenceWave: sequenceWave);
 
     internal IEnumerable<Entity> TestRaiders(string uid) =>
         api.World.LoadedEntities.Values.Where(entity => entity.Alive && TestRaidOrder(entity)?.GetString("target") == uid);
@@ -217,7 +219,7 @@ public sealed class RustRaids : ModSystem
         entity.Attributes.GetTreeAttribute(RaidKey) is { } order && order.GetBool(TestRaidKey) ? order : null;
 
     private bool SpawnRaid(List<BlockPos> sites, BlockPos anchor, long until, int tier, string targetUid, RaidFaction faction,
-        bool testRaid)
+        bool testRaid, int sequenceWave = 0)
     {
         if (sites.Count < 3) return false;
         var group = new List<Entity>();
@@ -255,7 +257,11 @@ public sealed class RustRaids : ModSystem
             order.SetString("target", targetUid);
             order.SetInt("threatTier", tier);
             order.SetInt("faction", (int)faction);
-            if (testRaid) order.SetBool(TestRaidKey, true);
+            if (testRaid)
+            {
+                order.SetBool(TestRaidKey, true);
+                order.SetInt(SequenceWaveKey, sequenceWave);
+            }
             if (faction != RaidFaction.Rust) entity.WatchedAttributes.SetInt(UnitTierKey, alliedTier);
             else if (i == 0)
             {

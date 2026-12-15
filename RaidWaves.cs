@@ -24,6 +24,7 @@ public sealed class RaidWaves : ModSystem
         public required string PlayerUid { get; init; }
         public required Strongholds.Site Anchor { get; init; }
         public RaidFaction Faction { get; init; }
+        public int SequenceWave { get; set; }
         public long Deadline { get; init; }
         public Dictionary<long, MemberState> Members { get; init; } = new();
         public Strongholds.Site? Target { get; set; }
@@ -71,6 +72,13 @@ public sealed class RaidWaves : ModSystem
                 PlayerUid = uid, Faction = RustOutposts.ActorFaction(order), Deadline = order.GetLong("until"),
                 Anchor = new Strongholds.Site(order.GetInt("x"), order.GetInt("y"), order.GetInt("z"), order.GetInt("dimension"))
             };
+        if (wave.SequenceWave == 0 && RustRaids.TestRaidOrder(actor) != null)
+        {
+            int sequenceWave = order.GetInt(RustRaids.SequenceWaveKey, -1);
+            // Older saves only keep the position in the command's sequence state.
+            wave.SequenceWave = sequenceWave >= 0 ? sequenceWave :
+                api.ModLoader.GetModSystem<RaidTestCommands>()?.SequenceWaveFor(uid, wave.Faction) ?? 0;
+        }
         wave.Members.TryAdd(actor.EntityId, MemberState.Fighting);
         if (wave.Members[actor.EntityId] == MemberState.Fighting) wave.Loaded[actor.EntityId] = actor;
     }
@@ -130,12 +138,18 @@ public sealed class RaidWaves : ModSystem
             if (previous != null && previous.GetInt("faction") == (int)wave.Faction &&
                 previous.GetInt("remaining") == remaining && previous.GetInt("defeated") == defeated &&
                 previous.GetInt("total") == wave.Members.Count && previous.GetString("focus") == focus &&
+                previous.GetInt(RustRaids.SequenceWaveKey) == wave.SequenceWave &&
                 previous.GetBool("pursuing") == pursuing) continue;
             var progress = new TreeAttribute();
             progress.SetInt("faction", (int)wave.Faction);
             progress.SetInt("remaining", remaining);
             progress.SetInt("defeated", defeated);
             progress.SetInt("total", wave.Members.Count);
+            if (wave.SequenceWave > 0)
+            {
+                progress.SetInt(RustRaids.SequenceWaveKey, wave.SequenceWave);
+                progress.SetInt("sequenceLength", RustOutposts.Factions.Length);
+            }
             progress.SetString("focus", focus);
             progress.SetBool("pursuing", pursuing);
             attributes.SetAttribute(HudKey, progress);

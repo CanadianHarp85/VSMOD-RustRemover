@@ -28,7 +28,8 @@ public sealed class RaidProgressHud : ModSystem
 
     private sealed class RaidHud(ICoreClientAPI api) : HudElement(api)
     {
-        private sealed record View(RaidFaction Faction, int Remaining, int Defeated, int Total, string Focus, bool Pursuing);
+        private sealed record View(RaidFaction Faction, int Remaining, int Defeated, int Total, string Focus, bool Pursuing,
+            int SequenceWave, int SequenceLength);
         private View? previous;
 
         internal void Update()
@@ -41,11 +42,14 @@ public sealed class RaidProgressHud : ModSystem
                 return;
             }
             var view = new View((RaidFaction)progress.GetInt("faction"), progress.GetInt("remaining"), progress.GetInt("defeated"),
-                progress.GetInt("total"), progress.GetString("focus", ""), progress.GetBool("pursuing"));
+                progress.GetInt("total"), progress.GetString("focus", ""), progress.GetBool("pursuing"),
+                progress.GetInt(RustRaids.SequenceWaveKey), progress.GetInt("sequenceLength"));
             if (view == previous && IsOpened()) return;
             previous = view;
             string faction = Lang.Get($"rustremover:faction-{view.Faction.ToString().ToLowerInvariant()}");
-            string title = Lang.Get("rustremover:raid-hud-title", faction, view.Remaining, view.Total);
+            string title = view.SequenceWave > 0 && view.SequenceWave <= view.SequenceLength
+                ? Lang.Get("rustremover:raid-hud-sequence-title", view.SequenceWave, view.SequenceLength, faction, view.Remaining, view.Total)
+                : Lang.Get("rustremover:raid-hud-title", faction, view.Remaining, view.Total);
             string objective = Objective(view);
             if (SingleComposer == null)
             {

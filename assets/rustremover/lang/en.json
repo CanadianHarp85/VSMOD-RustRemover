@@ -11,6 +11,7 @@
   "entity-bowtorn-soldier": "Bowtorn Soldier",
   "notice-rust-raid": "A Rust raid is approaching your stronghold.",
   "raid-hud-title": "{0} raid · {1}/{2} raiders left",
+  "raid-hud-sequence-title": "Wave {0}/{1} · {2} raid · {3}/{4} raiders left",
   "raid-hud-target": "Raid target: {0}",
   "raid-hud-defender": "Raiders are pursuing you",
   "raid-hud-stronghold": "Raiders are advancing on your stronghold",
