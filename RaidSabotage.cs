@@ -13,6 +13,7 @@ public sealed class RaidSabotage : ModSystem
     private readonly Dictionary<long, Attempt> attempts = new();
     private readonly Dictionary<long, Entity> raiders = new();
     private PlayerRegions regions = null!;
+    private RaidWaves waves = null!;
 
     private sealed record Attempt(BlockPos Target, int BlockId, long Started);
 
@@ -24,6 +25,7 @@ public sealed class RaidSabotage : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         regions = api.ModLoader.GetModSystem<PlayerRegions>();
+        waves = api.ModLoader.GetModSystem<RaidWaves>();
         api.Event.OnEntitySpawn += Track;
         api.Event.OnEntityLoaded += Track;
         api.Event.OnEntityDespawn += (entity, _) =>
@@ -97,6 +99,9 @@ public sealed class RaidSabotage : ModSystem
         var origin = entity.Pos.AsBlockPos;
         var blocks = entity.World.BlockAccessor;
         string uid = order.GetString("target");
+        var focus = waves.PrimaryBlock(order);
+        if (focus != null && CanBreak(entity, order, blocks.GetBlock(focus, BlockLayersAccess.Solid)) &&
+            CanReach(entity.World, entity.Pos.XYZ, focus)) return focus;
         BlockPos? best = null;
         double nearest = Reach * Reach;
         for (int x = -Reach; x <= Reach; x++)
@@ -106,7 +111,11 @@ public sealed class RaidSabotage : ModSystem
             var pos = origin.AddCopy(x, y, z);
             if (!regions.IsRaidTarget(uid, anchor, pos) || !RustRaids.Loaded(blocks, pos)) continue;
             double distance = entity.Pos.XYZ.SquareDistanceTo(pos.X + .5, pos.InternalY + .5, pos.Z + .5);
-            if (distance > nearest || !CanBreak(entity, order, blocks.GetBlock(pos, BlockLayersAccess.Solid)) ||
+            if (distance > nearest) continue;
+            var block = blocks.GetBlock(pos, BlockLayersAccess.Solid);
+            if (focus != null && entity.WatchedAttributes.GetInt(RustRaids.UnitTierKey) > 0 &&
+                Strongholds.PointOfInterest(block) is not (null or "door")) continue;
+            if (!CanBreak(entity, order, block) ||
                 !CanReach(entity.World, entity.Pos.XYZ, pos))
                 continue;
             best = pos;

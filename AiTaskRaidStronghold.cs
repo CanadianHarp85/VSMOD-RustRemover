@@ -16,6 +16,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
     private readonly ITreeAttribute order;
     private readonly string uid;
     private readonly PlayerRegions regions;
+    private readonly RaidWaves waves;
     private readonly Dictionary<BlockPos, long> failedApproaches = new();
     private Objective? objective;
     private bool arrived;
@@ -26,10 +27,11 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
     private long rejectedAt;
     private BlockPos? rejectedApproach;
 
-    private sealed record Objective(BlockPos Feet, BlockPos? Target = null, int BlockId = 0, Entity? Livestock = null);
+    private sealed record Objective(BlockPos Feet, BlockPos? Target = null, int BlockId = 0,
+        Entity? Livestock = null, EntityPlayer? Defender = null, BlockPos? SharedBlock = null);
 
     internal RaidIntent Intent => new(arrived ? "at objective" : "approaching", !arrived && !failed,
-        Block: objective?.Target, Target: objective?.Livestock, Waypoint: objective?.Feet);
+        Block: objective?.Target, Target: objective?.Defender ?? objective?.Livestock, Waypoint: objective?.Feet);
 
     internal BlockPos? RecentPathFailure =>
         world.ElapsedMilliseconds - rejectedAt < 10_000 ? rejectedApproach : null;
@@ -43,6 +45,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
         this.order = order;
         uid = order.GetString("target");
         regions = agent.World.Api.ModLoader.GetModSystem<PlayerRegions>();
+        waves = agent.World.Api.ModLoader.GetModSystem<RaidWaves>();
         Id = TaskCode;
         // Keep the route ahead of ordinary pursuit while leaving combat and siege tasks above it.
         Priority = 1.75f;
@@ -72,59 +75,69 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
         var blocks = world.BlockAccessor;
         var origin = entity.Pos.XYZ;
         bool tamer = entity.Code == RustRaids.TamerCode;
-        bool fixtureUnit = tamer || entity.Code == PriestRifts.PriestCode;
+        if (tamer || entity.Code == PriestRifts.PriestCode) return FindEntrance(blocks, tamer);
         bool siege = entity.Code == EntityRadopo.CodeId || entity.Code == EntityLogimar.CodeId;
-        bool saboteur = RaidSabotage.CanSabotage(entity);
-        Objective? best = null;
-        double shortest = double.PositiveInfinity;
-        if (!fixtureUnit && (saboteur || siege))
+        var target = waves.PrimaryBlock(order);
+        var defender = target == null ? waves.Defender(uid, anchor) : null;
+        var destination = target ?? defender?.Pos.AsBlockPos ?? anchor;
+        if (!siege && waves.RallyAlly(entity, destination) is { } ally &&
+            FindStance(blocks, ally.Pos.AsBlockPos, 1, 2) is { } regroup)
+            return new Objective(regroup, SharedBlock: target);
+
+        if (target != null)
         {
-            for (int x = -SearchRadius; x <= SearchRadius; x++)
-            for (int z = -SearchRadius; z <= SearchRadius; z++)
+            var block = blocks.GetBlock(target, BlockLayersAccess.Solid);
+            bool canStrike = RaidSabotage.CanSabotage(entity) && RaidSabotage.CanBreak(entity, order, block);
+            if (canStrike && RaidSabotage.CanReach(world, origin, target))
+                return new Objective(entity.Pos.AsBlockPos, target, block.Id);
+            var feet = canStrike ? FindStance(blocks, target, 1, 2, target) : FindStance(blocks, target, 2, 4);
+            if (feet != null)
             {
-                var column = anchor.AddCopy(x, 0, z);
-                if (!regions.IsRaidTarget(uid, anchor, column) || !RustRaids.Loaded(blocks, column)) continue;
-                for (int y = -4; y <= 4; y++)
-                {
-                    var target = column.UpCopy(y);
-                    if (!regions.IsRaidTarget(uid, anchor, target) || !RustRaids.Loaded(blocks, target)) continue;
-                    var block = blocks.GetBlock(target, BlockLayersAccess.Solid);
-                    if (block.Id == 0 || Strongholds.PointOfInterest(block) == null ||
-                        (saboteur && !RaidSabotage.CanBreak(entity, order, block))) continue;
-
-                    if (saboteur && RaidSabotage.CanReach(world, origin, target))
-                        return new Objective(entity.Pos.AsBlockPos, target, block.Id);
-
-                    foreach (var face in BlockFacing.HORIZONTALS)
-                    for (int offset = siege ? 2 : 1; offset <= (siege ? 4 : 2); offset++)
-                    for (int dy = -2; dy <= 1; dy++)
-                    {
-                        var feet = target.AddCopy(face.Normali.X * offset, dy, face.Normali.Z * offset);
-                        var position = RustRaids.Center(feet);
-                        double distance = origin.SquareDistanceTo(position);
-                        if (distance >= shortest || !Available(blocks, feet) ||
-                            (saboteur && !RaidSabotage.CanReach(world, position, target))) continue;
-                        shortest = distance;
-                        best = new Objective(feet, target, block.Id);
-                    }
-                }
+                if (canStrike) return new Objective(feet, target, block.Id);
+                return origin.SquareDistanceTo(RustRaids.Center(feet)) > 1 ? new Objective(feet, SharedBlock: target) : null;
             }
-
-            if (saboteur)
-            {
-                foreach (var animal in world.GetEntitiesAround(RustRaids.Center(anchor), SearchRadius, 6,
-                    candidate => Strongholds.IsLivestock(candidate) && regions.IsRaidTarget(uid, anchor, candidate.Pos.AsBlockPos)))
-                {
-                    var feet = animal.Pos.AsBlockPos;
-                    double distance = origin.SquareDistanceTo(animal.Pos.XYZ);
-                    if (distance >= shortest || (!CanBite(animal) && !Available(blocks, feet))) continue;
-                    shortest = distance;
-                    best = new Objective(feet, Livestock: animal);
-                }
-            }
+            if (canStrike) waves.RejectApproach(entity, target);
+            return FindEntrance(blocks, false);
         }
+        if (defender != null)
+        {
+            if (origin.SquareDistanceTo(defender.Pos.XYZ) <= 2.25) return null;
+            var feet = FindStance(blocks, defender.Pos.AsBlockPos, 1, 3);
+            if (feet != null && origin.SquareDistanceTo(RustRaids.Center(feet)) > .42)
+                return new Objective(feet, Defender: defender);
+            return FindEntrance(blocks, false);
+        }
+        if (RaidSabotage.CanSabotage(entity))
+        {
+            var animal = world.GetEntitiesAround(RustRaids.Center(anchor), SearchRadius, 6,
+                    candidate => Strongholds.IsLivestock(candidate) && regions.IsRaidTarget(uid, anchor, candidate.Pos.AsBlockPos))
+                .Where(candidate => CanBite(candidate) || Available(blocks, candidate.Pos.AsBlockPos))
+                .MinBy(candidate => origin.SquareDistanceTo(candidate.Pos.XYZ));
+            if (animal != null) return new Objective(animal.Pos.AsBlockPos, Livestock: animal);
+        }
+        return FindEntrance(blocks, false);
+    }
 
-        return best ?? FindEntrance(blocks, tamer);
+    private BlockPos? FindStance(IBlockAccessor blocks, BlockPos center, int minimum, int maximum, BlockPos? strike = null)
+    {
+        var origin = entity.Pos.XYZ;
+        var preferred = BlockFacing.HORIZONTALS[(int)(unchecked((ulong)entity.EntityId) % 4)];
+        BlockPos? best = null;
+        double shortest = double.PositiveInfinity;
+        foreach (var face in BlockFacing.HORIZONTALS)
+        for (int offset = minimum; offset <= maximum; offset++)
+        for (int dy = -2; dy <= 1; dy++)
+        {
+            var feet = center.AddCopy(face.Normali.X * offset, dy, face.Normali.Z * offset);
+            var position = RustRaids.Center(feet);
+            // Favor separate approach lanes without forcing a long detour to reach one.
+            double distance = origin.SquareDistanceTo(position) + (face == preferred ? 0 : 6);
+            if (distance >= shortest || !Available(blocks, feet) ||
+                (strike != null && !RaidSabotage.CanReach(world, position, strike))) continue;
+            shortest = distance;
+            best = feet;
+        }
+        return best;
     }
 
     private bool Available(IBlockAccessor blocks, BlockPos feet)
@@ -205,6 +218,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
             rejectedApproach = objective.Feet;
             failedApproaches[objective.Feet] = rejectedAt + 30_000;
             RaidTestHistory.PathProblemAt(entity, "Path failed", objective.Feet);
+            if (objective.Target != null) waves.RejectApproach(entity, objective.Target);
         }
         failed = true;
     }
@@ -218,9 +232,15 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
             return false;
         }
         if (!base.ContinueExecute(dt)) return false;
+        if (current.SharedBlock != null && !Equals(waves.PrimaryBlock(order), current.SharedBlock)) return false;
+        if (current.Defender is { } defender)
+            return !arrived && waves.PrimaryBlock(order) == null && waves.Defender(uid, anchor, defender) != null &&
+                entity.Pos.XYZ.SquareDistanceTo(defender.Pos.XYZ) > 2.25 &&
+                RustRaids.Center(current.Feet).SquareDistanceTo(defender.Pos.XYZ) <= 5 * 5;
         if (current.Livestock is { } animal)
         {
-            if (!animal.Alive || !regions.IsRaidTarget(uid, anchor, animal.Pos.AsBlockPos)) return false;
+            if (!animal.Alive || waves.PrimaryBlock(order) != null || waves.Defender(uid, anchor) != null ||
+                !regions.IsRaidTarget(uid, anchor, animal.Pos.AsBlockPos)) return false;
             if (!CanBite(animal)) return !arrived;
             if (!arrived)
             {
@@ -236,7 +256,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
             return false;
         }
         if (current.Target is not { } target) return !arrived;
-        if (!regions.IsRaidTarget(uid, anchor, target) || !RustRaids.Loaded(world.BlockAccessor, target) ||
+        if (!Equals(waves.PrimaryBlock(order), target) || !RustRaids.Loaded(world.BlockAccessor, target) ||
             world.BlockAccessor.GetBlock(target, BlockLayersAccess.Solid).Id != current.BlockId) return false;
         if (!arrived)
         {

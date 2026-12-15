@@ -111,7 +111,9 @@ public sealed class AiTaskRadopo(EntityAgent agent, JsonObject taskConfig, JsonO
     {
         var order = entity.Attributes.GetTreeAttribute(RustRaids.RaidKey);
         var from = entity.Pos.XYZ.AddCopy(0, 1.15, 0);
-        var toward = order != null && order.GetInt("dimension") == entity.Pos.Dimension
+        var focus = world.Api.ModLoader.GetModSystem<RaidWaves>()?.PrimaryBlock(order);
+        var toward = focus != null ? new Vec3d(focus.X + .5, from.Y, focus.Z + .5) :
+            order != null && order.GetInt("dimension") == entity.Pos.Dimension
             ? new Vec3d(order.GetInt("x") + .5, from.Y, order.GetInt("z") + .5)
             : target != null ? TargetChest(target) : null;
         if (toward == null || toward.SquareDistanceTo(from) > 22 * 22) return;
