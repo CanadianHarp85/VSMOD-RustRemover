@@ -36,6 +36,7 @@ public sealed class RaidTestCommands : ModSystem
     {
         public int WavesStarted { get; set; }
         public long? RemainingBreakMs { get; set; }
+        public bool ManuallyPaused { get; set; }
         [JsonIgnore]
         public long? BreakTickAt { get; set; }
         [JsonIgnore]
@@ -62,7 +63,7 @@ public sealed class RaidTestCommands : ModSystem
             .WithDescription("Start, inspect, report on, or clear a test raid")
             .RequiresPrivilege(Privilege.controlserver)
             .RequiresPlayer()
-            .WithArgs(api.ChatCommands.Parsers.Word("faction-all-next-status-report-or-clear"),
+            .WithArgs(api.ChatCommands.Parsers.Word("faction-all-next-pause-resume-status-report-or-clear"),
                 api.ChatCommands.Parsers.OptionalWord("report-faction-or-all"))
             .HandleWith(Execute);
     }
@@ -85,6 +86,10 @@ public sealed class RaidTestCommands : ModSystem
             return TextCommandResult.Error("Use the optional faction or all argument with /rrtestraid report.");
         if (argument.Equals("next", StringComparison.OrdinalIgnoreCase))
             return SkipCountdown(uid, args.Caller.Player.Entity);
+        if (argument.Equals("pause", StringComparison.OrdinalIgnoreCase))
+            return SetCountdownPaused(uid, args.Caller.Player.Entity, true);
+        if (argument.Equals("resume", StringComparison.OrdinalIgnoreCase))
+            return SetCountdownPaused(uid, args.Caller.Player.Entity, false);
         if (argument.Equals("status", StringComparison.OrdinalIgnoreCase))
             return TextCommandResult.Success(status.Report(uid));
         if (argument.Equals("clear", StringComparison.OrdinalIgnoreCase))
@@ -98,7 +103,7 @@ public sealed class RaidTestCommands : ModSystem
         }
         bool runAll = argument.Equals("all", StringComparison.OrdinalIgnoreCase);
         if (!Factions.TryGetValue(argument, out var faction) && !runAll)
-            return TextCommandResult.Error("Use /rrtestraid all, a faction name, next, status, report, or clear.");
+            return TextCommandResult.Error("Use /rrtestraid all, a faction name, next, pause, resume, status, report, or clear.");
         if (args.Caller.Player.Entity is not { Alive: true, Teleporting: false } player || player.Pos.Dimension != 0)
             return TextCommandResult.Error("Run this while alive in the Overworld.");
         if (sequences.ContainsKey(uid) || IsWaveActive(uid))
@@ -120,12 +125,16 @@ public sealed class RaidTestCommands : ModSystem
         sequence.WavesStarted <= RustOutposts.Factions.Length && RustOutposts.Factions[sequence.WavesStarted - 1] == faction
             ? sequence.WavesStarted : 0;
 
-    internal (RaidFaction Faction, int Wave, int Seconds, bool Paused)? UpcomingWave(string uid, Entity player)
+    private Sequence? PendingSequence(string uid) =>
+        sequences.TryGetValue(uid, out var sequence) && sequence.WavesStarted > 0 &&
+        sequence.WavesStarted < RustOutposts.Factions.Length ? sequence : null;
+
+    internal (RaidFaction Faction, int Wave, int Seconds, bool Paused, bool ManuallyPaused)? UpcomingWave(string uid, Entity player)
     {
-        if (!sequences.TryGetValue(uid, out var sequence) || sequence.RemainingBreakMs is not long remaining ||
-            sequence.WavesStarted >= RustOutposts.Factions.Length) return null;
+        if (PendingSequence(uid) is not { RemainingBreakMs: long remaining } sequence) return null;
         return (RustOutposts.Factions[sequence.WavesStarted], sequence.WavesStarted + 1,
-            (int)Math.Ceiling(remaining / 1000d), !ReadyForWave(player, sequence.Anchor));
+            (int)Math.Ceiling(remaining / 1000d), sequence.ManuallyPaused || !ReadyForWave(player, sequence.Anchor),
+            sequence.ManuallyPaused);
     }
 
     private static bool NearAnchor(Entity player, Strongholds.Site site) =>
@@ -137,7 +146,7 @@ public sealed class RaidTestCommands : ModSystem
 
     private TextCommandResult SkipCountdown(string uid, Entity? player)
     {
-        if (!sequences.TryGetValue(uid, out var sequence) || sequence.WavesStarted >= RustOutposts.Factions.Length)
+        if (PendingSequence(uid) is not { } sequence)
             return TextCommandResult.Error("There is no next wave queued by /rrtestraid all.");
         if (IsWaveActive(uid))
             return TextCommandResult.Error("The current wave must end before starting the next one.");
@@ -149,12 +158,40 @@ public sealed class RaidTestCommands : ModSystem
             : TextCommandResult.Error(error);
     }
 
+    private TextCommandResult SetCountdownPaused(string uid, Entity? player, bool paused)
+    {
+        if (PendingSequence(uid) is not { } sequence)
+            return TextCommandResult.Error("There is no next wave queued by /rrtestraid all.");
+        if (IsWaveActive(uid))
+            return TextCommandResult.Error("Pause and resume are available between waves.");
+        if (sequence.ManuallyPaused == paused)
+            return TextCommandResult.Error(paused ? "The countdown is already manually paused." : "The countdown is not manually paused.");
+
+        bool ready = ReadyForWave(player, sequence.Anchor);
+        long now = server.World.ElapsedMilliseconds;
+        sequence.RemainingBreakMs ??= BreakSeconds * 1000;
+        if (paused && ready) UpdateCountdown(sequence, now);
+        sequence.ManuallyPaused = paused;
+        sequence.BreakTickAt = !paused && ready ? now : null;
+        sequence.LastWaitMessage = null;
+        if (paused) return TextCommandResult.Success("Countdown paused. Use /rrtestraid resume when you're ready.");
+        return TextCommandResult.Success(ready ? "Countdown resumed." : "Countdown will resume when you return to the raid area.");
+    }
+
+    private static void UpdateCountdown(Sequence sequence, long now)
+    {
+        if (sequence.BreakTickAt is long previousTick && sequence.RemainingBreakMs is long remaining)
+            sequence.RemainingBreakMs = Math.Max(0, remaining - Math.Max(0, now - previousTick));
+        sequence.BreakTickAt = now;
+    }
+
     private string? StartNextWave(string uid, Entity player, Sequence sequence, out RaidFaction faction)
     {
         faction = RustOutposts.Factions[sequence.WavesStarted];
         if (StartWave(uid, player, sequence.Anchor, faction, sequence.WavesStarted + 1) is { } error) return error;
         sequence.LastWaitMessage = null;
         sequence.RemainingBreakMs = null;
+        sequence.ManuallyPaused = false;
         sequence.BreakTickAt = null;
         sequence.WavesStarted++;
         return null;
@@ -190,6 +227,7 @@ public sealed class RaidTestCommands : ModSystem
                 continue;
             }
             sequence.RemainingBreakMs ??= BreakSeconds * 1000;
+            if (sequence.ManuallyPaused) continue;
             if (!ReadyForWave(player.Entity, sequence.Anchor))
             {
                 sequence.BreakTickAt = null;
@@ -199,10 +237,7 @@ public sealed class RaidTestCommands : ModSystem
                 sequence.LastWaitMessage = returnMessage;
                 continue;
             }
-            long now = server.World.ElapsedMilliseconds;
-            if (sequence.BreakTickAt is long previousTick)
-                sequence.RemainingBreakMs = Math.Max(0, sequence.RemainingBreakMs.Value - Math.Max(0, now - previousTick));
-            sequence.BreakTickAt = now;
+            UpdateCountdown(sequence, server.World.ElapsedMilliseconds);
             if (sequence.RemainingBreakMs > 0)
             {
                 sequence.LastWaitMessage = null;

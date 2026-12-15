@@ -29,7 +29,7 @@ public sealed class RaidProgressHud : ModSystem
     private sealed class RaidHud(ICoreClientAPI api) : HudElement(api)
     {
         private sealed record View(RaidFaction Faction, int Remaining, int Defeated, int Total, string Focus, bool Pursuing,
-            int SequenceWave, int SequenceLength, int? Countdown, bool CountdownPaused);
+            int SequenceWave, int SequenceLength, int? Countdown, bool CountdownPaused, bool CountdownManuallyPaused);
         private View? previous;
 
         internal void Update()
@@ -44,7 +44,8 @@ public sealed class RaidProgressHud : ModSystem
             var view = new View((RaidFaction)progress.GetInt("faction"), progress.GetInt("remaining"), progress.GetInt("defeated"),
                 progress.GetInt("total"), progress.GetString("focus", ""), progress.GetBool("pursuing"),
                 progress.GetInt(RustRaids.SequenceWaveKey), progress.GetInt("sequenceLength"),
-                progress.HasAttribute("countdown") ? progress.GetInt("countdown") : null, progress.GetBool("countdownPaused"));
+                progress.HasAttribute("countdown") ? progress.GetInt("countdown") : null, progress.GetBool("countdownPaused"),
+                progress.GetBool("countdownManuallyPaused"));
             if (view == previous && IsOpened()) return;
             previous = view;
             string faction = Lang.Get($"rustremover:faction-{view.Faction.ToString().ToLowerInvariant()}");
@@ -79,6 +80,7 @@ public sealed class RaidProgressHud : ModSystem
         {
             if (view.Countdown is int seconds)
             {
+                if (view.CountdownManuallyPaused) return Lang.Get("rustremover:raid-hud-countdown-manually-paused", seconds);
                 if (view.CountdownPaused) return Lang.Get("rustremover:raid-hud-countdown-paused", seconds);
                 return seconds > 0 ? Lang.Get("rustremover:raid-hud-countdown", seconds) : Lang.Get("rustremover:raid-hud-waiting");
             }
