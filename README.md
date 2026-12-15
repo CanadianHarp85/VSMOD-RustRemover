@@ -92,6 +92,10 @@ The starting tier acts as a floor for rolling threat scores. The multipliers adj
 
 ## Raids
 
+A raid wave shares one objective in the defending player's stronghold. Raiders spread out around the target and isolated members can regroup with allies who are closer to it. When there is no suitable fixture, the wave can turn on its defending player within the stronghold area. Specialists retain their siege and support roles.
+
+The targeted player's raid bar shows the faction, shared objective, and number of raiders left. It fills as raiders are defeated. Reinforcements join the count, and raiders in unloaded chunks stay on it until the wave ends. The bar displays **Raid cleared** when every raider is defeated and **Raid ended** when surviving raiders expire or are dismissed.
+
 To test a Tier 5 raid immediately, stand in the Overworld with open ground nearby. With server admin privileges, run `/rrtestraid rust`, `machine`, `insect`, `fungal`, `haunting`, `temporal`, or `void` as the faction argument. The command uses a nearby stronghold or your standing position as the test target. It refreshes your PlayerRegion and bypasses outpost progression and raid scheduling. Remove the optional standalone raid test helper to use the built-in command.
 
 Run `/rrtestraid all` to start seven waves in the order listed above. Each waits for the previous one to end. Stay near the original target between waves. The sequence resumes when you return and posts the combined report after the last wave. Use `/rrtestraid clear` to despawn your loaded test raiders and cancel any remaining waves.

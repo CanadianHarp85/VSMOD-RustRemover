@@ -44,7 +44,9 @@ public sealed class AiTaskLogimar(EntityAgent actor, JsonObject taskConfig, Json
             candidate is EntityPlayer { Alive: true, Teleporting: false, Player: IServerPlayer player } &&
             candidate.Pos.Dimension == entity.Pos.Dimension && player.WorldData.CurrentGameMode == EnumGameMode.Survival &&
             (string.IsNullOrEmpty(uid) || player.PlayerUID == uid)) as EntityPlayer;
-        goal = raid != null && raid.GetInt("dimension") == entity.Pos.Dimension
+        var focus = world.Api.ModLoader.GetModSystem<RaidWaves>()?.PrimaryBlock(raid);
+        goal = focus != null ? new Vec3d(focus.X + .5, entity.Pos.InternalY, focus.Z + .5) :
+            raid != null && raid.GetInt("dimension") == entity.Pos.Dimension
             ? new Vec3d(raid.GetInt("x") + .5, entity.Pos.InternalY, raid.GetInt("z") + .5)
             : target?.Pos.XYZ;
         if (goal == null) return false;
