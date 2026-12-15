@@ -11,6 +11,7 @@ public sealed class RaidTestCommands : ModSystem
 {
     private const string FactionNames = "rust, machine, insect, fungal, haunting, temporal, or void";
     private const string SequenceSaveKey = "rustremover.test-raid-sequences";
+    internal const int BreakSeconds = 15;
     private static readonly Dictionary<string, RaidFaction> Factions = new(StringComparer.OrdinalIgnoreCase)
     {
         ["rust"] = RaidFaction.Rust,
@@ -34,6 +35,9 @@ public sealed class RaidTestCommands : ModSystem
     private sealed record Sequence(Strongholds.Site Anchor)
     {
         public int WavesStarted { get; set; }
+        public long? RemainingBreakMs { get; set; }
+        [JsonIgnore]
+        public long? BreakTickAt { get; set; }
         [JsonIgnore]
         public string? LastWaitMessage { get; set; }
     }
@@ -53,7 +57,7 @@ public sealed class RaidTestCommands : ModSystem
         api.Event.SaveGameLoaded += LoadSequences;
         api.Event.GameWorldSave += () =>
             api.WorldManager.SaveGame.StoreData(SequenceSaveKey, JsonSerializer.SerializeToUtf8Bytes(sequences));
-        api.Event.RegisterGameTickListener(_ => AdvanceSequences(), 2000);
+        api.Event.RegisterGameTickListener(_ => AdvanceSequences(), 500);
         api.ChatCommands.Create("rrtestraid")
             .WithDescription("Start, inspect, report on, or clear a test raid")
             .RequiresPrivilege(Privilege.controlserver)
@@ -104,7 +108,7 @@ public sealed class RaidTestCommands : ModSystem
         if (StartWave(uid, player, site, faction, runAll ? 1 : 0) is { } error) return TextCommandResult.Error(error);
         if (!runAll) return TextCommandResult.Success($"{faction} test raid started.");
         sequences.Add(uid, new Sequence(site) { WavesStarted = 1 });
-        return TextCommandResult.Success($"Wave 1/{RustOutposts.Factions.Length} started ({faction}). The next wave starts when this one ends.");
+        return TextCommandResult.Success($"Wave 1/{RustOutposts.Factions.Length} started ({faction}). There is a {BreakSeconds}-second break between waves.");
     }
 
     private bool IsWaveActive(string uid) => history.IsActive(uid) || raids.TestRaiders(uid).Any();
@@ -114,9 +118,20 @@ public sealed class RaidTestCommands : ModSystem
         sequence.WavesStarted <= RustOutposts.Factions.Length && RustOutposts.Factions[sequence.WavesStarted - 1] == faction
             ? sequence.WavesStarted : 0;
 
+    internal (RaidFaction Faction, int Wave, int Seconds, bool Paused)? UpcomingWave(string uid, Entity player)
+    {
+        if (!sequences.TryGetValue(uid, out var sequence) || sequence.RemainingBreakMs is not long remaining ||
+            sequence.WavesStarted >= RustOutposts.Factions.Length) return null;
+        return (RustOutposts.Factions[sequence.WavesStarted], sequence.WavesStarted + 1,
+            (int)Math.Ceiling(remaining / 1000d), !ReadyForWave(player, sequence.Anchor));
+    }
+
     private static bool NearAnchor(Entity player, Strongholds.Site site) =>
         player.Pos.Dimension == site.Dimension &&
         player.Pos.XYZ.SquareDistanceTo(site.X + .5, site.Y, site.Z + .5) <= 24 * 24;
+
+    private static bool ReadyForWave(Entity? player, Strongholds.Site site) =>
+        player is { Alive: true, Teleporting: false } && NearAnchor(player, site);
 
     private string? StartWave(string uid, Entity player, Strongholds.Site site, RaidFaction faction, int sequenceWave)
     {
@@ -132,20 +147,39 @@ public sealed class RaidTestCommands : ModSystem
     {
         foreach (var (uid, sequence) in sequences.ToArray())
         {
-            if (IsWaveActive(uid) ||
-                server.World.PlayerByUid(uid) is not IServerPlayer { ConnectionState: EnumClientState.Playing } player)
+            if (IsWaveActive(uid)) continue;
+            if (server.World.PlayerByUid(uid) is not IServerPlayer { ConnectionState: EnumClientState.Playing } player)
+            {
+                sequence.BreakTickAt = null;
                 continue;
+            }
             if (sequence.WavesStarted >= RustOutposts.Factions.Length)
             {
                 sequences.Remove(uid);
                 Notify(player, history.ReportAll(uid));
                 continue;
             }
-            if (player.Entity is not { Alive: true, Teleporting: false } entity) continue;
+            sequence.RemainingBreakMs ??= BreakSeconds * 1000;
             var faction = RustOutposts.Factions[sequence.WavesStarted];
-            string? wait = NearAnchor(entity, sequence.Anchor)
-                ? StartWave(uid, entity, sequence.Anchor, faction, sequence.WavesStarted + 1)
-                : "Return within 24 blocks of the original raid target.";
+            if (!ReadyForWave(player.Entity, sequence.Anchor))
+            {
+                sequence.BreakTickAt = null;
+                const string returnMessage = "Return within 24 blocks of the original raid target to resume the countdown.";
+                if (player.Entity is { Alive: true, Teleporting: false } && sequence.LastWaitMessage != returnMessage)
+                    Notify(player, returnMessage);
+                sequence.LastWaitMessage = returnMessage;
+                continue;
+            }
+            long now = server.World.ElapsedMilliseconds;
+            if (sequence.BreakTickAt is long previousTick)
+                sequence.RemainingBreakMs = Math.Max(0, sequence.RemainingBreakMs.Value - Math.Max(0, now - previousTick));
+            sequence.BreakTickAt = now;
+            if (sequence.RemainingBreakMs > 0)
+            {
+                sequence.LastWaitMessage = null;
+                continue;
+            }
+            string? wait = StartWave(uid, player.Entity, sequence.Anchor, faction, sequence.WavesStarted + 1);
             if (wait != null)
             {
                 if (wait != sequence.LastWaitMessage) Notify(player, $"Waiting to start the {faction} wave. {wait}");
@@ -153,6 +187,8 @@ public sealed class RaidTestCommands : ModSystem
                 continue;
             }
             sequence.LastWaitMessage = null;
+            sequence.RemainingBreakMs = null;
+            sequence.BreakTickAt = null;
             sequence.WavesStarted++;
             Notify(player, $"Wave {sequence.WavesStarted}/{RustOutposts.Factions.Length} started ({faction}).");
         }

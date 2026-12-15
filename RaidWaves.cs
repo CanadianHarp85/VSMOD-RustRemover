@@ -15,6 +15,7 @@ public sealed class RaidWaves : ModSystem
     private const int ObjectiveRadius = 16;
     private ICoreServerAPI api = null!;
     private PlayerRegions regions = null!;
+    private RaidTestCommands testCommands = null!;
     private Dictionary<string, Wave> waves = new();
 
     private enum MemberState { Fighting, Defeated, Removed }
@@ -42,6 +43,7 @@ public sealed class RaidWaves : ModSystem
     {
         api = server;
         regions = api.ModLoader.GetModSystem<PlayerRegions>();
+        testCommands = api.ModLoader.GetModSystem<RaidTestCommands>();
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += () => api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(waves));
         api.Event.OnEntitySpawn += Track;
@@ -117,9 +119,25 @@ public sealed class RaidWaves : ModSystem
         {
             if (player.ConnectionState != EnumClientState.Playing || player.Entity is not { } entity) continue;
             var wave = waves.Values.Where(w => w.PlayerUid == player.PlayerUID && w.Anchor.Dimension == entity.Pos.Dimension)
-                .OrderBy(w => w.HideAt != 0).ThenBy(w => w.Deadline).FirstOrDefault();
+                .OrderBy(w => w.HideAt != 0).ThenBy(w => w.SequenceWave == 0).ThenBy(w => w.Deadline).FirstOrDefault();
             var attributes = entity.WatchedAttributes;
             var previous = attributes.GetTreeAttribute(HudKey);
+            if (wave is not { HideAt: 0, SequenceWave: > 0 } && testCommands?.UpcomingWave(player.PlayerUID, entity) is { } next)
+            {
+                if (previous?.HasAttribute("countdown") == true &&
+                    previous.GetInt(RustRaids.SequenceWaveKey) == next.Wave &&
+                    previous.GetInt("faction") == (int)next.Faction && previous.GetInt("countdown") == next.Seconds &&
+                    previous.GetBool("countdownPaused") == next.Paused) continue;
+                var countdown = new TreeAttribute();
+                countdown.SetInt("faction", (int)next.Faction);
+                countdown.SetInt(RustRaids.SequenceWaveKey, next.Wave);
+                countdown.SetInt("sequenceLength", RustOutposts.Factions.Length);
+                countdown.SetInt("countdown", next.Seconds);
+                countdown.SetBool("countdownPaused", next.Paused);
+                attributes.SetAttribute(HudKey, countdown);
+                attributes.MarkPathDirty(HudKey);
+                continue;
+            }
             if (wave == null)
             {
                 if (previous != null)
@@ -135,7 +153,7 @@ public sealed class RaidWaves : ModSystem
             var target = PrimaryBlock(wave);
             string focus = target == null ? "" : api.World.BlockAccessor.GetBlock(target, BlockLayersAccess.Solid).Code?.ToString() ?? "";
             bool pursuing = focus.Length == 0 && Defender(wave.PlayerUid, wave.Anchor.Position(), entity) != null;
-            if (previous != null && previous.GetInt("faction") == (int)wave.Faction &&
+            if (previous != null && !previous.HasAttribute("countdown") && previous.GetInt("faction") == (int)wave.Faction &&
                 previous.GetInt("remaining") == remaining && previous.GetInt("defeated") == defeated &&
                 previous.GetInt("total") == wave.Members.Count && previous.GetString("focus") == focus &&
                 previous.GetInt(RustRaids.SequenceWaveKey) == wave.SequenceWave &&
