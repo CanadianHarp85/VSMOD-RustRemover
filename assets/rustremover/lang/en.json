@@ -15,6 +15,7 @@
   "raid-hud-next-wave": "Next wave {0}/{1} · {2}",
   "raid-hud-countdown": "Starts in {0}s",
   "raid-hud-countdown-paused": "Paused at {0}s · Regroup near the raid target",
+  "raid-hud-countdown-manually-paused": "Paused at {0}s · /rrtestraid resume",
   "raid-hud-waiting": "Waiting to start the next wave",
   "raid-hud-target": "Raid target: {0}",
   "raid-hud-defender": "Raiders are pursuing you",
