@@ -29,7 +29,7 @@ public sealed class RaidProgressHud : ModSystem
     private sealed class RaidHud(ICoreClientAPI api) : HudElement(api)
     {
         private sealed record View(RaidFaction Faction, int Remaining, int Defeated, int Total, string Focus, bool Pursuing,
-            int SequenceWave, int SequenceLength, int? Countdown, bool CountdownPaused, bool CountdownManuallyPaused);
+            int SequenceWave, int SequenceLength, int? Countdown, int CountdownLength, bool CountdownPaused, bool CountdownManuallyPaused);
         private View? previous;
 
         internal void Update()
@@ -44,7 +44,8 @@ public sealed class RaidProgressHud : ModSystem
             var view = new View((RaidFaction)progress.GetInt("faction"), progress.GetInt("remaining"), progress.GetInt("defeated"),
                 progress.GetInt("total"), progress.GetString("focus", ""), progress.GetBool("pursuing"),
                 progress.GetInt(RustRaids.SequenceWaveKey), progress.GetInt("sequenceLength"),
-                progress.HasAttribute("countdown") ? progress.GetInt("countdown") : null, progress.GetBool("countdownPaused"),
+                progress.HasAttribute("countdown") ? progress.GetInt("countdown") : null,
+                progress.GetInt("countdownLength", RaidTestCommands.DefaultBreakSeconds), progress.GetBool("countdownPaused"),
                 progress.GetBool("countdownManuallyPaused"));
             if (view == previous && IsOpened()) return;
             previous = view;
@@ -71,7 +72,7 @@ public sealed class RaidProgressHud : ModSystem
                 SingleComposer.GetDynamicText("objective").SetNewText(objective);
             }
             if (view.Countdown is int seconds)
-                SingleComposer.GetStatbar("progress").SetValues(seconds, 0, RaidTestCommands.BreakSeconds);
+                SingleComposer.GetStatbar("progress").SetValues(seconds, 0, Math.Max(1, view.CountdownLength));
             else SingleComposer.GetStatbar("progress").SetValues(view.Defeated, 0, Math.Max(1, view.Total));
             if (!IsOpened()) TryOpen(false);
         }
