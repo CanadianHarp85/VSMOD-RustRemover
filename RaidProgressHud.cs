@@ -29,7 +29,7 @@ public sealed class RaidProgressHud : ModSystem
     private sealed class RaidHud(ICoreClientAPI api) : HudElement(api)
     {
         private sealed record View(RaidFaction Faction, int Remaining, int Defeated, int Total, string Focus, bool Pursuing,
-            int SequenceWave, int SequenceLength);
+            int SequenceWave, int SequenceLength, int? Countdown, bool CountdownPaused);
         private View? previous;
 
         internal void Update()
@@ -43,11 +43,14 @@ public sealed class RaidProgressHud : ModSystem
             }
             var view = new View((RaidFaction)progress.GetInt("faction"), progress.GetInt("remaining"), progress.GetInt("defeated"),
                 progress.GetInt("total"), progress.GetString("focus", ""), progress.GetBool("pursuing"),
-                progress.GetInt(RustRaids.SequenceWaveKey), progress.GetInt("sequenceLength"));
+                progress.GetInt(RustRaids.SequenceWaveKey), progress.GetInt("sequenceLength"),
+                progress.HasAttribute("countdown") ? progress.GetInt("countdown") : null, progress.GetBool("countdownPaused"));
             if (view == previous && IsOpened()) return;
             previous = view;
             string faction = Lang.Get($"rustremover:faction-{view.Faction.ToString().ToLowerInvariant()}");
-            string title = view.SequenceWave > 0 && view.SequenceWave <= view.SequenceLength
+            string title = view.Countdown != null
+                ? Lang.Get("rustremover:raid-hud-next-wave", view.SequenceWave, view.SequenceLength, faction)
+                : view.SequenceWave > 0 && view.SequenceWave <= view.SequenceLength
                 ? Lang.Get("rustremover:raid-hud-sequence-title", view.SequenceWave, view.SequenceLength, faction, view.Remaining, view.Total)
                 : Lang.Get("rustremover:raid-hud-title", faction, view.Remaining, view.Total);
             string objective = Objective(view);
@@ -66,12 +69,19 @@ public sealed class RaidProgressHud : ModSystem
                 SingleComposer.GetDynamicText("title").SetNewText(title);
                 SingleComposer.GetDynamicText("objective").SetNewText(objective);
             }
-            SingleComposer.GetStatbar("progress").SetValues(view.Defeated, 0, Math.Max(1, view.Total));
+            if (view.Countdown is int seconds)
+                SingleComposer.GetStatbar("progress").SetValues(seconds, 0, RaidTestCommands.BreakSeconds);
+            else SingleComposer.GetStatbar("progress").SetValues(view.Defeated, 0, Math.Max(1, view.Total));
             if (!IsOpened()) TryOpen(false);
         }
 
         private static string Objective(View view)
         {
+            if (view.Countdown is int seconds)
+            {
+                if (view.CountdownPaused) return Lang.Get("rustremover:raid-hud-countdown-paused", seconds);
+                return seconds > 0 ? Lang.Get("rustremover:raid-hud-countdown", seconds) : Lang.Get("rustremover:raid-hud-waiting");
+            }
             if (view.Remaining == 0)
                 return Lang.Get(view.Defeated == view.Total ? "rustremover:raid-hud-cleared" : "rustremover:raid-hud-ended");
             if (view.Focus.Length == 0)
