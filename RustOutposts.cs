@@ -43,6 +43,7 @@ public sealed class RustOutposts : ModSystem
     private PlayerRegions regions = null!;
     private Strongholds homes = null!;
     private ThreatSystem threat = null!;
+    private DrifterHunting hunting = null!;
     private object? loadTicket;
     private long loadDeadline;
     private TagSetFast animalTag;
@@ -86,6 +87,7 @@ public sealed class RustOutposts : ModSystem
         regions = api.ModLoader.GetModSystem<PlayerRegions>();
         homes = api.ModLoader.GetModSystem<Strongholds>();
         threat = api.ModLoader.GetModSystem<ThreatSystem>();
+        hunting = api.ModLoader.GetModSystem<DrifterHunting>();
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += Save;
         api.Event.OnEntityLoaded += AttachDuty;
@@ -574,9 +576,10 @@ public sealed class RustOutposts : ModSystem
 
     internal Entity? FindLeader(string uid, RaidFaction faction) => Actors(uid, faction).FirstOrDefault(actor => Order(actor).GetString("role") == "king");
 
-    internal bool IsPrey(Entity entity, RaidFaction faction) => entity is EntityAgent { Alive: true } and not EntityPlayer &&
+    internal bool IsPrey(Entity hunter, Entity entity, RaidFaction faction) => entity is EntityAgent { Alive: true } and not EntityPlayer &&
         ThreatSystem.GetFaction(entity.Code) != faction &&
-        (hasAnimalTag && entity.Properties.Tags.Overlaps(animalTag) || Strongholds.IsLivestock(entity));
+        (DrifterHunting.IsDrifter(hunter) ? hunting.IsFood(entity) :
+            hasAnimalTag && entity.Properties.Tags.Overlaps(animalTag) || Strongholds.IsLivestock(entity));
 
     private void OnDeath(Entity entity, DamageSource source)
     {
@@ -809,7 +812,7 @@ internal sealed class AiTaskOutpostDuty : AiTaskBase
     private void Forage()
     {
         var prey = NearbyPrey(1.7f);
-        if (prey != null)
+        if (prey != null && AiTaskDrifterHunt.CanBite(entity, prey))
         {
             prey.ReceiveDamage(new DamageSource { Source = EnumDamageSource.Entity, SourceEntity = entity,
                 Type = EnumDamageType.SlashingAttack }, 3);
@@ -836,7 +839,8 @@ internal sealed class AiTaskOutpostDuty : AiTaskBase
     }
 
     private Entity? NearbyPrey(float range) => world.GetEntitiesAround(entity.Pos.XYZ, range, 1.5f, other =>
-        other.Pos.Dimension == entity.Pos.Dimension && camps.IsPrey(other, RustOutposts.ActorFaction(order))).MinBy(other => other.Pos.XYZ.SquareDistanceTo(entity.Pos.XYZ));
+        other.Pos.Dimension == entity.Pos.Dimension && camps.IsPrey(entity, other, RustOutposts.ActorFaction(order)))
+        .MinBy(other => other.Pos.XYZ.SquareDistanceTo(entity.Pos.XYZ));
 
     public override void FinishExecute(bool cancelled)
     {

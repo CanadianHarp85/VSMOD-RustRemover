@@ -1,0 +1,8 @@
+[
+  {
+    "op": "replace",
+    "file": "retrotale:config/mycodom-spawns.json",
+    "path": "/entries/3",
+    "value": { "code": "rustremover:pudcap", "weight": 2, "cap": 4 }
+  }
+]

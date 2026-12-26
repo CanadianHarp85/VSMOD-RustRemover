@@ -11,7 +11,7 @@ Standalone Vintage Story 1.22.7 add-on with a hard dependency on RetroTale 0.10.
 | Insect | Broodmother Kuleyda | Kuleyda, Nihlium Kuleyda, Felmites, Lankbugs, Red Scarabs, Logimar Beetles, and Infantrybugs |
 | Void | Void Monarch | Crumb, Crumb Gloop, Heist, Tamper, Thieflet, Witness |
 | Haunting | Archfelkoy | Ponder, Dark Seraph, Archfelkoy, Wish, and Zoyette |
-| Fungal | Shroomlord | Glirt, Sod, Tiollic, Royal Razorback, and Pudcap (planned) |
+| Fungal | Shroomlord | Glirt, Sod, Tiollic, Royal Razorback, and Pudcap |
 | Temporal | High Archvalkoyev of Light, High Archvalkoyev of Life, High Archvalkoyev of Time | High Archvalkoyev of Creation, Archvalkoyev, Valkoyev, Resolute Valkoyev, Tungster, Evergrowth Seraph, and Seraph Survivor |
 
 Ponder is a RetroTale creature concept from Losting. Its reference art shows a tall, bark-like figure with branch tips, a vertical red eye, and a hollow torso.
@@ -40,6 +40,10 @@ Both trees grow naturally in Haunted Discs and are available as seeds and saplin
 The tracker uses a rolling weighted total per player and faction, pooling kills of that faction's units. The highest qualifying tier applies and can fall as kills age out. Ordinary kills count once, Tier 1 units count twice, and Tier 2 units count four times. Higher-tier weights remain open.
 
 At Rust Tier 1, occasional nighttime patrols introduce Drifter Soldiers, Shiver Troops, and Bowtorn Soldiers. At Tier 2 and up, patrols have two to five organized units and one ordinary escort. Grouped organized units count as Tier 2 kills.
+
+Drifters hunt chickens and mechanical creatures, including Mechhelpers and Locusts. A Drifter that kills one stops to feed for ten seconds before hunting again. Outpost patrols and raiders use the same feeding period.
+
+Pudcap is a red-capped Fungal creature with 16 HP and a three-damage headbutt. It spawns in Mycodoms with weight 2 and a cap of four per dimension within the shared population limit. It drops a puffball mushroom.
 
 | Tier | Required score | Window | Response |
 | --- | ---: | ---: | --- |
@@ -106,7 +110,7 @@ Use `/rrtestraid report <faction>` after a test wave ends or after clearing it. 
 
 Run `/rrtestraid report all` to compare the latest completed wave for all seven factions. Each row shows how many raiders reached your PlayerRegion, total blocks broken, and how many distinct raiders had a recorded movement stall. A plus sign marks a minimum when an older report has truncated pathing details.
 
-Starting at Rust Tier 3, an Overworld player near their stronghold can trigger a group of three to five Drifters, Shivers, and Bowtorns. They arrive together on nearby surface ground. Raiders use the nearest stronghold site and look for points of interest in its PlayerRegion. They try a different approach when a path fails and need an unobstructed line to strike. Each player has a one-game-day cooldown, and surviving raiders expire after ten real minutes. The spawn validator checks for a walkable path to the surface within 20 steps and treats doors as traversable.
+Each of the seven factions can raid an Overworld player near their stronghold when that faction reaches Tier 3. At Tiers 3 and 4, each faction has a one-game-day cooldown per player. At Tier 5, the faction leader schedules waves from the outpost. Groups of three to five arrive together on nearby surface ground. Raiders use the nearest stronghold site and look for points of interest in its PlayerRegion. They try a different approach when a path fails and need an unobstructed line to strike. Surviving raiders expire after ten real minutes. The spawn validator checks for a walkable path to the surface within 20 steps and treats doors as traversable.
 
 Each Rust wave has one named Tier 1 soldier or troop with a 1-in-20 chance to break wood. Tier 0 raiders can break a light after more than four continuous seconds within three blocks of both the light and a Tier 1 raider from the same wave. Organized Rust units can attack equipment such as bloomeries, beacons, and storage vessels. Organized raiders from the other factions can also attack wooden points of interest. A raider that breaks a lit bloomery catches fire.
 

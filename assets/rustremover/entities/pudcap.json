@@ -1,0 +1,56 @@
+{
+  "code": "pudcap",
+  "class": "EntityAgent",
+  "tags": ["habitat-land"],
+  "attributes": { "retrotaleFungal": true },
+  "hitboxSize": { "x": 0.9, "y": 1.1 },
+  "deadHitboxSize": { "x": 0.9, "y": 0.35 },
+  "eyeHeight": 0.6,
+  "weight": 30,
+  "drops": [
+    { "type": "block", "code": "game:mushroom-puffball-normal", "quantity": { "avg": 1, "var": 0 } }
+  ],
+  "client": {
+    "renderer": "Shape",
+    "shape": { "base": "rustremover:entity/pudcap" },
+    "behaviors": [
+      { "code": "repulseagents" },
+      { "code": "controlledphysics", "stepHeight": 1.1251 },
+      { "code": "floatupwhenstuck", "onlyWhenDead": true },
+      { "code": "interpolateposition" }
+    ],
+    "animations": [
+      { "code": "idle", "animation": "idle", "triggeredBy": { "defaultAnim": true } },
+      { "code": "walk", "animation": "walk", "mulWithWalkSpeed": true },
+      { "code": "attack", "animation": "attack", "weight": 10, "blendMode": "Add" },
+      { "code": "die", "animation": "die", "weight": 10, "triggeredBy": { "onControls": ["dead"] } }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      { "code": "repulseagents" },
+      { "code": "controlledphysics", "stepHeight": 1.1251 },
+      { "code": "health", "currenthealth": 16, "maxhealth": 16 },
+      { "code": "deaddecay", "hoursToDecay": 2 },
+      { "code": "despawn", "minPlayerDistance": 48, "minSeconds": 120 },
+      { "code": "floatupwhenstuck", "onlyWhenDead": true },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "meleeattack", "entityCodes": ["player"], "priority": 2,
+            "damage": 3, "damageTier": 1, "mincooldown": 1000, "maxcooldown": 1800,
+            "attackDurationMs": 800, "damagePlayerAtMs": 350, "animation": "attack"
+          },
+          {
+            "code": "seekentity", "entityCodes": ["player"], "priority": 1.5,
+            "movespeed": 0.021, "seekingRange": 16, "animation": "walk"
+          },
+          { "code": "wander", "priority": 1, "movespeed": 0.01, "animation": "walk" },
+          { "code": "lookaround", "priority": 0.5 }
+        ]
+      }
+    ]
+  },
+  "sounds": { "hurt": "game:creature/drifter-hurt", "death": "game:creature/drifter-death" }
+}

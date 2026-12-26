@@ -125,6 +125,7 @@ internal sealed class RaidTestStatus
         var manager = ai?.TaskManager;
         var active = manager?.ActiveTasksBySlot?.FirstOrDefault(task => task != null);
         var raid = manager?.GetTask<AiTaskRaidStronghold>();
+        if (DrifterHunting.IsEating(actor)) return (new RaidIntent("feeding after a kill"), null);
         if (sabotage.ActiveTarget(actor.EntityId) is { } block)
             return (new RaidIntent("sabotaging", Block: block), null);
         if (infiltration.TestIntent(actor.EntityId, (active as AiTaskInfiltrationMove)?.Intent) is { } mission)
