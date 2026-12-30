@@ -12,3373 +12,3383 @@
   },
   "elements": [
     {
-      "name": "Torso",
-      "from": [
-        3.4,
-        9.7,
-        6.7
-      ],
-      "to": [
-        12.6,
-        20.9,
-        11.4
-      ],
-      "rotationOrigin": [
-        8,
-        10,
-        9
-      ],
+      "name": "facing",
+      "from": [0, 0, 0],
+      "to": [0, 0, 0],
+      "rotationOrigin": [8, 0, 8],
+      "rotationY": 90,
+      "faces": {},
       "children": [
         {
-          "name": "Belt",
+          "name": "Torso",
           "from": [
-            0,
-            0.5,
-            -0.13
+            3.4,
+            9.7,
+            6.7
           ],
           "to": [
-            9.24,
-            1.7,
-            4.85
+            12.6,
+            20.9,
+            11.4
           ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                8,
-                0,
-                12,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                8,
-                0,
-                12,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                8,
-                0,
-                12,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                8,
-                0,
-                12,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                8,
-                0,
-                12,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                8,
-                0,
-                12,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Collar",
-          "from": [
-            1.2,
-            9.9,
-            -0.1
-          ],
-          "to": [
+          "rotationOrigin": [
             8,
-            11.25,
-            0.2
+            10,
+            9
+          ],
+          "children": [
+            {
+              "name": "Belt",
+              "from": [
+                0,
+                0.5,
+                -0.13
+              ],
+              "to": [
+                9.24,
+                1.7,
+                4.85
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    8,
+                    0,
+                    12,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    8,
+                    0,
+                    12,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    8,
+                    0,
+                    12,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    8,
+                    0,
+                    12,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    8,
+                    0,
+                    12,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    8,
+                    0,
+                    12,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Collar",
+              "from": [
+                1.2,
+                9.9,
+                -0.1
+              ],
+              "to": [
+                8,
+                11.25,
+                0.2
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Chest clasp",
+              "from": [
+                4.03,
+                7.4,
+                -0.17
+              ],
+              "to": [
+                5.3,
+                9,
+                0.12
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                }
+              }
+            }
           ],
           "faces": {
             "north": {
               "texture": "#palette",
               "uv": [
                 4,
+                0,
                 8,
-                8,
-                12
+                4
               ]
             },
             "east": {
               "texture": "#palette",
               "uv": [
                 4,
+                0,
                 8,
-                8,
-                12
+                4
               ]
             },
             "south": {
               "texture": "#palette",
               "uv": [
                 4,
+                0,
                 8,
-                8,
-                12
+                4
               ]
             },
             "west": {
               "texture": "#palette",
               "uv": [
                 4,
+                0,
                 8,
-                8,
-                12
+                4
               ]
             },
             "up": {
               "texture": "#palette",
               "uv": [
                 4,
+                0,
                 8,
-                8,
-                12
+                4
               ]
             },
             "down": {
               "texture": "#palette",
               "uv": [
                 4,
+                0,
                 8,
-                8,
-                12
+                4
               ]
             }
           }
         },
         {
-          "name": "Chest clasp",
+          "name": "Head 1",
           "from": [
-            4.03,
-            7.4,
-            -0.17
+            2.4,
+            20.7,
+            6
           ],
           "to": [
-            5.3,
+            7.449999999999999,
+            25.5,
+            11
+          ],
+          "children": [
+            {
+              "name": "Hair 1",
+              "from": [
+                0,
+                3.8,
+                -0.06
+              ],
+              "to": [
+                5.1,
+                4.95,
+                5.08
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Brow 1",
+              "from": [
+                0.4,
+                2.95,
+                -0.12
+              ],
+              "to": [
+                4.65,
+                3.35,
+                0.07
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Left eye 1",
+              "from": [
+                0.65,
+                2.36,
+                -0.1
+              ],
+              "to": [
+                1.62,
+                2.95,
+                0.04
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Right eye 1",
+              "from": [
+                3.42,
+                2.36,
+                -0.1
+              ],
+              "to": [
+                4.39,
+                2.95,
+                0.04
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Nose 1",
+              "from": [
+                2.1,
+                1.5,
+                -0.73
+              ],
+              "to": [
+                2.94,
+                2.88,
+                0.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Mouth 1",
+              "from": [
+                1.55,
+                0.73,
+                -0.15
+              ],
+              "to": [
+                3.53,
+                1.15,
+                0.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                }
+              }
+            }
+          ],
+          "faces": {
+            "north": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "south": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "west": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "down": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "Head 2",
+          "from": [
+            7.7,
+            20.7,
+            6
+          ],
+          "to": [
+            12.75,
+            25.5,
+            11
+          ],
+          "children": [
+            {
+              "name": "Hair 2",
+              "from": [
+                0,
+                3.8,
+                -0.06
+              ],
+              "to": [
+                5.1,
+                4.95,
+                5.08
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Brow 2",
+              "from": [
+                0.4,
+                2.95,
+                -0.12
+              ],
+              "to": [
+                4.65,
+                3.35,
+                0.07
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Left eye 2",
+              "from": [
+                0.65,
+                2.36,
+                -0.1
+              ],
+              "to": [
+                1.62,
+                2.95,
+                0.04
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Right eye 2",
+              "from": [
+                3.42,
+                2.36,
+                -0.1
+              ],
+              "to": [
+                4.39,
+                2.95,
+                0.04
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Nose 2",
+              "from": [
+                2.1,
+                1.5,
+                -0.73
+              ],
+              "to": [
+                2.94,
+                2.88,
+                0.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Mouth 2",
+              "from": [
+                1.55,
+                0.73,
+                -0.15
+              ],
+              "to": [
+                3.53,
+                1.15,
+                0.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                }
+              }
+            }
+          ],
+          "faces": {
+            "north": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "south": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "west": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "down": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "Head 3",
+          "from": [
+            2.4,
+            25.7,
+            6
+          ],
+          "to": [
+            7.449999999999999,
+            30.5,
+            11
+          ],
+          "children": [
+            {
+              "name": "Hair 3",
+              "from": [
+                0,
+                3.8,
+                -0.06
+              ],
+              "to": [
+                5.1,
+                4.95,
+                5.08
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Brow 3",
+              "from": [
+                0.4,
+                2.95,
+                -0.12
+              ],
+              "to": [
+                4.65,
+                3.35,
+                0.07
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Left eye 3",
+              "from": [
+                0.65,
+                2.36,
+                -0.1
+              ],
+              "to": [
+                1.62,
+                2.95,
+                0.04
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Right eye 3",
+              "from": [
+                3.42,
+                2.36,
+                -0.1
+              ],
+              "to": [
+                4.39,
+                2.95,
+                0.04
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Nose 3",
+              "from": [
+                2.1,
+                1.5,
+                -0.73
+              ],
+              "to": [
+                2.94,
+                2.88,
+                0.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Mouth 3",
+              "from": [
+                1.55,
+                0.73,
+                -0.15
+              ],
+              "to": [
+                3.53,
+                1.15,
+                0.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                }
+              }
+            }
+          ],
+          "faces": {
+            "north": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "south": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "west": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "down": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "Head 4",
+          "from": [
+            7.7,
+            25.7,
+            6
+          ],
+          "to": [
+            12.75,
+            30.5,
+            11
+          ],
+          "children": [
+            {
+              "name": "Hair 4",
+              "from": [
+                0,
+                3.8,
+                -0.06
+              ],
+              "to": [
+                5.1,
+                4.95,
+                5.08
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Brow 4",
+              "from": [
+                0.4,
+                2.95,
+                -0.12
+              ],
+              "to": [
+                4.65,
+                3.35,
+                0.07
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Left eye 4",
+              "from": [
+                0.65,
+                2.36,
+                -0.1
+              ],
+              "to": [
+                1.62,
+                2.95,
+                0.04
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Right eye 4",
+              "from": [
+                3.42,
+                2.36,
+                -0.1
+              ],
+              "to": [
+                4.39,
+                2.95,
+                0.04
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    4,
+                    4,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Nose 4",
+              "from": [
+                2.1,
+                1.5,
+                -0.73
+              ],
+              "to": [
+                2.94,
+                2.88,
+                0.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Mouth 4",
+              "from": [
+                1.55,
+                0.73,
+                -0.15
+              ],
+              "to": [
+                3.53,
+                1.15,
+                0.01
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    8,
+                    4,
+                    12
+                  ]
+                }
+              }
+            }
+          ],
+          "faces": {
+            "north": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "south": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "west": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            },
+            "down": {
+              "texture": "#palette",
+              "uv": [
+                0,
+                0,
+                4,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "Arm 1",
+          "from": [
+            0.25,
+            13,
+            7.5
+          ],
+          "to": [
+            3.25,
+            20,
+            10.5
+          ],
+          "rotationOrigin": [
+            1.75,
+            19,
+            9
+          ],
+          "children": [
+            {
+              "name": "Hand 1",
+              "from": [
+                0.15,
+                -2.7,
+                0.1
+              ],
+              "to": [
+                2.85,
+                0.1,
+                2.9
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Bracelet 1",
+              "from": [
+                0,
+                0.15,
+                -0.08
+              ],
+              "to": [
+                3,
+                0.8,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                }
+              }
+            }
+          ],
+          "faces": {
+            "north": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "south": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "west": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "down": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "Arm 2",
+          "from": [
+            12.25,
+            13,
+            7.5
+          ],
+          "to": [
+            15.25,
+            20,
+            10.5
+          ],
+          "rotationOrigin": [
+            13.75,
+            19,
+            9
+          ],
+          "children": [
+            {
+              "name": "Hand 2",
+              "from": [
+                0.15,
+                -2.7,
+                0.1
+              ],
+              "to": [
+                2.85,
+                0.1,
+                2.9
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Bracelet 2",
+              "from": [
+                0,
+                0.15,
+                -0.08
+              ],
+              "to": [
+                3,
+                0.8,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                }
+              }
+            }
+          ],
+          "faces": {
+            "north": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "east": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "south": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "west": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "up": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            },
+            "down": {
+              "texture": "#palette",
+              "uv": [
+                4,
+                0,
+                8,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "Arm 3",
+          "from": [
+            -0.9,
             9,
-            0.12
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Head 1",
-      "from": [
-        2.4,
-        20.7,
-        6
-      ],
-      "to": [
-        7.449999999999999,
-        25.5,
-        11
-      ],
-      "children": [
-        {
-          "name": "Hair 1",
-          "from": [
-            0,
-            3.8,
-            -0.06
+            9
           ],
           "to": [
-            5.1,
-            4.95,
-            5.08
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Brow 1",
-          "from": [
-            0.4,
-            2.95,
-            -0.12
-          ],
-          "to": [
-            4.65,
-            3.35,
-            0.07
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Left eye 1",
-          "from": [
-            0.65,
-            2.36,
-            -0.1
-          ],
-          "to": [
-            1.62,
-            2.95,
-            0.04
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            }
-          }
-        },
-        {
-          "name": "Right eye 1",
-          "from": [
-            3.42,
-            2.36,
-            -0.1
-          ],
-          "to": [
-            4.39,
-            2.95,
-            0.04
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            }
-          }
-        },
-        {
-          "name": "Nose 1",
-          "from": [
             2.1,
-            1.5,
-            -0.73
+            16,
+            12
           ],
-          "to": [
-            2.94,
-            2.88,
-            0.1
+          "rotationOrigin": [
+            0.6,
+            15,
+            10.5
+          ],
+          "children": [
+            {
+              "name": "Hand 3",
+              "from": [
+                0.15,
+                -2.7,
+                0.1
+              ],
+              "to": [
+                2.85,
+                0.1,
+                2.9
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Bracelet 3",
+              "from": [
+                0,
+                0.15,
+                -0.08
+              ],
+              "to": [
+                3,
+                0.8,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                }
+              }
+            }
           ],
           "faces": {
             "north": {
               "texture": "#palette",
               "uv": [
-                0,
-                0,
                 4,
+                0,
+                8,
                 4
               ]
             },
             "east": {
               "texture": "#palette",
               "uv": [
-                0,
-                0,
                 4,
+                0,
+                8,
                 4
               ]
             },
             "south": {
               "texture": "#palette",
               "uv": [
-                0,
-                0,
                 4,
+                0,
+                8,
                 4
               ]
             },
             "west": {
               "texture": "#palette",
               "uv": [
-                0,
-                0,
                 4,
+                0,
+                8,
                 4
               ]
             },
             "up": {
               "texture": "#palette",
               "uv": [
-                0,
-                0,
                 4,
+                0,
+                8,
                 4
               ]
             },
             "down": {
               "texture": "#palette",
               "uv": [
-                0,
-                0,
                 4,
+                0,
+                8,
                 4
               ]
             }
           }
         },
         {
-          "name": "Mouth 1",
+          "name": "Arm 4",
           "from": [
-            1.55,
-            0.73,
-            -0.15
+            13.5,
+            9,
+            9
           ],
           "to": [
-            3.53,
-            1.15,
-            0.01
+            16.5,
+            16,
+            12
           ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
+          "rotationOrigin": [
+            15,
+            15,
+            10.5
+          ],
+          "children": [
+            {
+              "name": "Hand 4",
+              "from": [
+                0.15,
+                -2.7,
+                0.1
+              ],
+              "to": [
+                2.85,
+                0.1,
+                2.9
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    4
+                  ]
+                }
+              }
             },
-            "east": {
-              "texture": "#palette",
-              "uv": [
+            {
+              "name": "Bracelet 4",
+              "from": [
                 0,
-                8,
-                4,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
+                0.15,
+                -0.08
+              ],
+              "to": [
+                3,
+                0.8,
+                3.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    4,
+                    8,
+                    8,
+                    12
+                  ]
+                }
+              }
             }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Head 2",
-      "from": [
-        7.7,
-        20.7,
-        6
-      ],
-      "to": [
-        12.75,
-        25.5,
-        11
-      ],
-      "children": [
-        {
-          "name": "Hair 2",
-          "from": [
-            0,
-            3.8,
-            -0.06
-          ],
-          "to": [
-            5.1,
-            4.95,
-            5.08
           ],
           "faces": {
             "north": {
               "texture": "#palette",
               "uv": [
-                12,
+                4,
                 0,
-                16,
+                8,
                 4
               ]
             },
             "east": {
               "texture": "#palette",
               "uv": [
-                12,
+                4,
                 0,
-                16,
+                8,
                 4
               ]
             },
             "south": {
               "texture": "#palette",
               "uv": [
-                12,
+                4,
                 0,
-                16,
+                8,
                 4
               ]
             },
             "west": {
               "texture": "#palette",
               "uv": [
-                12,
+                4,
                 0,
-                16,
+                8,
                 4
               ]
             },
             "up": {
               "texture": "#palette",
               "uv": [
-                12,
+                4,
                 0,
-                16,
+                8,
                 4
               ]
             },
             "down": {
               "texture": "#palette",
               "uv": [
-                12,
+                4,
                 0,
-                16,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Brow 2",
-          "from": [
-            0.4,
-            2.95,
-            -0.12
-          ],
-          "to": [
-            4.65,
-            3.35,
-            0.07
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
+                8,
                 4
               ]
             }
           }
         },
         {
-          "name": "Left eye 2",
+          "name": "Left leg",
           "from": [
-            0.65,
-            2.36,
-            -0.1
+            4.1,
+            1,
+            7
           ],
           "to": [
-            1.62,
-            2.95,
-            0.04
+            7.5,
+            10,
+            11
           ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
+          "rotationOrigin": [
+            5.8,
+            10,
+            9
+          ],
+          "children": [
+            {
+              "name": "Left boot",
+              "from": [
+                -0.1,
+                -1,
+                -0.8
+              ],
+              "to": [
+                3.5,
+                2.15,
+                4.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
             }
-          }
-        },
-        {
-          "name": "Right eye 2",
-          "from": [
-            3.42,
-            2.36,
-            -0.1
-          ],
-          "to": [
-            4.39,
-            2.95,
-            0.04
           ],
           "faces": {
             "north": {
               "texture": "#palette",
               "uv": [
+                8,
                 0,
-                4,
-                4,
-                8
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            }
-          }
-        },
-        {
-          "name": "Nose 2",
-          "from": [
-            2.1,
-            1.5,
-            -0.73
-          ],
-          "to": [
-            2.94,
-            2.88,
-            0.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
+                12,
                 4
               ]
             },
             "east": {
               "texture": "#palette",
               "uv": [
+                8,
                 0,
-                0,
-                4,
+                12,
                 4
               ]
             },
             "south": {
               "texture": "#palette",
               "uv": [
+                8,
                 0,
-                0,
-                4,
+                12,
                 4
               ]
             },
             "west": {
               "texture": "#palette",
               "uv": [
+                8,
                 0,
-                0,
-                4,
+                12,
                 4
               ]
             },
             "up": {
               "texture": "#palette",
               "uv": [
+                8,
                 0,
-                0,
-                4,
+                12,
                 4
               ]
             },
             "down": {
               "texture": "#palette",
               "uv": [
+                8,
                 0,
-                0,
-                4,
+                12,
                 4
               ]
             }
           }
         },
         {
-          "name": "Mouth 2",
+          "name": "Right leg",
           "from": [
-            1.55,
-            0.73,
-            -0.15
+            8.2,
+            1,
+            7
           ],
           "to": [
-            3.53,
-            1.15,
-            0.01
+            11.6,
+            10,
+            11
           ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
+          "rotationOrigin": [
+            9.9,
+            10,
+            9
+          ],
+          "children": [
+            {
+              "name": "Right boot",
+              "from": [
+                -0.1,
+                -1,
+                -0.8
+              ],
+              "to": [
+                3.5,
+                2.15,
+                4.1
+              ],
+              "faces": {
+                "north": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "east": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "south": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "west": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "up": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                },
+                "down": {
+                  "texture": "#palette",
+                  "uv": [
+                    12,
+                    0,
+                    16,
+                    4
+                  ]
+                }
+              }
             }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Head 3",
-      "from": [
-        2.4,
-        25.7,
-        6
-      ],
-      "to": [
-        7.449999999999999,
-        30.5,
-        11
-      ],
-      "children": [
-        {
-          "name": "Hair 3",
-          "from": [
-            0,
-            3.8,
-            -0.06
-          ],
-          "to": [
-            5.1,
-            4.95,
-            5.08
           ],
           "faces": {
             "north": {
               "texture": "#palette",
               "uv": [
-                12,
+                8,
                 0,
-                16,
+                12,
                 4
               ]
             },
             "east": {
               "texture": "#palette",
               "uv": [
-                12,
+                8,
                 0,
-                16,
+                12,
                 4
               ]
             },
             "south": {
               "texture": "#palette",
               "uv": [
-                12,
+                8,
                 0,
-                16,
+                12,
                 4
               ]
             },
             "west": {
               "texture": "#palette",
               "uv": [
-                12,
+                8,
                 0,
-                16,
+                12,
                 4
               ]
             },
             "up": {
               "texture": "#palette",
               "uv": [
-                12,
+                8,
                 0,
-                16,
+                12,
                 4
               ]
             },
             "down": {
               "texture": "#palette",
               "uv": [
+                8,
+                0,
                 12,
-                0,
-                16,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Brow 3",
-          "from": [
-            0.4,
-            2.95,
-            -0.12
-          ],
-          "to": [
-            4.65,
-            3.35,
-            0.07
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Left eye 3",
-          "from": [
-            0.65,
-            2.36,
-            -0.1
-          ],
-          "to": [
-            1.62,
-            2.95,
-            0.04
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            }
-          }
-        },
-        {
-          "name": "Right eye 3",
-          "from": [
-            3.42,
-            2.36,
-            -0.1
-          ],
-          "to": [
-            4.39,
-            2.95,
-            0.04
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            }
-          }
-        },
-        {
-          "name": "Nose 3",
-          "from": [
-            2.1,
-            1.5,
-            -0.73
-          ],
-          "to": [
-            2.94,
-            2.88,
-            0.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mouth 3",
-          "from": [
-            1.55,
-            0.73,
-            -0.15
-          ],
-          "to": [
-            3.53,
-            1.15,
-            0.01
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Head 4",
-      "from": [
-        7.7,
-        25.7,
-        6
-      ],
-      "to": [
-        12.75,
-        30.5,
-        11
-      ],
-      "children": [
-        {
-          "name": "Hair 4",
-          "from": [
-            0,
-            3.8,
-            -0.06
-          ],
-          "to": [
-            5.1,
-            4.95,
-            5.08
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Brow 4",
-          "from": [
-            0.4,
-            2.95,
-            -0.12
-          ],
-          "to": [
-            4.65,
-            3.35,
-            0.07
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Left eye 4",
-          "from": [
-            0.65,
-            2.36,
-            -0.1
-          ],
-          "to": [
-            1.62,
-            2.95,
-            0.04
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            }
-          }
-        },
-        {
-          "name": "Right eye 4",
-          "from": [
-            3.42,
-            2.36,
-            -0.1
-          ],
-          "to": [
-            4.39,
-            2.95,
-            0.04
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                4,
-                4,
-                8
-              ]
-            }
-          }
-        },
-        {
-          "name": "Nose 4",
-          "from": [
-            2.1,
-            1.5,
-            -0.73
-          ],
-          "to": [
-            2.94,
-            2.88,
-            0.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mouth 4",
-          "from": [
-            1.55,
-            0.73,
-            -0.15
-          ],
-          "to": [
-            3.53,
-            1.15,
-            0.01
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                8,
-                4,
-                12
-              ]
-            }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            0,
-            0,
-            4,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Arm 1",
-      "from": [
-        0.25,
-        13,
-        7.5
-      ],
-      "to": [
-        3.25,
-        20,
-        10.5
-      ],
-      "rotationOrigin": [
-        1.75,
-        19,
-        9
-      ],
-      "children": [
-        {
-          "name": "Hand 1",
-          "from": [
-            0.15,
-            -2.7,
-            0.1
-          ],
-          "to": [
-            2.85,
-            0.1,
-            2.9
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Bracelet 1",
-          "from": [
-            0,
-            0.15,
-            -0.08
-          ],
-          "to": [
-            3,
-            0.8,
-            3.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Arm 2",
-      "from": [
-        12.25,
-        13,
-        7.5
-      ],
-      "to": [
-        15.25,
-        20,
-        10.5
-      ],
-      "rotationOrigin": [
-        13.75,
-        19,
-        9
-      ],
-      "children": [
-        {
-          "name": "Hand 2",
-          "from": [
-            0.15,
-            -2.7,
-            0.1
-          ],
-          "to": [
-            2.85,
-            0.1,
-            2.9
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Bracelet 2",
-          "from": [
-            0,
-            0.15,
-            -0.08
-          ],
-          "to": [
-            3,
-            0.8,
-            3.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Arm 3",
-      "from": [
-        -0.9,
-        9,
-        9
-      ],
-      "to": [
-        2.1,
-        16,
-        12
-      ],
-      "rotationOrigin": [
-        0.6,
-        15,
-        10.5
-      ],
-      "children": [
-        {
-          "name": "Hand 3",
-          "from": [
-            0.15,
-            -2.7,
-            0.1
-          ],
-          "to": [
-            2.85,
-            0.1,
-            2.9
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Bracelet 3",
-          "from": [
-            0,
-            0.15,
-            -0.08
-          ],
-          "to": [
-            3,
-            0.8,
-            3.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Arm 4",
-      "from": [
-        13.5,
-        9,
-        9
-      ],
-      "to": [
-        16.5,
-        16,
-        12
-      ],
-      "rotationOrigin": [
-        15,
-        15,
-        10.5
-      ],
-      "children": [
-        {
-          "name": "Hand 4",
-          "from": [
-            0.15,
-            -2.7,
-            0.1
-          ],
-          "to": [
-            2.85,
-            0.1,
-            2.9
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                0,
-                0,
-                4,
-                4
-              ]
-            }
-          }
-        },
-        {
-          "name": "Bracelet 4",
-          "from": [
-            0,
-            0.15,
-            -0.08
-          ],
-          "to": [
-            3,
-            0.8,
-            3.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                4,
-                8,
-                8,
-                12
-              ]
-            }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            4,
-            0,
-            8,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Left leg",
-      "from": [
-        4.1,
-        1,
-        7
-      ],
-      "to": [
-        7.5,
-        10,
-        11
-      ],
-      "rotationOrigin": [
-        5.8,
-        10,
-        9
-      ],
-      "children": [
-        {
-          "name": "Left boot",
-          "from": [
-            -0.1,
-            -1,
-            -0.8
-          ],
-          "to": [
-            3.5,
-            2.15,
-            4.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
                 4
               ]
             }
           }
         }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "Right leg",
-      "from": [
-        8.2,
-        1,
-        7
-      ],
-      "to": [
-        11.6,
-        10,
-        11
-      ],
-      "rotationOrigin": [
-        9.9,
-        10,
-        9
-      ],
-      "children": [
-        {
-          "name": "Right boot",
-          "from": [
-            -0.1,
-            -1,
-            -0.8
-          ],
-          "to": [
-            3.5,
-            2.15,
-            4.1
-          ],
-          "faces": {
-            "north": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "east": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "south": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "west": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "up": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            },
-            "down": {
-              "texture": "#palette",
-              "uv": [
-                12,
-                0,
-                16,
-                4
-              ]
-            }
-          }
-        }
-      ],
-      "faces": {
-        "north": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "east": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "south": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "west": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "up": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        },
-        "down": {
-          "texture": "#palette",
-          "uv": [
-            8,
-            0,
-            12,
-            4
-          ]
-        }
-      }
+      ]
     }
   ],
   "animations": [
