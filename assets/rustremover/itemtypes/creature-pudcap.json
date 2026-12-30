@@ -1,0 +1,7 @@
+{
+  "code": "creature-pudcap",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "texture": { "base": "game:block/plant/mushroom/flyagariccap" },
+  "creativeinventory": { "general": ["*"], "creatures": ["*"] }
+}

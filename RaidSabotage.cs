@@ -64,6 +64,11 @@ public sealed class RaidSabotage : ModSystem
             return;
         }
 
+        if (DrifterHunting.IsEating(entity))
+        {
+            attempts.Remove(entity.EntityId);
+            return;
+        }
         int tier = entity.WatchedAttributes.GetInt(RustRaids.UnitTierKey);
         var wave = order.GetString("wave");
         bool supported = tier > 0 || !string.IsNullOrEmpty(wave) &&

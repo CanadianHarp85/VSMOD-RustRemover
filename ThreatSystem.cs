@@ -219,7 +219,7 @@ public sealed class ThreatSystem : ModSystem
                 "kuleyda-broodguard" or "insect-outpost-keeper" or "broodmother-kuleyda" or "broodmother-kuleyda-6"
                     or "broodmother-kuleyda-7" or "broodmother-kuleyda-8" or "broodmother-kuleyda-10"
                     or "broodmother-envoy" or "brood-overlord-guard" or "logimar-beetle" or "infantrybug" => RaidFaction.Insect,
-                "glirt-warden" or "tiollic-sentry" or "glirt-elite" or "fungal-outpost-keeper" or "shroomlord-6"
+                "pudcap" or "glirt-warden" or "tiollic-sentry" or "glirt-elite" or "fungal-outpost-keeper" or "shroomlord-6"
                     or "shroomlord-7" or "shroomlord-8" or "shroomlord-10" or "shroomlord-envoy" or "fungal-overlord-guard" => RaidFaction.Fungal,
                 "thieflet-scout" or "void-skirmisher" or "void-sentinel" or "void-monarch-guard" or "void-monarch"
                     or "void-outpost-keeper" or "void-monarch-envoy" or "void-overlord-guard" => RaidFaction.Void,

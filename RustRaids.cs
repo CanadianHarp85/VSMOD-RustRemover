@@ -10,7 +10,8 @@ namespace RustRemover;
 
 public sealed class RustRaids : ModSystem
 {
-    private const string SaveKey = "rustremover.raid-cooldowns";
+    private const string SaveKey = "rustremover.faction-raid-cooldowns";
+    private const string LegacySaveKey = "rustremover.raid-cooldowns";
     internal const string RaidKey = "rustremover.raid";
     internal const string UnitTierKey = "rustremover.unitTier";
     internal const string SequenceWaveKey = "sequenceWave";
@@ -24,14 +25,13 @@ public sealed class RustRaids : ModSystem
         [new("rustremover:drifter-soldier"), new("rustremover:shiver-troop"), new("rustremover:bowtorn-soldier")];
     private readonly Dictionary<string, long> retryAfter = new();
     private readonly Dictionary<string, long> patrolAfter = new();
-    private Dictionary<string, double> lastRaid = new();
+    private Dictionary<string, Dictionary<RaidFaction, double>> lastFactionRaid = new();
     private ICoreServerAPI api = null!;
     private ThreatSystem threat = null!;
     private Strongholds strongholds = null!;
     private PriestRifts priests = null!;
     private RustOutposts outposts = null!;
     private RaidTestHistory testHistory = null!;
-    private readonly Dictionary<(string Uid, RaidFaction Faction), double> lastFactionRaid = new();
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -53,7 +53,7 @@ public sealed class RustRaids : ModSystem
         testHistory = api.ModLoader.GetModSystem<RaidTestHistory>();
         api.Event.SaveGameLoaded += Load;
         api.Event.GameWorldSave += () =>
-            api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(lastRaid));
+            api.WorldManager.SaveGame.StoreData(SaveKey, JsonSerializer.SerializeToUtf8Bytes(lastFactionRaid));
         api.Event.OnEntitySpawn += AttachRaidTask;
         api.Event.OnEntityLoaded += AttachRaidTask;
         api.Event.RegisterGameTickListener(Tick, 5000);
@@ -66,8 +66,17 @@ public sealed class RustRaids : ModSystem
 
     private void Load()
     {
-        if (api.WorldManager.SaveGame.GetData(SaveKey) is not { } bytes) return;
-        try { lastRaid = JsonSerializer.Deserialize<Dictionary<string, double>>(bytes) ?? new(); }
+        var save = api.WorldManager.SaveGame;
+        try
+        {
+            if (save.GetData(SaveKey) is { } bytes)
+                lastFactionRaid = JsonSerializer.Deserialize<Dictionary<string, Dictionary<RaidFaction, double>>>(bytes) ?? new();
+            else if (save.GetData(LegacySaveKey) is { } legacy)
+            {
+                var rust = JsonSerializer.Deserialize<Dictionary<string, double>>(legacy) ?? new();
+                foreach (var (uid, day) in rust) lastFactionRaid[uid] = new() { [RaidFaction.Rust] = day };
+            }
+        }
         catch (JsonException error) { api.Logger.Warning("[rustremover] Could not load raid cooldowns: {0}", error.Message); }
     }
 
@@ -102,10 +111,13 @@ public sealed class RustRaids : ModSystem
             int tier = threat.GetTier(uid, RaidFaction.Rust);
             TryPatrol(uid, entity, tier, now);
             if (retryAfter.GetValueOrDefault(uid) > now) continue;
-            bool rustReady = tier >= 5 ? outposts.CanSendWave(uid, day, RaidFaction.Rust)
-                : CanRaid(tier, day, lastRaid.GetValueOrDefault(uid, double.NegativeInfinity));
-            var ready = RustOutposts.Factions.Where(faction => faction == RaidFaction.Rust ? rustReady : outposts.CanSendWave(uid, day, faction))
-                .OrderBy(faction => lastFactionRaid.GetValueOrDefault((uid, faction), double.NegativeInfinity)).ToArray();
+            var cooldowns = lastFactionRaid.GetValueOrDefault(uid) ?? new Dictionary<RaidFaction, double>();
+            var ready = RustOutposts.Factions
+                .Select(faction => (Faction: faction, Tier: threat.GetTier(uid, faction),
+                    Last: cooldowns.GetValueOrDefault(faction, double.NegativeInfinity)))
+                .Where(raid => raid.Tier >= 5 ? outposts.CanSendWave(uid, day, raid.Faction)
+                    : CanRaid(raid.Tier, day, raid.Last))
+                .OrderBy(raid => raid.Last).ToArray();
             if (ready.Length == 0) continue;
             if (strongholds.GetRaidAnchor(uid, entity) is not { Dimension: 0 } home)
                 continue;
@@ -121,15 +133,15 @@ public sealed class RustRaids : ModSystem
             bool spawned = false;
             foreach (var candidate in ready)
             {
-                faction = candidate;
-                spawned = faction != RaidFaction.Rust || tier >= 5
+                faction = candidate.Faction;
+                spawned = candidate.Tier >= 5
                     ? outposts.TrySendWave(uid, day, group, anchor, unix + 600_000, faction)
-                    : SpawnGroup(group, anchor, unix + 600_000, tier, uid);
+                    : SpawnGroup(group, anchor, unix + 600_000, candidate.Tier, uid, faction);
                 if (spawned) break;
             }
             if (!spawned) continue;
-            lastFactionRaid[(uid, faction)] = day;
-            if (faction == RaidFaction.Rust) lastRaid[uid] = day;
+            cooldowns[faction] = day;
+            lastFactionRaid[uid] = cooldowns;
             player.SendMessage(Vintagestory.API.Config.GlobalConstants.GeneralChatGroup,
                 Vintagestory.API.Config.Lang.GetL(player.LanguageCode, faction switch
                 {
@@ -236,7 +248,7 @@ public sealed class RustRaids : ModSystem
         bool includePriest = faction == RaidFaction.Rust && priests.CanSpawn(tier, now);
         for (int i = 0; i < sites.Count; i++)
         {
-            int alliedTier = i < 2 ? 4 : i == 2 ? 3 : faction == RaidFaction.Insect && i == sites.Count - 1 ? 1 : 2;
+            int alliedTier = i < 2 ? Math.Min(tier, 4) : i == 2 ? 3 : faction == RaidFaction.Insect && i == sites.Count - 1 ? 1 : 2;
             var code = i == 0 && siegeSite != null ? siegeCode! :
                 faction != RaidFaction.Rust ? RustOutposts.CodeFor(faction, alliedTier, i) :
                 i == 0 ? Organized[api.World.Rand.Next(Organized.Length)] :

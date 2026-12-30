@@ -11,12 +11,12 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
     internal const string TaskCode = "rustremover-raid-stronghold";
     private const int SearchRadius = 16;
     private const float ArrivalDistance = .65f;
-    private const float LivestockReach = 1.8f;
     private readonly BlockPos anchor;
     private readonly ITreeAttribute order;
     private readonly string uid;
     private readonly PlayerRegions regions;
     private readonly RaidWaves waves;
+    private readonly DrifterHunting hunting;
     private readonly Dictionary<BlockPos, long> failedApproaches = new();
     private Objective? objective;
     private bool arrived;
@@ -46,6 +46,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
         uid = order.GetString("target");
         regions = agent.World.Api.ModLoader.GetModSystem<PlayerRegions>();
         waves = agent.World.Api.ModLoader.GetModSystem<RaidWaves>();
+        hunting = agent.World.Api.ModLoader.GetModSystem<DrifterHunting>();
         Id = TaskCode;
         // Keep the route ahead of ordinary pursuit while leaving combat and siege tasks above it.
         Priority = 1.75f;
@@ -109,8 +110,10 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
         }
         if (RaidSabotage.CanSabotage(entity))
         {
+            bool drifter = DrifterHunting.IsDrifter(entity);
             var animal = world.GetEntitiesAround(RustRaids.Center(anchor), SearchRadius, 6,
-                    candidate => Strongholds.IsLivestock(candidate) && regions.IsRaidTarget(uid, anchor, candidate.Pos.AsBlockPos))
+                    candidate => candidate.Alive && (drifter ? hunting.IsFood(candidate) : Strongholds.IsLivestock(candidate)) &&
+                        regions.IsRaidTarget(uid, anchor, candidate.Pos.AsBlockPos))
                 .Where(candidate => CanBite(candidate) || Available(blocks, candidate.Pos.AsBlockPos))
                 .MinBy(candidate => origin.SquareDistanceTo(candidate.Pos.XYZ));
             if (animal != null) return new Objective(animal.Pos.AsBlockPos, Livestock: animal);
@@ -200,8 +203,7 @@ internal sealed class AiTaskRaidStronghold : AiTaskBase
     private bool CanStrike(Objective current) =>
         current.Target != null && RaidSabotage.CanSabotage(entity) && RaidSabotage.CanReach(world, entity.Pos.XYZ, current.Target);
 
-    private bool CanBite(Entity animal) => entity.Pos.XYZ.SquareDistanceTo(animal.Pos.XYZ) <= LivestockReach * LivestockReach &&
-        RaidSabotage.ClearStrike(world, entity.Pos.XYZ.AddCopy(0, .65, 0), animal.Pos.XYZ.AddCopy(0, .4, 0));
+    private bool CanBite(Entity animal) => AiTaskDrifterHunt.CanBite(entity, animal);
 
     private void Arrive()
     {
