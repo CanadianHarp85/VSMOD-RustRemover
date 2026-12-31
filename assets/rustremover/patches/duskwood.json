@@ -94,30 +94,6 @@
   },
   {
     "op": "add",
-    "file": "game:itemtypes/part/linkage.json",
-    "path": "/variantgroups/1/states/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
-    "file": "game:itemtypes/part/pounder.json",
-    "path": "/variantgroups/0/states/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
-    "file": "game:itemtypes/part/pulverizertoggle.json",
-    "path": "/variantgroups/0/states/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
-    "file": "game:itemtypes/part/sail-large.json",
-    "path": "/variantgroups/0/states/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
     "file": "game:itemtypes/resource/treeseed.json",
     "path": "/variantgroups/0/states/-",
     "value": "duskwood"
@@ -186,49 +162,13 @@
   {
     "op": "add",
     "file": "game:recipes/grid/glasspane.json",
-    "path": "/ingredients/W/allowedVariants/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
-    "file": "game:recipes/grid/linkage.json",
     "path": "/allowedVariants/wood/-",
     "value": "duskwood"
   },
   {
     "op": "add",
-    "file": "game:recipes/grid/mechpowerblocks.json",
-    "path": "/2/allowedVariants/wood/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
-    "file": "game:recipes/grid/mechpowerblocks.json",
-    "path": "/8/ingredients/B/allowedVariants/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
-    "file": "game:recipes/grid/mechpowerblocks.json",
-    "path": "/9/allowedVariants/wood/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
-    "file": "game:recipes/grid/mechpowerblocks.json",
-    "path": "/9/allowedVariants/plank/-",
-    "value": "duskwood"
-  },
-  {
-    "op": "add",
-    "file": "game:recipes/grid/pan.json",
-    "path": "/0/ingredients/L/allowedVariants/-",
-    "value": "placed-duskwood-ud"
-  },
-  {
-    "op": "add",
     "file": "game:recipes/grid/roughhewnfence.json",
-    "path": "/0/ingredients/P/allowedVariants/-",
+    "path": "/0/allowedVariants/wood/-",
     "value": "duskwood"
   },
   {
@@ -240,19 +180,19 @@
   {
     "op": "add",
     "file": "game:recipes/grid/woodenfence.json",
-    "path": "/0/ingredients/P/allowedVariants/-",
+    "path": "/0/allowedVariants/wood/-",
     "value": "duskwood"
   },
   {
     "op": "add",
     "file": "game:recipes/grid/woodenfencegate.json",
-    "path": "/0/ingredients/P/allowedVariants/-",
+    "path": "/0/allowedVariants/wood/-",
     "value": "duskwood"
   },
   {
     "op": "add",
     "file": "game:recipes/grid/woodenpath.json",
-    "path": "/ingredients/P/allowedVariants/-",
+    "path": "/allowedVariants/wood/-",
     "value": "duskwood"
   },
   {
@@ -278,5 +218,197 @@
     "file": "game:blocktypes/plant/leaves/branchy.json",
     "path": "/variantgroups/1/states/-",
     "value": "reachingpine"
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/part/linkage.json",
+    "path": "/attributes/materialVariantsByType/*-wood/variantGroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:itemtypes/part/sail-large.json",
+    "path": "/attributes/materialVariants/variantGroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:blocktypes/mechanics/windmillrotor.json",
+    "path": "/attributes/materialVariantsByType/windmillrotor-metal-*/variantGroups/0/states/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/grindstone.json",
+    "path": "/1/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/helvehammer.json",
+    "path": "/ingredients/B/allowedVariants/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/angledgear.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/axle.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/axlearm.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/brake.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/clutch.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/helvehammer.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/helvehammer.json",
+    "path": "/1/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/helvehammer.json",
+    "path": "/2/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/largegear.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/largegear.json",
+    "path": "/2/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/linkage.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/linkage.json",
+    "path": "/1/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/mechanicalbellows.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/pulverizer.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/pulverizer.json",
+    "path": "/3/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/spurgear.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/spurgear.json",
+    "path": "/2/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/spurgear.json",
+    "path": "/4/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/spurgear.json",
+    "path": "/6/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/spurgear.json",
+    "path": "/7/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/spurgear.json",
+    "path": "/8/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/spurgear.json",
+    "path": "/9/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/spurgear.json",
+    "path": "/10/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/windmillrotor.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/windmillrotor.json",
+    "path": "/2/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/windmillsail.json",
+    "path": "/0/allowedVariants/wood/-",
+    "value": "duskwood"
+  },
+  {
+    "op": "add",
+    "file": "game:recipes/grid/mechpowerblocks/windmillsail.json",
+    "path": "/1/allowedVariants/wood/-",
+    "value": "duskwood"
   }
 ]

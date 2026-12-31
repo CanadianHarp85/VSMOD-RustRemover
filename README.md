@@ -1,6 +1,6 @@
 # RustRemover
 
-Standalone Vintage Story 1.22.7 add-on with a hard dependency on RetroTale 0.10.14. The Drifter King belongs to this add-on. The design excludes the Drifter Underlord.
+Standalone Vintage Story 1.23.0-rc.1 add-on with a hard dependency on RetroTale 0.10.14. The Drifter King belongs to this add-on. The design excludes the Drifter Underlord.
 
 ## Factions and threat
 
